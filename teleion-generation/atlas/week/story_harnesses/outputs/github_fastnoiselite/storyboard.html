@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark">
+<title>FastNoiseLite: Architecture &amp; Live Demo Explainer · Interactive Storyboard</title>
+<style>
+:root{--bg:#0b0f17;--panel:#131a26;--rule:#29364a;--ink:#faf6ea;--soft:#a7b5c6;--acc:#48d1b5;--mint:#7ce5d6;--mono:Menlo,"SF Mono",monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.52 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{width:min(1480px,95%);margin:auto;padding:22px 6px 52px}
+header,.row,.actions,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.row,footer{justify-content:space-between}
+header{border-bottom:1px solid var(--rule);padding-bottom:14px;margin-bottom:20px}
+.brand,.tag,time{font:12px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.09em}
+.brand{font:700 14px -apple-system,sans-serif;letter-spacing:.14em}
+.brand:before{content:'';display:inline-block;width:10px;height:10px;background:var(--acc);transform:rotate(45deg);margin:0 12px 1px 2px}
+.tag{color:var(--soft)}a{color:var(--acc);text-underline-offset:4px}
+h1,h2,h3,p{margin:0}h1,h2{font-family:Georgia,serif;font-weight:400;letter-spacing:-.03em;line-height:1.12}
+h1{font-size:clamp(34px,4.2vw,58px)}h2{font-size:clamp(24px,2.8vw,36px)}
+button,.btn{border:1px solid var(--rule);background:var(--panel);color:var(--ink);padding:8px 13px;border-radius:7px;font:14px/1.3 inherit;cursor:pointer;text-decoration:none}
+button:hover,.btn:hover{border-color:var(--acc)}button[aria-pressed=true],.btn.primary{background:var(--acc);border-color:var(--acc);color:#12100a;font-weight:650}
+.hooks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
+.hook{background:var(--panel);border:1px solid var(--rule);border-radius:9px;padding:13px;text-align:left;cursor:pointer}
+.hook[aria-pressed=true]{border-color:var(--acc);background:#1b2332;color:var(--ink);font-weight:400}
+.hook b{display:block;font:12px var(--mono);text-transform:uppercase;color:var(--acc);margin-bottom:5px}
+.stage{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(320px,1fr);gap:18px;align-items:start}
+.frame-box{border:1px solid var(--rule);border-radius:10px;overflow:hidden;background:#070b12}
+.frame-box img{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#070b12}
+.strip{display:flex;gap:6px;overflow-x:auto;padding:10px;background:#0e1420;border-top:1px solid var(--rule)}
+.strip button{flex:1 0 108px;padding:6px;text-align:left;font:11.5px var(--mono)}
+.strip img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:4px;display:block;margin-bottom:4px}
+aside,.card{border:1px solid var(--rule);background:var(--panel);border-radius:10px;padding:19px}
+#beat-title{font-family:Georgia,serif;font-size:27px;margin:8px 0 10px}
+#beat-narration{border-left:3px solid var(--acc);padding-left:13px;font-family:Georgia,serif;font-size:18px;margin:12px 0;color:#fbf7ec}
+#beat-audio{color:var(--mint);font-size:14px;margin-bottom:10px}
+#beat-src{font:12px var(--mono);color:var(--soft);margin-bottom:12px}
+textarea{width:100%;height:80px;background:#0a0f18;border:1px solid #304157;color:#fff;border-radius:6px;padding:9px;font:14px/1.4 inherit;margin-top:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-top:16px}
+.shot-card{background:var(--panel);border:1px solid var(--rule);border-radius:9px;overflow:hidden;cursor:pointer}
+.shot-card.hot{border-color:var(--acc)}
+.shot-card img{width:100%;aspect-ratio:16/9;display:block;object-fit:cover}
+.shot-card .copy{padding:14px}
+.shot-card h3{font:600 18px/1.25 Georgia,serif;margin:5px 0 6px}
+.shot-card p{font-size:14px;color:#c3cfdc;margin-bottom:6px}
+.facts{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
+.facts li{background:#0b1019;border:1px solid #223042;border-radius:7px;padding:10px 12px;font-size:14px}
+.facts code{color:var(--acc);font:12px var(--mono)}
+section{margin-top:28px;padding-top:22px;border-top:1px solid var(--rule)}
+footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--rule);color:var(--soft);font-size:13.5px}
+@media(max-width:960px){.stage,.hooks{grid-template-columns:1fr}}
+@media print{body{background:#fff;color:#111}.hooks,header .actions,aside .actions,textarea,.strip{display:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <span class="brand">Teleion Labs · github-project-to-story</span>
+  <div class="actions">
+    <a class="btn" href="../../index.html">← All Harnesses</a>
+    <a class="btn" href="story.json" target="_blank">Story JSON</a>
+    <a class="btn" href="shot_list.csv" target="_blank">Shot List CSV</a>
+    <a class="btn" href="narration.md" target="_blank">Narration Script</a>
+    <a class="btn" href="captions.en.srt" target="_blank">SRT</a>
+    <a class="btn" href="captions.en.vtt" target="_blank">VTT</a>
+    <button onclick="window.print()">Print Boards</button>
+  </div>
+</header>
+
+<div class="row" style="margin-bottom:6px">
+  <div>
+    <span class="tag" id="meta-line"></span>
+    <h1 id="title"></h1>
+    <p id="subtitle" style="color:#c4d0dd;margin-top:6px;max-width:78ch"></p>
+  </div>
+</div>
+
+<div class="hooks" id="hooks" aria-label="Select hook variant"></div>
+
+<div class="stage">
+  <div class="frame-box">
+    <img id="stage-img" alt="Active storyboard frame">
+    <div class="strip" id="strip"></div>
+  </div>
+  <aside>
+    <div class="row"><span class="tag" id="beat-num"></span><time id="beat-time"></time></div>
+    <h3 id="beat-title"></h3>
+    <p id="beat-dir" style="color:#c8d4e0;font-size:15px"></p>
+    <p id="beat-narration"></p>
+    <p id="beat-audio"></p>
+    <p id="beat-src"></p>
+    <div class="row">
+      <button id="prev">← Prev</button>
+      <button id="play">▶ Preview Timing</button>
+      <button id="next">Next →</button>
+    </div>
+    <div style="margin-top:14px">
+      <label class="tag" for="note">Director / Review Note</label>
+      <textarea id="note" placeholder="Add camera, pacing, or fact-check notes..."></textarea>
+    </div>
+    <div class="actions" style="margin-top:8px">
+      <button id="export-notes">Export Notes JSON</button>
+      <span id="status" class="tag" style="color:var(--mint)"></span>
+    </div>
+  </aside>
+</div>
+
+<section>
+  <div class="row"><h2>Complete Shot List &amp; Vector Boards</h2><span class="tag" id="shot-summary"></span></div>
+  <div class="grid" id="cards"></div>
+</section>
+
+<section>
+  <div class="row"><h2>Verified Primary Facts, Quotes &amp; Render Manifest</h2><span class="tag">Zero-hallucination provenance log</span></div>
+  <div class="grid">
+    <div class="card">
+      <span class="tag">Verified Dated Facts &amp; Metrics</span>
+      <ul class="facts" id="facts"></ul>
+    </div>
+    <div class="card">
+      <span class="tag">Direct Source Quotes &amp; Audio Plan</span>
+      <ul class="facts" id="quotes"></ul>
+      <div style="margin-top:14px"><span class="tag">Audio &amp; Render Plan</span><pre id="render-plan" style="white-space:pre-wrap;font:12px/1.45 var(--mono);color:#b7c9db;margin-top:8px;background:#0a0f18;padding:10px;border-radius:6px"></pre></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span id="footer-src"></span>
+  <span>Generated by Teleion Labs Content-to-Story Harness</span>
+</footer>
+</main>
+<script>
+const PKG = {"harness": "github-project-to-story", "slug": "github_fastnoiselite", "title": "FastNoiseLite: Architecture & Live Demo Explainer", "subtitle": "FastNoise Lite is an extremely portable open source noise generation library with a large selection of noise algorithms. This library focuses on high performance while avoiding platform/language specific features, allowing for easy ports to…", "source_ref": "/Users/taylor/projects/teleion-generation/forks/FastNoiseLite", "source_type": "GitHub / Codebase Explainer", "accent_hex": "#48d1b5", "created_utc": "2026-12-27T17:28:58+00:00", "duration_s": 42.0, "hooks": [{"angle": "Engineering Problem", "line": "How does FastNoiseLite solve its core challenge cleanly? FastNoise Lite is an extremely portable open source noise generation library with a large selection of noise algorithms.…"}, {"angle": "Measured Footprint", "line": "FastNoiseLite packs 22,405 lines across 6 languages — led by C/C++ Header under MIT License."}, {"angle": "Live Demo First", "line": "Watch FastNoiseLite execute end-to-end, then peel back the exact architecture under the hood."}], "verified_facts": [{"date": "Measured locally", "metric": "54 files / 22,405 LOC", "statement": "Local source tree contains 54 files and 22,405 text/code lines across 6 detected languages (MIT License)."}, {"date": "2026-12-27", "metric": "branch teleion", "statement": "Latest commit: 008f86d 2026-12-27 Add seeded SVG relief maps and evenly spaced contour sites for triangulation"}, {"date": "Source undated", "metric": "7820X", "statement": "CPU: Intel 7820X @ 4.9Ghz - OS: Win10 x64 - Compiler: clang-cl 10.0.0 -m64 /O2"}], "quotes": ["008f86d 2026-12-27 Add seeded SVG relief maps and evenly spaced contour sites for triangulation", "785f37a 2026-06-21 Add missing parens in C variant of SingleValueCubic3D (#177)"], "beats": [{"number": 1, "in_s": 0.0, "out_s": 6.5, "label": "Developer Hook · Why It Exists", "phase": "Problem", "visual_type": "hook", "headline": "Inside FastNoiseLite", "visual_direction": "Split-screen cold open: output result on right, crisp repo headline & license badge on left.", "narration": "How does FastNoiseLite solve its core challenge cleanly? FastNoise Lite is an extremely portable open source noise generation library with a large selection of noise algorithms.…", "audio_cue": "Clean modern synth pulse enters (-17 dB) with subtle keystroke click.", "source_attribution": "FastNoiseLite (MIT License) — /Users/taylor/projects/teleion-generation/forks/FastNoiseLite", "on_screen_text": [], "diagram_data": {"callout": "FastNoise Lite is an extremely portable open source noise generation library with a large selection of noise algorithms. This library focuses on high performance…", "tension_curve": [0.55, 0.72, 0.85, 0.9, 0.75, 0.5]}, "tension": 0.65, "image": "frames/shot-01.svg", "at": "00:00.0 – 00:06.5", "duration": 6.5}, {"number": 2, "in_s": 6.5, "out_s": 14.0, "label": "Repository File Tree & Modules", "phase": "Architecture", "visual_type": "code_tree", "headline": "How the Codebase Is Structured", "visual_direction": "Animated module callout tree tracing top-level directories and entry points.", "narration": "This project is an evolution of the original FastNoise library and shares the same goal: An easy to use library that can quickly be integrated into a project…", "audio_cue": "Light percussive tick as each module node illuminates.", "source_attribution": "Inspected directory tree: JavaScript/ (6 files), root (5 files), teleion/ (4 files), Rust/ (4 files)", "on_screen_text": [], "diagram_data": {"diagram_title": "FASTNOISELITE · MODULE TOPOLOGY", "nodes": ["JavaScript/ (6 files)", "root (5 files)", "teleion/ (4 files)", "Rust/ (4 files)"]}, "tension": 0.72, "image": "frames/shot-02.svg", "at": "00:06.5 – 00:14.0", "duration": 7.5}, {"number": 3, "in_s": 14.0, "out_s": 21.5, "label": "Measured Language & Code Footprint", "phase": "Measured Breakdown", "visual_type": "metric_chart", "headline": "Codebase Composition by Byte Size", "visual_direction": "Horizontal measured bar chart plotting exact source bytes per language from repo scan.", "narration": "Scanning the repository directly reveals 5 primary languages, led by C/C++ Header, with 2 test files and 0 demo or benchmark assets.", "audio_cue": "Warm bass swell under animated bar chart reveal.", "source_attribution": "Direct filesystem scan of /Users/taylor/projects/teleion-generation/forks/FastNoiseLite (zero estimates)", "on_screen_text": [], "diagram_data": {"chart_title": "MEASURED CODE FOOTPRINT (KB)", "bars": [{"label": "C/C++ Header", "value": 204.4, "display": "204.4 KB"}, {"label": "Rust", "value": 129.0, "display": "129.0 KB"}, {"label": "TypeScript", "value": 125.3, "display": "125.3 KB"}, {"label": "Java", "value": 109.6, "display": "109.6 KB"}, {"label": "C#", "value": 105.0, "display": "105.0 KB"}]}, "tension": 0.8, "image": "frames/shot-03.svg", "at": "00:14.0 – 00:21.5", "duration": 7.5}, {"number": 4, "in_s": 21.5, "out_s": 29.0, "label": "Key Algorithms & Capabilities", "phase": "Core Design", "visual_type": "diagram", "headline": "Core Capabilities in README", "visual_direction": "Clean architectural pipeline highlighting primary documented features and API boundaries.", "narration": "If you are looking for a more extensive noise generation library consider using FastNoise2. It provides large performance gains thanks to SIMD and uses a node graph structure…", "audio_cue": "Steady tech-documentary arpeggio drives momentum.", "source_attribution": "FastNoiseLite README documentation", "on_screen_text": [], "diagram_data": {"diagram_title": "DOCUMENTED PIPELINE & FEATURES", "nodes": ["Features", "Supported Languages", "[Getting Started](https://github.com/Auburn/FastNoiseLite/wiki#getting-started)", "[Documentation](https://github.com/Auburn/FastNoiseLite/wiki/Documentation)"]}, "tension": 0.85, "image": "frames/shot-04.svg", "at": "00:21.5 – 00:29.0", "duration": 7.5}, {"number": 5, "in_s": 29.0, "out_s": 36.5, "label": "Reproducible Demo & Verification", "phase": "Live Demo Shot Plan", "visual_type": "code_tree", "headline": "Running It Live", "visual_direction": "Terminal + visual capture running `JavaScript/test/FastNoiseLite.test.ts` side-by-side with live output parameters.", "narration": "For the live demonstration, capture `JavaScript/test/FastNoiseLite.test.ts` executing cleanly on branch teleion and verify exact output hashes.", "audio_cue": "Crisp chime on passing verification check.", "source_attribution": "Repo demo/test asset: JavaScript/test/FastNoiseLite.test.ts", "on_screen_text": [], "diagram_data": {"diagram_title": "LIVE DEMO CAPTURE CHECKLIST", "nodes": ["1. Checkout branch: teleion", "2. Run target: JavaScript/test/FastNoiseLite.test", "3. Capture tests (2 found)", "4. Verify license: MIT License"]}, "tension": 0.78, "image": "frames/shot-05.svg", "at": "00:29.0 – 00:36.5", "duration": 7.5}, {"number": 6, "in_s": 36.5, "out_s": 42.0, "label": "License, Commits & Credits", "phase": "Provenance & Close", "visual_type": "outro", "headline": "Explore FastNoiseLite", "visual_direction": "Closing developer card displaying repository path/URL, latest commit hash, and license terms.", "narration": "FastNoiseLite is documented cleanly from its source tree under MIT License. Check the attached manifest to reproduce every shot.", "audio_cue": "Clean chord resolution to silence (-16 LUFS mastered).", "source_attribution": "FastNoiseLite · MIT License · /Users/taylor/projects/teleion-generation/forks/FastNoiseLite", "on_screen_text": [], "diagram_data": {"callout": "FastNoiseLite · MIT License · 008f86d 2026-12-27 Add seeded SVG relief maps and evenly spaced contour sites for triangulation", "tension_curve": [0.55, 0.72, 0.85, 0.9, 0.75, 0.42]}, "tension": 0.45, "image": "frames/shot-06.svg", "at": "00:36.5 – 00:42.0", "duration": 5.5}], "audio_plan": {"voice_style": "Clear technical explainer voice (172 WPM)", "backing_mood": "Minimal pulsing electronic documentary bed", "target_lufs": -16.0}, "render_manifest": {"resolution": [1920, 1080], "fps": 24, "structure": ["Problem", "Architecture", "Measured Breakdown", "Core Design", "Live Demo", "Provenance"], "qa_validator": "../publish/src/check.py"}, "extras": {"license": "MIT License", "branch": "teleion", "recent_commits": ["008f86d 2026-12-27 Add seeded SVG relief maps and evenly spaced contour sites for triangulation", "785f37a 2026-06-21 Add missing parens in C variant of SingleValueCubic3D (#177)"], "languages_bytes": {"C/C++ Header": 209332, "Rust": 132108, "TypeScript": 128291, "Java": 112198, "C#": 107545, "GLSL": 98037}, "test_files": ["JavaScript/test/FastNoiseLite.test.ts", "teleion/bit.test.mjs"], "bench_demo_files": []}};
+const $ = id => document.getElementById(id);
+let cur = 0, timer = null, notes = {};
+
+$('title').textContent = PKG.title;
+$('subtitle').textContent = PKG.subtitle;
+$('meta-line').textContent = `${PKG.source_type}  ·  ${PKG.beats.length} shots  ·  ${PKG.duration_s}s target  ·  ${PKG.verified_facts.length} verified facts`;
+$('shot-summary').textContent = `${PKG.beats.length} timed beats · total ${PKG.duration_s}s`;
+$('footer-src').textContent = `Source: ${PKG.source_ref}`;
+
+PKG.hooks.forEach((h, i) => {
+  const b = document.createElement('button');
+  b.className = 'hook';
+  b.setAttribute('aria-pressed', String(i === 0));
+  b.innerHTML = `<b>Hook ${i + 1} · ${h.angle}</b><span>${h.line}</span>`;
+  b.onclick = () => {
+    Array.from($('hooks').children).forEach((el, j) => el.setAttribute('aria-pressed', String(i === j)));
+    PKG.beats[0].narration = h.line;
+    if (cur === 0) show(0);
+    $('status').textContent = `Active hook switched to: ${h.angle}`;
+  };
+  $('hooks').appendChild(b);
+});
+
+function show(idx) {
+  cur = (idx + PKG.beats.length) % PKG.beats.length;
+  const b = PKG.beats[cur];
+  $('stage-img').src = b.image;
+  $('beat-num').textContent = `Shot ${b.number} / ${PKG.beats.length} · ${b.phase}`;
+  $('beat-time').textContent = b.at;
+  $('beat-title').textContent = b.headline;
+  $('beat-dir').textContent = b.visual_direction;
+  $('beat-narration').textContent = '“' + b.narration + '”';
+  $('beat-audio').textContent = 'Audio: ' + b.audio_cue;
+  $('beat-src').textContent = 'Source: ' + b.source_attribution;
+  $('note').value = notes[b.number] || '';
+  Array.from($('strip').children).forEach((el, i) => el.setAttribute('aria-pressed', String(i === cur)));
+  Array.from($('cards').children).forEach((el, i) => el.classList.toggle('hot', i === cur));
+}
+
+PKG.beats.forEach((b, i) => {
+  const sb = document.createElement('button');
+  sb.innerHTML = `<img src="${b.image}" alt=""><div>${String(b.number).padStart(2,'0')} · ${b.phase}</div>`;
+  sb.onclick = () => show(i);
+  $('strip').appendChild(sb);
+
+  const card = document.createElement('article');
+  card.className = 'shot-card';
+  card.innerHTML = `<img src="${b.image}" alt=""><div class="copy"><div class="row"><span class="tag">${b.at}</span><span class="tag">${b.visual_type}</span></div><h3>${b.number}. ${b.headline}</h3><p>${b.visual_direction}</p><p style="font-family:Georgia,serif;color:#f4efe2">“${b.narration}”</p></div>`;
+  card.onclick = () => { show(i); window.scrollTo({top: 0, behavior: 'smooth'}); };
+  $('cards').appendChild(card);
+});
+
+$('prev').onclick = () => show(cur - 1);
+$('next').onclick = () => show(cur + 1);
+$('play').onclick = () => {
+  if (timer) { clearInterval(timer); timer = null; $('play').textContent = '▶ Preview Timing'; return; }
+  $('play').textContent = '⏸ Stop Preview';
+  timer = setInterval(() => show(cur + 1), 2200);
+};
+$('note').oninput = e => { notes[PKG.beats[cur].number] = e.target.value; $('status').textContent = 'Note saved in tab'; };
+$('export-notes').onclick = () => {
+  const blob = new Blob([JSON.stringify({slug: PKG.slug, harness: PKG.harness, notes}, null, 2)], {type: 'application/json'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = PKG.slug + '-notes.json'; a.click();
+  $('status').textContent = 'Exported notes JSON';
+};
+
+$('facts').innerHTML = (PKG.verified_facts.length ? PKG.verified_facts : [{date:'—', metric:'', statement:'No numeric/dated claims detected; verify source directly.'}]).map(f =>
+  `<li><code>${f.date}${f.metric ? ' · ' + f.metric : ''}</code><div style="margin-top:4px">${f.statement}</div></li>`
+).join('');
+
+$('quotes').innerHTML = (PKG.quotes.length ? PKG.quotes : ['Direct quotes extracted when present in source text.']).map(q =>
+  `<li style="font-family:Georgia,serif">“${q}”</li>`
+).join('');
+
+$('render-plan').textContent = JSON.stringify({audio_plan: PKG.audio_plan, render_manifest: PKG.render_manifest}, null, 2);
+show(0);
+</script>
+</body>
+</html>

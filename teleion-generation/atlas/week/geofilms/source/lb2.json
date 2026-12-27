@@ -1,0 +1,17 @@
+{
+  "url": "https://d34w7g4gy10iej.cloudfront.net/video/2111/DOD_108694070/DOD_108694070.mp4",
+  "tracks": [
+    {
+      "handler": "vide",
+      "width": 1920.0,
+      "height": 1080.0
+    },
+    {
+      "handler": "soun",
+      "width": 0.0,
+      "height": 0.0
+    }
+  ],
+  "has_audio": true,
+  "metadata_bytes": 600173
+}

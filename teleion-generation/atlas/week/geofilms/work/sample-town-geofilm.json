@@ -1,0 +1,42 @@
+{
+  "town": "Boulder City NV",
+  "lon": -114.8325,
+  "lat": 35.9786,
+  "zoom_ladder": [
+    {
+      "shot": 1,
+      "level": 0,
+      "span_m": 1980000,
+      "label": "Boulder City NV Zoom L0 (1980.0 km)",
+      "lower_third": "USGS 3DEP + NAIP \u00b7 Boulder City NV (35.9786\u00b0N, -114.8325\u00b0W)"
+    },
+    {
+      "shot": 2,
+      "level": 1,
+      "span_m": 440000,
+      "label": "Boulder City NV Zoom L1 (440.0 km)",
+      "lower_third": "USGS 3DEP + NAIP \u00b7 Boulder City NV (35.9786\u00b0N, -114.8325\u00b0W)"
+    },
+    {
+      "shot": 3,
+      "level": 2,
+      "span_m": 96000,
+      "label": "Boulder City NV Zoom L2 (96.0 km)",
+      "lower_third": "USGS 3DEP + NAIP \u00b7 Boulder City NV (35.9786\u00b0N, -114.8325\u00b0W)"
+    },
+    {
+      "shot": 4,
+      "level": 3,
+      "span_m": 15000,
+      "label": "Boulder City NV Zoom L3 (15.0 km)",
+      "lower_third": "USGS 3DEP + NAIP \u00b7 Boulder City NV (35.9786\u00b0N, -114.8325\u00b0W)"
+    },
+    {
+      "shot": 5,
+      "level": 4,
+      "span_m": 3500,
+      "label": "Boulder City NV Zoom L4 (3.5 km)",
+      "lower_third": "USGS 3DEP + NAIP \u00b7 Boulder City NV (35.9786\u00b0N, -114.8325\u00b0W)"
+    }
+  ]
+}

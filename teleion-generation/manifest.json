@@ -1,0 +1,322 @@
+{
+  "field-studies/LICENSE": {
+    "bytes": 1070,
+    "sha": "604a3fe1fc2bcb84ec8ff489379c5cd71abcc536"
+  },
+  "field-studies/README.md": {
+    "bytes": 5180,
+    "sha": "edafce890cad4e5ebb31d77272ef54a7d70f8186"
+  },
+  "field-studies/catalog.json": {
+    "bytes": 99117,
+    "sha": "b7b199d402b108fb6e505fe5ee378d15554ecf12"
+  },
+  "field-studies/contours/experiment.py": {
+    "bytes": 1634,
+    "sha": "b1b6561f007b4d4621d747392030b3c5cce31113"
+  },
+  "field-studies/contours/samples/results.json": {
+    "bytes": 881,
+    "sha": "e10ef3662bac47fe3637259c68f5f1d4974195aa"
+  },
+  "field-studies/forks/FastNoiseLite/JavaScript/dist/FastNoiseLite.js": {
+    "bytes": 114289,
+    "sha": "d8c6392edfc0c15c96af42ef556360fd30bbe55e"
+  },
+  "field-studies/forks/FastNoiseLite/JavaScript/package.json": {
+    "bytes": 1267,
+    "sha": "662f5b97c0c0d82f6a1fbb08fa5920491bd83053"
+  },
+  "field-studies/forks/FastNoiseLite/LICENSE": {
+    "bytes": 1120,
+    "sha": "dd6df2c160a31fff4e781e9589d56bc29dabb5c0"
+  },
+  "field-studies/forks/FastNoiseLite/teleion/README.md": {
+    "bytes": 2748,
+    "sha": "c144921643737ff86a30eed8ef7f1b9ceaefc20a"
+  },
+  "field-studies/forks/FastNoiseLite/teleion/bit.mjs": {
+    "bytes": 6341,
+    "sha": "8501b80c9043416f5f68a8161ea37ba29f4ff4e4"
+  },
+  "field-studies/forks/FastNoiseLite/teleion/bit.test.mjs": {
+    "bytes": 2410,
+    "sha": "e8039033a39a3c024994b38129fddbf159a14b86"
+  },
+  "field-studies/forks/FastNoiseLite/teleion/render.mjs": {
+    "bytes": 241,
+    "sha": "7cd3dc506e03d25884f70593a79b9e052dd7804b"
+  },
+  "field-studies/forks/delaunator/LICENSE": {
+    "bytes": 738,
+    "sha": "e8c743021ce8b1d66e518740be16ec6647589192"
+  },
+  "field-studies/forks/delaunator/index.js": {
+    "bytes": 19572,
+    "sha": "3eb91e28aa9c1c91eb2cf93cea44ba3cc1051a52"
+  },
+  "field-studies/forks/delaunator/package.json": {
+    "bytes": 1349,
+    "sha": "d711c7fa97ad1f4a39d0881eaec868474a509cf3"
+  },
+  "field-studies/forks/delaunator/teleion/README.md": {
+    "bytes": 3354,
+    "sha": "f397d121df914e2d20ab7801daf1fbdb2428c465"
+  },
+  "field-studies/forks/delaunator/teleion/bit.mjs": {
+    "bytes": 8769,
+    "sha": "7709d050e79bd4e5ff6c0e6a9838369b7110410e"
+  },
+  "field-studies/forks/delaunator/teleion/bit.test.mjs": {
+    "bytes": 2821,
+    "sha": "848019e39ebe17aae5441bdefe0f1ac7a470e616"
+  },
+  "field-studies/forks/delaunator/teleion/render.mjs": {
+    "bytes": 241,
+    "sha": "7cd3dc506e03d25884f70593a79b9e052dd7804b"
+  },
+  "field-studies/forks/delaunator/teleion/vendor/robust-predicates/LICENSE": {
+    "bytes": 1210,
+    "sha": "cf1ab25da0349f84a3fdd40032f0ce99db813b8b"
+  },
+  "field-studies/forks/delaunator/teleion/vendor/robust-predicates/orient2d.d.ts": {
+    "bytes": 166,
+    "sha": "b243f1a17682b418e1d3df777b197126c83546e7"
+  },
+  "field-studies/forks/delaunator/teleion/vendor/robust-predicates/orient2d.js": {
+    "bytes": 5281,
+    "sha": "ae96c55160a86457b4b82c0198ca94220958ab94"
+  },
+  "field-studies/forks/delaunator/teleion/vendor/robust-predicates/util.js": {
+    "bytes": 3606,
+    "sha": "5e0ff7dcc6924af682a8e5ae86ff8798031f9983"
+  },
+  "field-studies/forks/simplify-js/LICENSE": {
+    "bytes": 1321,
+    "sha": "bda6bcc2dc1f5ac029c03750c72c07b5ba8b4f82"
+  },
+  "field-studies/forks/simplify-js/package.json": {
+    "bytes": 856,
+    "sha": "87b92d3ac272886a5b7e7b8579efd398e3fc04a6"
+  },
+  "field-studies/forks/simplify-js/simplify.js": {
+    "bytes": 3195,
+    "sha": "339c84f53d0dd81348774d4f8f691e36c7ca86b6"
+  },
+  "field-studies/forks/simplify-js/teleion/README.md": {
+    "bytes": 1249,
+    "sha": "33f2615707ec7b5b86e19f040680436bb9193f7e"
+  },
+  "field-studies/forks/simplify-js/teleion/bit.mjs": {
+    "bytes": 3047,
+    "sha": "c447d6d423559519a6424e7c673cbc6a6a663436"
+  },
+  "field-studies/forks/simplify-js/teleion/bit.test.mjs": {
+    "bytes": 752,
+    "sha": "5c3990d76d4d59cc4d734f673825d7a04ddebe84"
+  },
+  "field-studies/forks.json": {
+    "bytes": 846,
+    "sha": "9125547d819d908940aaa96d4b67386509d7ed7c"
+  },
+  "field-studies/index.html": {
+    "bytes": 152264,
+    "sha": "3870851b4e10de09d80d60dd12b8ed0823b9eaaf"
+  },
+  "field-studies/lab/app.mjs": {
+    "bytes": 3860,
+    "sha": "d4b6eae31930cc0866d0b46372dce03815e97f94"
+  },
+  "field-studies/lab/experiment.txt": {
+    "bytes": 1084,
+    "sha": "d138e71f2cb184f94d721ef1f9450e80e9cc515f"
+  },
+  "field-studies/lab/glass-study.txt": {
+    "bytes": 1358,
+    "sha": "d7e0b7cdb7f775605990c19c172d99b50badf925"
+  },
+  "field-studies/lab/pipeline.mjs": {
+    "bytes": 1196,
+    "sha": "e04a16bc216ea20ee86dfc2704bc06d70280155f"
+  },
+  "field-studies/lab/rebuild.mjs": {
+    "bytes": 579,
+    "sha": "bfc0305a09ea109bc75581e6fbd8f176c5b07739"
+  },
+  "field-studies/lab/relief-study.txt": {
+    "bytes": 1258,
+    "sha": "b6be729655e64f9ed66eef63c769f85c54418e81"
+  },
+  "field-studies/lab/shell.html": {
+    "bytes": 75455,
+    "sha": "d550673305ae62b850cb31b30ea4a671cb1e6995"
+  },
+  "field-studies/lab/sweep.mjs": {
+    "bytes": 2766,
+    "sha": "7943f07f54bb9110350515550b8cb4a1546ca3d3"
+  },
+  "field-studies/lab/tide-study.txt": {
+    "bytes": 1320,
+    "sha": "05d0bf582021283e05ebf28563c2376879a1d69f"
+  },
+  "field-studies/lab/trials.json": {
+    "bytes": 1631,
+    "sha": "d3504d0947598ab98f5216a0c0c87830e52a7107"
+  },
+  "field-studies/overview.md": {
+    "bytes": 1484,
+    "sha": "916f35da1cc95ec5498d7c362ffcbfea70f69d92"
+  },
+  "field-studies/patches/FastNoiseLite.patch": {
+    "bytes": 12616,
+    "sha": "fbb53bfd6f2ea050497e1c51f81da26a0bf5dbec"
+  },
+  "field-studies/patches/delaunator.patch": {
+    "bytes": 28277,
+    "sha": "384c6936cbd6630c1be75c03eb37453a305fba88"
+  },
+  "field-studies/patches/simplify-js.patch": {
+    "bytes": 5585,
+    "sha": "5605b54bae91d22c698dadf944d4fceaf695b6df"
+  },
+  "field-studies/preview.png": {
+    "bytes": 347016,
+    "sha": "7bf7019042228795f9232e46c95b266cc579afb6"
+  },
+  "field-studies/retail/README.md": {
+    "bytes": 4052,
+    "sha": "9d457f46799fad8532cc81084f5f066aab8d4723"
+  },
+  "field-studies/retail/cards.py": {
+    "bytes": 4980,
+    "sha": "847e45a1fead2db2dedbdbac72393bd1c6b2ba73"
+  },
+  "field-studies/retail/proof.svg": {
+    "bytes": 10808,
+    "sha": "aeee9f4286dca1b380edba140c9e071f0a162ff8"
+  },
+  "field-studies/retail/sample.csv": {
+    "bytes": 419,
+    "sha": "4c66fc6b51fa44ab419523bb2f2269f58613e1a0"
+  },
+  "field-studies/retail/test_cards.py": {
+    "bytes": 1511,
+    "sha": "66aa0acf194b324104a84f6d1a8385912efaaf21"
+  },
+  "field-studies/retail/verify.py": {
+    "bytes": 1130,
+    "sha": "6f14d4257c051785df6062ed8eb753decfc3850f"
+  },
+  "field-studies/samples/loose-glass-sites.json": {
+    "bytes": 16442,
+    "sha": "28e8c9876fc1f40892bf37f15c0cbe134463d9dd"
+  },
+  "field-studies/samples/loose-glass.svg": {
+    "bytes": 42351,
+    "sha": "24bb0d42c960ccd31a2155ac1b67e49d888cee70"
+  },
+  "field-studies/samples/loose-relief-sites.json": {
+    "bytes": 2489,
+    "sha": "63cb10c0456b5bd697925c4060263f79ad178cf2"
+  },
+  "field-studies/samples/loose-relief.svg": {
+    "bytes": 234641,
+    "sha": "a99eff1526cfa945fd31ff2a75b0e49e6f68bd52"
+  },
+  "field-studies/samples/loose-tide.svg": {
+    "bytes": 38228,
+    "sha": "e325d4a8f973211e937f71e6fa6afce413ed8a53"
+  },
+  "field-studies/samples/loose.json": {
+    "bytes": 107,
+    "sha": "2955259a4924d7f2089031afc27f1b1d30072e8d"
+  },
+  "field-studies/samples/master-glass-sites.json": {
+    "bytes": 16419,
+    "sha": "6ed0e95a33e2a50cf13f243da9e5277a1d41ea1c"
+  },
+  "field-studies/samples/master-glass.svg": {
+    "bytes": 57297,
+    "sha": "0f0d7e4a6437bba3ec18cb5327a386f19f8f64ef"
+  },
+  "field-studies/samples/master-relief-sites.json": {
+    "bytes": 2489,
+    "sha": "63cb10c0456b5bd697925c4060263f79ad178cf2"
+  },
+  "field-studies/samples/master-relief.svg": {
+    "bytes": 234641,
+    "sha": "a99eff1526cfa945fd31ff2a75b0e49e6f68bd52"
+  },
+  "field-studies/samples/master-tide.svg": {
+    "bytes": 40065,
+    "sha": "22f3a91bb5eff7ab9bc49868a2272385b25cb0de"
+  },
+  "field-studies/samples/master.json": {
+    "bytes": 106,
+    "sha": "d2574cd7b41feb4bea6f1e1f9ee71888c10cb4f1"
+  },
+  "field-studies/samples/other-glass-sites.json": {
+    "bytes": 16459,
+    "sha": "1c3d31f7d97f1f94fef7aaf0def4264827494c7a"
+  },
+  "field-studies/samples/other-glass.svg": {
+    "bytes": 58630,
+    "sha": "f94e66207a4f9ad32c077600f1bf4f2f963ba326"
+  },
+  "field-studies/samples/other-relief-sites.json": {
+    "bytes": 2489,
+    "sha": "a532cc0b762c1f86cd240e74f1ece2db7de3ad96"
+  },
+  "field-studies/samples/other-relief.svg": {
+    "bytes": 211132,
+    "sha": "e444ed6e28dc1f968e021de79ff1a8534d55a58f"
+  },
+  "field-studies/samples/other-tide.svg": {
+    "bytes": 40163,
+    "sha": "9947662f1ce2995a8a8cb04d60c3909a4ea6d8ea"
+  },
+  "field-studies/samples/other.json": {
+    "bytes": 106,
+    "sha": "4bd8393521f198f75bfc56026a8a5a7cae915d1d"
+  },
+  "field-studies/samples/report.json": {
+    "bytes": 25167,
+    "sha": "1f048bed49cd13b5aa7cafed75f57666a84c9efb"
+  },
+  "field-studies/tools/package-lock.json": {
+    "bytes": 13950,
+    "sha": "91995d3f97dc5845c22806ac082c9fd0fed33442"
+  },
+  "field-studies/tools/package.json": {
+    "bytes": 54,
+    "sha": "ab51a0bd4165ce6d93ed9e6da06150103f8a2d8b"
+  },
+  "field-studies/trials/README.md": {
+    "bytes": 554,
+    "sha": "f34a53f7a04f477424e263e5cb20f888fa77f166"
+  },
+  "field-studies/trials/box.md": {
+    "bytes": 925,
+    "sha": "a10167780530bd7d3e461d7bfd0a3880a4d84e1d"
+  },
+  "field-studies/trials/delivery.md": {
+    "bytes": 936,
+    "sha": "581510cf8d01dd4a169d2e3b150407ddc29bd725"
+  },
+  "field-studies/trials/fixtures.md": {
+    "bytes": 964,
+    "sha": "27fdb87bdb80489d853e2188d54c76594f668c7c"
+  },
+  "field-studies/trials/furniture.md": {
+    "bytes": 971,
+    "sha": "db55ac20b08d09239103b54968afb476b6d1acb4"
+  },
+  "field-studies/trials/labels.md": {
+    "bytes": 1012,
+    "sha": "9f66e0e1b7eaa1c71b3df367e66f916bba035048"
+  },
+  "field-studies/trials/paths.md": {
+    "bytes": 986,
+    "sha": "f8bdd4f7a0012cfd36d8f24d1b70ae65d2c4870f"
+  }
+}

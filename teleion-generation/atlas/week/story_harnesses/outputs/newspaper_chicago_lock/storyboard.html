@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark">
+<title>Chicago Harbor Lock Opening Day 2026 · Interactive Storyboard</title>
+<style>
+:root{--bg:#0b0f17;--panel:#131a26;--rule:#29364a;--ink:#faf6ea;--soft:#a7b5c6;--acc:#5dade2;--mint:#7ce5d6;--mono:Menlo,"SF Mono",monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.52 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{width:min(1480px,95%);margin:auto;padding:22px 6px 52px}
+header,.row,.actions,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.row,footer{justify-content:space-between}
+header{border-bottom:1px solid var(--rule);padding-bottom:14px;margin-bottom:20px}
+.brand,.tag,time{font:12px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.09em}
+.brand{font:700 14px -apple-system,sans-serif;letter-spacing:.14em}
+.brand:before{content:'';display:inline-block;width:10px;height:10px;background:var(--acc);transform:rotate(45deg);margin:0 12px 1px 2px}
+.tag{color:var(--soft)}a{color:var(--acc);text-underline-offset:4px}
+h1,h2,h3,p{margin:0}h1,h2{font-family:Georgia,serif;font-weight:400;letter-spacing:-.03em;line-height:1.12}
+h1{font-size:clamp(34px,4.2vw,58px)}h2{font-size:clamp(24px,2.8vw,36px)}
+button,.btn{border:1px solid var(--rule);background:var(--panel);color:var(--ink);padding:8px 13px;border-radius:7px;font:14px/1.3 inherit;cursor:pointer;text-decoration:none}
+button:hover,.btn:hover{border-color:var(--acc)}button[aria-pressed=true],.btn.primary{background:var(--acc);border-color:var(--acc);color:#12100a;font-weight:650}
+.hooks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
+.hook{background:var(--panel);border:1px solid var(--rule);border-radius:9px;padding:13px;text-align:left;cursor:pointer}
+.hook[aria-pressed=true]{border-color:var(--acc);background:#1b2332;color:var(--ink);font-weight:400}
+.hook b{display:block;font:12px var(--mono);text-transform:uppercase;color:var(--acc);margin-bottom:5px}
+.stage{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(320px,1fr);gap:18px;align-items:start}
+.frame-box{border:1px solid var(--rule);border-radius:10px;overflow:hidden;background:#070b12}
+.frame-box img{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#070b12}
+.strip{display:flex;gap:6px;overflow-x:auto;padding:10px;background:#0e1420;border-top:1px solid var(--rule)}
+.strip button{flex:1 0 108px;padding:6px;text-align:left;font:11.5px var(--mono)}
+.strip img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:4px;display:block;margin-bottom:4px}
+aside,.card{border:1px solid var(--rule);background:var(--panel);border-radius:10px;padding:19px}
+#beat-title{font-family:Georgia,serif;font-size:27px;margin:8px 0 10px}
+#beat-narration{border-left:3px solid var(--acc);padding-left:13px;font-family:Georgia,serif;font-size:18px;margin:12px 0;color:#fbf7ec}
+#beat-audio{color:var(--mint);font-size:14px;margin-bottom:10px}
+#beat-src{font:12px var(--mono);color:var(--soft);margin-bottom:12px}
+textarea{width:100%;height:80px;background:#0a0f18;border:1px solid #304157;color:#fff;border-radius:6px;padding:9px;font:14px/1.4 inherit;margin-top:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-top:16px}
+.shot-card{background:var(--panel);border:1px solid var(--rule);border-radius:9px;overflow:hidden;cursor:pointer}
+.shot-card.hot{border-color:var(--acc)}
+.shot-card img{width:100%;aspect-ratio:16/9;display:block;object-fit:cover}
+.shot-card .copy{padding:14px}
+.shot-card h3{font:600 18px/1.25 Georgia,serif;margin:5px 0 6px}
+.shot-card p{font-size:14px;color:#c3cfdc;margin-bottom:6px}
+.facts{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
+.facts li{background:#0b1019;border:1px solid #223042;border-radius:7px;padding:10px 12px;font-size:14px}
+.facts code{color:var(--acc);font:12px var(--mono)}
+section{margin-top:28px;padding-top:22px;border-top:1px solid var(--rule)}
+footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--rule);color:var(--soft);font-size:13.5px}
+@media(max-width:960px){.stage,.hooks{grid-template-columns:1fr}}
+@media print{body{background:#fff;color:#111}.hooks,header .actions,aside .actions,textarea,.strip{display:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <span class="brand">Teleion Labs · newspaper-to-story</span>
+  <div class="actions">
+    <a class="btn" href="../../index.html">← All Harnesses</a>
+    <a class="btn" href="story.json" target="_blank">Story JSON</a>
+    <a class="btn" href="shot_list.csv" target="_blank">Shot List CSV</a>
+    <a class="btn" href="narration.md" target="_blank">Narration Script</a>
+    <a class="btn" href="captions.en.srt" target="_blank">SRT</a>
+    <a class="btn" href="captions.en.vtt" target="_blank">VTT</a>
+    <button onclick="window.print()">Print Boards</button>
+  </div>
+</header>
+
+<div class="row" style="margin-bottom:6px">
+  <div>
+    <span class="tag" id="meta-line"></span>
+    <h1 id="title"></h1>
+    <p id="subtitle" style="color:#c4d0dd;margin-top:6px;max-width:78ch"></p>
+  </div>
+</div>
+
+<div class="hooks" id="hooks" aria-label="Select hook variant"></div>
+
+<div class="stage">
+  <div class="frame-box">
+    <img id="stage-img" alt="Active storyboard frame">
+    <div class="strip" id="strip"></div>
+  </div>
+  <aside>
+    <div class="row"><span class="tag" id="beat-num"></span><time id="beat-time"></time></div>
+    <h3 id="beat-title"></h3>
+    <p id="beat-dir" style="color:#c8d4e0;font-size:15px"></p>
+    <p id="beat-narration"></p>
+    <p id="beat-audio"></p>
+    <p id="beat-src"></p>
+    <div class="row">
+      <button id="prev">← Prev</button>
+      <button id="play">▶ Preview Timing</button>
+      <button id="next">Next →</button>
+    </div>
+    <div style="margin-top:14px">
+      <label class="tag" for="note">Director / Review Note</label>
+      <textarea id="note" placeholder="Add camera, pacing, or fact-check notes..."></textarea>
+    </div>
+    <div class="actions" style="margin-top:8px">
+      <button id="export-notes">Export Notes JSON</button>
+      <span id="status" class="tag" style="color:var(--mint)"></span>
+    </div>
+  </aside>
+</div>
+
+<section>
+  <div class="row"><h2>Complete Shot List &amp; Vector Boards</h2><span class="tag" id="shot-summary"></span></div>
+  <div class="grid" id="cards"></div>
+</section>
+
+<section>
+  <div class="row"><h2>Verified Primary Facts, Quotes &amp; Render Manifest</h2><span class="tag">Zero-hallucination provenance log</span></div>
+  <div class="grid">
+    <div class="card">
+      <span class="tag">Verified Dated Facts &amp; Metrics</span>
+      <ul class="facts" id="facts"></ul>
+    </div>
+    <div class="card">
+      <span class="tag">Direct Source Quotes &amp; Audio Plan</span>
+      <ul class="facts" id="quotes"></ul>
+      <div style="margin-top:14px"><span class="tag">Audio &amp; Render Plan</span><pre id="render-plan" style="white-space:pre-wrap;font:12px/1.45 var(--mono);color:#b7c9db;margin-top:8px;background:#0a0f18;padding:10px;border-radius:6px"></pre></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span id="footer-src"></span>
+  <span>Generated by Teleion Labs Content-to-Story Harness</span>
+</footer>
+</main>
+<script>
+const PKG = {"harness": "newspaper-to-story", "slug": "newspaper_chicago_lock", "title": "Chicago Harbor Lock Opening Day 2026", "subtitle": "U.S. Army Corps of Engineers · DVIDS · CHICAGO, ILLINOIS, US (April 15, 2026) · By Emily Helton", "source_ref": "/Users/taylor/projects/teleion-generation/atlas/week/geofilms/work/pages/lockvid.html", "source_type": "Newspaper / Archival Dispatch", "accent_hex": "#5dade2", "created_utc": "2026-12-27T17:28:56+00:00", "duration_s": 36.0, "hooks": [{"angle": "Broadsheet Dateline", "line": "CHICAGO, ILLINOIS, US, April 15, 2026 — The U.S. Army Corps of Engineers (USACE) Chicago District opened the Chicago Harbor Lock April 15, 2026 after completing off-season…"}, {"angle": "Archival Headline", "line": "“Chicago Harbor Lock Opening Day 2026” — Army Corps of Engineers (USACE) Chicago District opened the Chicago Harbor Lock April 15, 2026 after completing off-season…"}, {"angle": "Map-to-Ground Context", "line": "Zoom down to Chicago, Illinois, Us on April 15, 2026 to see what happened on the ground."}], "verified_facts": [{"date": "April 15, 2026", "metric": "", "statement": "Army Corps of Engineers (USACE) Chicago District opened the Chicago Harbor Lock April 15, 2026 after completing off-season repairs."}, {"date": "2026", "metric": "", "statement": "This work, Chicago Harbor Lock Opening Day 2026 , by Emily Helton , identified by DVIDS , must comply with the restrictions shown on https://www.dvidshub.net/about/copyright ."}, {"date": "2026", "metric": "", "statement": "Army Corps of Engineers, Chicago District, via DVIDS (https://www.dvidshub.site/video/1002692/chicago-harbor-lock-opening-day-2026)."}], "quotes": [], "beats": [{"number": 1, "in_s": 0.0, "out_s": 6.5, "label": "Archival Broadsheet Reveal", "phase": "Masthead & Dateline", "visual_type": "hook", "headline": "Chicago Harbor Lock Opening Day 2026", "visual_direction": "Ken Burns push-in across archival headline & masthead (U.S. Army Corps of Engineers · DVIDS); dated broadcast lower-third stamps April 15, 2026.", "narration": "CHICAGO, ILLINOIS, US, April 15, 2026 — The U.S. Army Corps of Engineers (USACE) Chicago District opened the Chicago Harbor Lock April 15, 2026 after completing off-season…", "audio_cue": "Subtle archival paper/teletype texture fades into crisp documentary bed.", "source_attribution": "U.S. Army Corps of Engineers · DVIDS · April 15, 2026 · By Emily Helton", "on_screen_text": [], "diagram_data": {"callout": "U.S. ARMY CORPS OF ENGINEERS · DVIDS | April 15, 2026 — Chicago Harbor Lock Opening Day 2026", "tension_curve": [0.5, 0.65, 0.78, 0.85, 0.68, 0.45]}, "tension": 0.62, "image": "frames/shot-01.svg", "at": "00:00.0 – 00:06.5", "duration": 6.5}, {"number": 2, "in_s": 6.5, "out_s": 14.0, "label": "Geographic Dateline Zoom", "phase": "Map-to-Ground", "visual_type": "map_zoom", "headline": "Locating Chicago, Illinois, Us", "visual_direction": "Five-level USGS 3DEP + Imagery zoom anchoring the dateline city before cutting to ground evidence.", "narration": "Army Corps of Engineers (USACE) Chicago District opened the Chicago Harbor Lock April 15, 2026 after completing off-season repairs.", "audio_cue": "Low atmospheric wind swell synced to altitude drop.", "source_attribution": "USGS National Map 3DEP & USGSImageryOnly (basemap composite) + Archival Dateline", "on_screen_text": [], "diagram_data": {"coords": "41.8884°N, 87.6064°W", "span": "1,980 km → 1.4 km"}, "tension": 0.7, "image": "frames/shot-02.svg", "at": "00:06.5 – 00:14.0", "duration": 7.5}, {"number": 3, "in_s": 14.0, "out_s": 22.0, "label": "Chronological Evidence Sequence", "phase": "Timeline", "visual_type": "timeline", "headline": "How Events Unfolded", "visual_direction": "Dated archival timeline cards connecting every verified milestone from the clipping.", "narration": "This work, Chicago Harbor Lock Opening Day 2026 , by Emily Helton , identified by DVIDS , must comply with the restrictions shown on https://www.dvidshub.net/about/copyright .", "audio_cue": "Crisp percussive pulse ticks cleanly on each date reveal.", "source_attribution": "Verified chronology — U.S. Army Corps of Engineers · DVIDS (April 15, 2026)", "on_screen_text": [], "diagram_data": {"events": [["April 15, 2026", "Army Corps of Engineers (USACE) Chicago District opened the Chicago…"], ["2026", "This work, Chicago Harbor Lock Opening Day 2026 , by…"], ["2026", "Army Corps of Engineers, Chicago District, via DVIDS (https://www.dvidshub.site/video/1002692/chicago-harbor-lock-opening-day-2026)."]]}, "tension": 0.8, "image": "frames/shot-03.svg", "at": "00:14.0 – 00:22.0", "duration": 8.0}, {"number": 4, "in_s": 22.0, "out_s": 29.5, "label": "Direct Archival Record", "phase": "Primary Quote / Record", "visual_type": "quote_card", "headline": "From the Primary Dispatch", "visual_direction": "Zoom-box cutout highlighting verbatim wording with exact credit card & date stamp.", "narration": "This work, Chicago Harbor Lock Opening Day 2026 , by Emily Helton , identified by DVIDS , must comply with the restrictions shown on https://www.dvidshub.net/about/copyright .", "audio_cue": "Music thins to spare chord pad for documentary quote clarity.", "source_attribution": "U.S. Army Corps of Engineers · DVIDS · By Emily Helton · April 15, 2026", "on_screen_text": [], "diagram_data": {"callout": "This work, Chicago Harbor Lock Opening Day 2026 , by Emily Helton , identified by DVIDS , must comply with the restrictions shown on…", "tension_curve": [0.5, 0.65, 0.78, 0.88, 0.7, 0.45]}, "tension": 0.84, "image": "frames/shot-04.svg", "at": "00:22.0 – 00:29.5", "duration": 7.5}, {"number": 5, "in_s": 29.5, "out_s": 36.0, "label": "Archival Attribution Card", "phase": "Attribution & Close", "visual_type": "outro", "headline": "Verified Public Record", "visual_direction": "Full provenance slate separating original dispatch date, author, rights notice, and map layers.", "narration": "Army Corps of Engineers, Chicago District, via DVIDS (https://www.dvidshub.site/video/1002692/chicago-harbor-lock-opening-day-2026).", "audio_cue": "Warm documentary resolve to clean silence (-16 LUFS).", "source_attribution": "U.S. Army Corps of Engineers · DVIDS (April 15, 2026) — /Users/taylor/projects/teleion-generation/atlas/week/geofilms/work/pages/lockvid.html", "on_screen_text": [], "diagram_data": {"callout": "Masthead: U.S. Army Corps of Engineers · DVIDS · Dateline: CHICAGO, ILLINOIS, US (April 15, 2026)", "tension_curve": [0.5, 0.65, 0.78, 0.88, 0.7, 0.4]}, "tension": 0.45, "image": "frames/shot-05.svg", "at": "00:29.5 – 00:36.0", "duration": 6.5}], "audio_plan": {"voice_style": "Crisp broadcast news-documentary narration (170 WPM)", "sfx_cues": ["subtle archival texture on open", "altitude whoosh on map-to-ground", "soft clock tick on timeline"], "target_lufs": -16.0}, "render_manifest": {"resolution": [1920, 1080], "fps": 24, "map_to_ground_cue_sheet": {"location_label": "CHICAGO, ILLINOIS, US", "coords": "41.8884°N, 87.6064°W", "recommended_spans_m": [1980000, 440000, 76000, 6000, 1400], "basemap_services": ["USGS 3DEP Elevation", "USGSImageryOnly"], "capture_date_rule": "Never label USGS basemap refresh as the clipping's event date; attach archival date only to primary clipping & dated footage."}, "qa_validator": "../publish/src/check.py"}, "extras": {"masthead": "U.S. Army Corps of Engineers · DVIDS", "headline": "Chicago Harbor Lock Opening Day 2026", "dateline_location": "CHICAGO, ILLINOIS, US", "dateline_date": "April 15, 2026", "byline": "Emily Helton", "map_to_ground_cue_sheet": {"location_label": "CHICAGO, ILLINOIS, US", "coords": "41.8884°N, 87.6064°W", "recommended_spans_m": [1980000, 440000, 76000, 6000, 1400], "basemap_services": ["USGS 3DEP Elevation", "USGSImageryOnly"], "capture_date_rule": "Never label USGS basemap refresh as the clipping's event date; attach archival date only to primary clipping & dated footage."}}};
+const $ = id => document.getElementById(id);
+let cur = 0, timer = null, notes = {};
+
+$('title').textContent = PKG.title;
+$('subtitle').textContent = PKG.subtitle;
+$('meta-line').textContent = `${PKG.source_type}  ·  ${PKG.beats.length} shots  ·  ${PKG.duration_s}s target  ·  ${PKG.verified_facts.length} verified facts`;
+$('shot-summary').textContent = `${PKG.beats.length} timed beats · total ${PKG.duration_s}s`;
+$('footer-src').textContent = `Source: ${PKG.source_ref}`;
+
+PKG.hooks.forEach((h, i) => {
+  const b = document.createElement('button');
+  b.className = 'hook';
+  b.setAttribute('aria-pressed', String(i === 0));
+  b.innerHTML = `<b>Hook ${i + 1} · ${h.angle}</b><span>${h.line}</span>`;
+  b.onclick = () => {
+    Array.from($('hooks').children).forEach((el, j) => el.setAttribute('aria-pressed', String(i === j)));
+    PKG.beats[0].narration = h.line;
+    if (cur === 0) show(0);
+    $('status').textContent = `Active hook switched to: ${h.angle}`;
+  };
+  $('hooks').appendChild(b);
+});
+
+function show(idx) {
+  cur = (idx + PKG.beats.length) % PKG.beats.length;
+  const b = PKG.beats[cur];
+  $('stage-img').src = b.image;
+  $('beat-num').textContent = `Shot ${b.number} / ${PKG.beats.length} · ${b.phase}`;
+  $('beat-time').textContent = b.at;
+  $('beat-title').textContent = b.headline;
+  $('beat-dir').textContent = b.visual_direction;
+  $('beat-narration').textContent = '“' + b.narration + '”';
+  $('beat-audio').textContent = 'Audio: ' + b.audio_cue;
+  $('beat-src').textContent = 'Source: ' + b.source_attribution;
+  $('note').value = notes[b.number] || '';
+  Array.from($('strip').children).forEach((el, i) => el.setAttribute('aria-pressed', String(i === cur)));
+  Array.from($('cards').children).forEach((el, i) => el.classList.toggle('hot', i === cur));
+}
+
+PKG.beats.forEach((b, i) => {
+  const sb = document.createElement('button');
+  sb.innerHTML = `<img src="${b.image}" alt=""><div>${String(b.number).padStart(2,'0')} · ${b.phase}</div>`;
+  sb.onclick = () => show(i);
+  $('strip').appendChild(sb);
+
+  const card = document.createElement('article');
+  card.className = 'shot-card';
+  card.innerHTML = `<img src="${b.image}" alt=""><div class="copy"><div class="row"><span class="tag">${b.at}</span><span class="tag">${b.visual_type}</span></div><h3>${b.number}. ${b.headline}</h3><p>${b.visual_direction}</p><p style="font-family:Georgia,serif;color:#f4efe2">“${b.narration}”</p></div>`;
+  card.onclick = () => { show(i); window.scrollTo({top: 0, behavior: 'smooth'}); };
+  $('cards').appendChild(card);
+});
+
+$('prev').onclick = () => show(cur - 1);
+$('next').onclick = () => show(cur + 1);
+$('play').onclick = () => {
+  if (timer) { clearInterval(timer); timer = null; $('play').textContent = '▶ Preview Timing'; return; }
+  $('play').textContent = '⏸ Stop Preview';
+  timer = setInterval(() => show(cur + 1), 2200);
+};
+$('note').oninput = e => { notes[PKG.beats[cur].number] = e.target.value; $('status').textContent = 'Note saved in tab'; };
+$('export-notes').onclick = () => {
+  const blob = new Blob([JSON.stringify({slug: PKG.slug, harness: PKG.harness, notes}, null, 2)], {type: 'application/json'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = PKG.slug + '-notes.json'; a.click();
+  $('status').textContent = 'Exported notes JSON';
+};
+
+$('facts').innerHTML = (PKG.verified_facts.length ? PKG.verified_facts : [{date:'—', metric:'', statement:'No numeric/dated claims detected; verify source directly.'}]).map(f =>
+  `<li><code>${f.date}${f.metric ? ' · ' + f.metric : ''}</code><div style="margin-top:4px">${f.statement}</div></li>`
+).join('');
+
+$('quotes').innerHTML = (PKG.quotes.length ? PKG.quotes : ['Direct quotes extracted when present in source text.']).map(q =>
+  `<li style="font-family:Georgia,serif">“${q}”</li>`
+).join('');
+
+$('render-plan').textContent = JSON.stringify({audio_plan: PKG.audio_plan, render_manifest: PKG.render_manifest}, null, 2);
+show(0);
+</script>
+</body>
+</html>

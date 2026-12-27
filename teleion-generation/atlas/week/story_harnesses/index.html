@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark">
+<title>Teleion Labs · Generalized Content-to-Story Harnesses</title>
+<style>
+:root{--bg:#090d14;--panel:#121926;--rule:#273447;--ink:#faf6ea;--soft:#a7b5c6;--gold:#f5b041;--mint:#48d1b5;--mono:Menlo,"SF Mono",monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.52 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{width:min(1440px,95%);margin:auto;padding:26px 6px 56px}
+header,.row,.actions,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.row,footer{justify-content:space-between}
+header{border-bottom:1px solid var(--rule);padding-bottom:16px;margin-bottom:24px}
+.brand,.tag{font:12px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.09em}
+.brand{font:700 14px -apple-system,sans-serif;letter-spacing:.14em}
+.brand:before{content:'';display:inline-block;width:10px;height:10px;background:var(--gold);transform:rotate(45deg);margin:0 12px 1px 2px}
+.tag{color:var(--soft)}a{color:var(--gold);text-underline-offset:4px}
+h1,h2,h3,p{margin:0}h1,h2{font-family:Georgia,serif;font-weight:400;letter-spacing:-.035em;line-height:1.1}
+h1{font-size:clamp(36px,4.5vw,62px)}h2{font-size:clamp(24px,3vw,36px)}
+.btn{border:1px solid var(--rule);background:var(--panel);color:var(--ink);padding:8px 13px;border-radius:7px;font:14px/1.3 inherit;text-decoration:none}
+.btn:hover{border-color:var(--gold)}.btn.primary{background:var(--gold);border-color:var(--gold);color:#141008;font-weight:650}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px;margin-top:20px}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:11px;overflow:hidden;display:flex;flex-direction:column}
+.card img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border-bottom:1px solid var(--rule);background:#070b12}
+.card .body{padding:18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card h3{font:600 22px/1.2 Georgia,serif}
+.card p{font-size:14.5px;color:#c3d0dd}
+.pill{display:inline-block;padding:3px 9px;border-radius:99px;font:11.5px var(--mono);border:1px solid var(--rule);background:#0b111b}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:16px}
+.skill{background:#0d1420;border:1px solid var(--rule);border-radius:9px;padding:16px}
+.skill code{display:block;margin-top:9px;padding:9px;border-radius:6px;background:#070b12;font:12px/1.45 var(--mono);color:#90d8ce;overflow-x:auto}
+section{margin-top:34px;padding-top:24px;border-top:1px solid var(--rule)}
+footer{margin-top:38px;padding-top:18px;border-top:1px solid var(--rule);color:var(--soft);font-size:14px}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <span class="brand">Teleion Labs · Story Harnesses</span>
+  <div class="actions">
+    <a class="btn" href="../geofilms/index.html">← GeoFilms 3D Series</a>
+    <a class="btn" href="../stories/index.html">Original Storyboards</a>
+    <a class="btn" href="../publish/index.html">Film Showcase</a>
+    <a class="btn" href="README.md">README</a>
+  </div>
+</header>
+
+<span class="tag">S02 Prompt #23 · Unified Source-Verified Storytelling Architecture</span>
+<h1>Content-to-Story Harnesses</h1>
+<p style="color:#c4d0dd;max-width:80ch;margin-top:10px">
+  Four modular CLI pipelines sharing one zero-hallucination <code>StoryPackage</code> core: deterministic fact/date/quote extraction,
+  computed pacing curves, 16:9 vector storyboard frames, broadcast SRT/VTT captions, CSV shot lists, render manifests, and self-contained interactive HTML reviewers.
+</p>
+
+<section style="margin-top:24px">
+  <div class="row"><h2>End-to-End Verified Storyboards</h2><span class="tag">4 live runs on real public &amp; local inputs</span></div>
+  <div class="grid">
+        <article class="card">
+          <a href="outputs/article_lake_mead/storyboard.html"><img src="outputs/article_lake_mead/frames/shot-01.svg" alt="Lake Mead Keeps Dropping"></a>
+          <div class="body">
+            <div class="row">
+              <span class="pill" style="color:#f5b041;border-color:#f5b04155">article-to-story</span>
+              <span class="tag">6 shots · 42.0s</span>
+            </div>
+            <h3>Lake Mead Keeps Dropping</h3>
+            <p>Water levels are at their lowest since 1937.</p>
+            <div class="tag" style="margin-top:auto">8 verified facts · 3 hooks</div>
+            <div class="actions" style="margin-top:6px">
+              <a class="btn primary" href="outputs/article_lake_mead/storyboard.html">Open Storyboard ↗</a>
+              <a class="btn" href="outputs/article_lake_mead/story.json" target="_blank">JSON</a>
+              <a class="btn" href="outputs/article_lake_mead/shot_list.csv" target="_blank">CSV</a>
+              <a class="btn" href="outputs/article_lake_mead/narration.md" target="_blank">Script</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <a href="outputs/book_darwin_ch3/storyboard.html"><img src="outputs/book_darwin_ch3/frames/shot-01.svg" alt="On the Origin of Species · Ch. III: Struggle for Existence"></a>
+          <div class="body">
+            <div class="row">
+              <span class="pill" style="color:#c68ef7;border-color:#c68ef755">book-chapter-to-story</span>
+              <span class="tag">6 shots · 45.0s</span>
+            </div>
+            <h3>On the Origin of Species · Ch. III: Struggle for Existence</h3>
+            <p>Dramatic chapter adaptation (12 paragraphs · peak tension beat 1 · entities: Nature, Natural Selection, South America, British)</p>
+            <div class="tag" style="margin-top:auto">0 verified facts · 3 hooks</div>
+            <div class="actions" style="margin-top:6px">
+              <a class="btn primary" href="outputs/book_darwin_ch3/storyboard.html">Open Storyboard ↗</a>
+              <a class="btn" href="outputs/book_darwin_ch3/story.json" target="_blank">JSON</a>
+              <a class="btn" href="outputs/book_darwin_ch3/shot_list.csv" target="_blank">CSV</a>
+              <a class="btn" href="outputs/book_darwin_ch3/narration.md" target="_blank">Script</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <a href="outputs/github_fastnoiselite/storyboard.html"><img src="outputs/github_fastnoiselite/frames/shot-01.svg" alt="FastNoiseLite: Architecture &amp; Live Demo Explainer"></a>
+          <div class="body">
+            <div class="row">
+              <span class="pill" style="color:#48d1b5;border-color:#48d1b555">github-project-to-story</span>
+              <span class="tag">6 shots · 42.0s</span>
+            </div>
+            <h3>FastNoiseLite: Architecture &amp; Live Demo Explainer</h3>
+            <p>FastNoise Lite is an extremely portable open source noise generation library with a large selection of noise algorithms. This library focuses on high performance while avoiding platform/language specific features, allowing for easy ports to…</p>
+            <div class="tag" style="margin-top:auto">3 verified facts · 3 hooks</div>
+            <div class="actions" style="margin-top:6px">
+              <a class="btn primary" href="outputs/github_fastnoiselite/storyboard.html">Open Storyboard ↗</a>
+              <a class="btn" href="outputs/github_fastnoiselite/story.json" target="_blank">JSON</a>
+              <a class="btn" href="outputs/github_fastnoiselite/shot_list.csv" target="_blank">CSV</a>
+              <a class="btn" href="outputs/github_fastnoiselite/narration.md" target="_blank">Script</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <a href="outputs/newspaper_chicago_lock/storyboard.html"><img src="outputs/newspaper_chicago_lock/frames/shot-01.svg" alt="Chicago Harbor Lock Opening Day 2026"></a>
+          <div class="body">
+            <div class="row">
+              <span class="pill" style="color:#5dade2;border-color:#5dade255">newspaper-to-story</span>
+              <span class="tag">5 shots · 36.0s</span>
+            </div>
+            <h3>Chicago Harbor Lock Opening Day 2026</h3>
+            <p>U.S. Army Corps of Engineers · DVIDS · CHICAGO, ILLINOIS, US (April 15, 2026) · By Emily Helton</p>
+            <div class="tag" style="margin-top:auto">3 verified facts · 3 hooks</div>
+            <div class="actions" style="margin-top:6px">
+              <a class="btn primary" href="outputs/newspaper_chicago_lock/storyboard.html">Open Storyboard ↗</a>
+              <a class="btn" href="outputs/newspaper_chicago_lock/story.json" target="_blank">JSON</a>
+              <a class="btn" href="outputs/newspaper_chicago_lock/shot_list.csv" target="_blank">CSV</a>
+              <a class="btn" href="outputs/newspaper_chicago_lock/narration.md" target="_blank">Script</a>
+            </div>
+          </div>
+        </article></div>
+</section>
+
+<section>
+  <div class="row"><h2>Reusable CLI Pipelines &amp; Agent Skills</h2><span class="tag">Drop-in SKILL.md templates + Python CLIs</span></div>
+  <div class="skills">
+    <div class="skill">
+      <div class="row"><span class="tag" style="color:#f5b041">article-to-story</span><a href="skills/article-to-story/SKILL.md">SKILL.md ↗</a></div>
+      <p style="font-size:14px;color:#c2cfdc;margin-top:6px">URL, HTML, or Markdown → 3 hook variants, dated facts, quantitative bar charts, causal diagram, narration, SRT/VTT, storyboard.</p>
+      <code>python3 article_to_story.py &lt;input&gt; --out outputs/&lt;slug&gt;</code>
+    </div>
+    <div class="skill">
+      <div class="row"><span class="tag" style="color:#c68ef7">book-chapter-to-story</span><a href="skills/book-chapter-to-story/SKILL.md">SKILL.md ↗</a></div>
+      <p style="font-size:14px;color:#c2cfdc;margin-top:6px">TXT, Markdown, or PDF chapter → narrative arc, entity/character graph, visual metaphors, computed tension curve, voice &amp; ambient map.</p>
+      <code>python3 book_chapter_to_story.py &lt;chapter&gt; --out outputs/&lt;slug&gt;</code>
+    </div>
+    <div class="skill">
+      <div class="row"><span class="tag" style="color:#5dade2">newspaper-to-story</span><a href="skills/newspaper-to-story/SKILL.md">SKILL.md ↗</a></div>
+      <p style="font-size:14px;color:#c2cfdc;margin-top:6px">News clipping or archival dispatch → masthead/dateline/byline separation, chronological timeline, map-to-ground cue sheet, attribution cards.</p>
+      <code>python3 newspaper_to_story.py &lt;clipping&gt; --out outputs/&lt;slug&gt;</code>
+    </div>
+    <div class="skill">
+      <div class="row"><span class="tag" style="color:#48d1b5">github-project-to-story</span><a href="skills/github-project-to-story/SKILL.md">SKILL.md ↗</a></div>
+      <p style="font-size:14px;color:#c2cfdc;margin-top:6px">Local repo or GitHub URL → Problem → Architecture → Measured language footprint → Core design → Live demo shot plan.</p>
+      <code>python3 github_project_to_story.py &lt;repo&gt; --out outputs/&lt;slug&gt;</code>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>Teleion Labs · Generalized Content-to-Story Architecture (core.py + 4 CLI Harnesses + 4 SKILL.md Templates)</span>
+  <span>Validated by test_harnesses.py</span>
+</footer>
+</main>
+</body>
+</html>

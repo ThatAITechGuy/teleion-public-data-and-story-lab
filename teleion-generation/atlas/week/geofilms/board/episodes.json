@@ -1,0 +1,746 @@
+[
+  {
+    "key": "lake",
+    "slug": "lake-mead",
+    "title": "Lake Mead: The Bathtub Ring",
+    "location": "Lake Mead \u00b7 Nevada / Arizona",
+    "coords": "36.069\u00b0N, 114.735\u00b0W",
+    "summary": "From continental Colorado River basin to Hoover Dam's bleached mineral shoreline \u2014 five registered USGS 3DEP + NAIP zoom levels meeting NASA Landsat imagery (2000\u20132022) and NASA SVS 15010 timelapse.",
+    "duration_s": 36.0,
+    "hooks": [
+      {
+        "id": "H1",
+        "strategy": "contrarian_metric",
+        "title": "Twenty-Seven Percent",
+        "line": "In July 2022, America's largest reservoir stood at just 27 percent of capacity \u2014 its lowest point since Hoover Dam first began filling in April 1937."
+      },
+      {
+        "id": "H2",
+        "strategy": "curiosity_gap",
+        "title": "The White Stripe From Space",
+        "line": "A pale mineral rim rings every canyon wall around Lake Mead. Follow the terrain down from 1,980 kilometers to see how 22 years of drought carved it into rock."
+      },
+      {
+        "id": "H3",
+        "strategy": "visual_immersion",
+        "title": "Five Zooms Into Black Canyon",
+        "line": "Start across the entire Southwest, then dive through five real elevation meshes until the concrete arch of Hoover Dam locks into frame."
+      }
+    ],
+    "broll_video": "../assets/broll/mead_timelapse.mp4",
+    "broll_label": "NASA SVS 15010 \u00b7 Annual Landsat Timelapse (2000\u20132022)",
+    "broll_credit": "NASA Scientific Visualization Studio 15010 (Public Domain)",
+    "nasa_compare": {
+      "left_src": "../assets/nasa/lakemead_2000.jpg",
+      "left_label": "Landsat 7 ETM+ \u00b7 July 6, 2000 (Near Full Pool)",
+      "right_src": "../assets/nasa/lakemead_2022.jpg",
+      "right_label": "Landsat 9 OLI-2 \u00b7 July 3, 2022 (27% Capacity)",
+      "mid_src": "../assets/nasa/lakemead_2021.jpg",
+      "mid_label": "Landsat 8 OLI \u00b7 July 8, 2021",
+      "credit": "NASA Earth Observatory \u00b7 Story 150111 (Public Domain)"
+    },
+    "levels": [
+      {
+        "level": 0,
+        "span_m": 1980000,
+        "span_label": "1980.0 km",
+        "min_m": -76.6,
+        "max_m": 3756.5,
+        "relief_m": 3833.1,
+        "mean_m": 1086.2,
+        "bboxEPSG3857": [
+          -13997021.5934,
+          3085340.0067,
+          -11547461.9589,
+          5534899.6411
+        ],
+        "dem_bin": "../assets/terrain/dem-lake-0.bin",
+        "texture_jpg": "../assets/textures/photo-lake-0.jpg",
+        "source_dem_sha256": "e82389813a35c9c4ddf4cd40ca78b14bc3e48e169c84f07473a15da58c89ee3d"
+      },
+      {
+        "level": 1,
+        "span_m": 481000,
+        "span_label": "481.0 km",
+        "min_m": -84.8,
+        "max_m": 3333.1,
+        "relief_m": 3417.8,
+        "mean_m": 1252.6,
+        "bboxEPSG3857": [
+          -13069776.6712,
+          4012584.9289,
+          -12474706.8812,
+          4607654.7189
+        ],
+        "dem_bin": "../assets/terrain/dem-lake-1.bin",
+        "texture_jpg": "../assets/textures/photo-lake-1.jpg",
+        "source_dem_sha256": "0fbeed97e38e8e7c239652c922bc80a5d9532fe883f3968dc3683b2166cc34a6"
+      },
+      {
+        "level": 2,
+        "span_m": 140000,
+        "span_label": "140.0 km",
+        "min_m": 196.4,
+        "max_m": 2892.9,
+        "relief_m": 2696.5,
+        "mean_m": 899.7,
+        "bboxEPSG3857": [
+          -12858842.3693,
+          4223519.2308,
+          -12685641.183,
+          4396720.4171
+        ],
+        "dem_bin": "../assets/terrain/dem-lake-2.bin",
+        "texture_jpg": "../assets/textures/photo-lake-2.jpg",
+        "source_dem_sha256": "8716df24112ed352cd4d5841323c03d12d4103be13c7695fa60a76f32da68810"
+      },
+      {
+        "level": 3,
+        "span_m": 38000,
+        "span_label": "38.0 km",
+        "min_m": 196.4,
+        "max_m": 1560.4,
+        "relief_m": 1364.1,
+        "mean_m": 615.1,
+        "bboxEPSG3857": [
+          -12795747.6514,
+          4286613.9486,
+          -12748735.9009,
+          4333625.6992
+        ],
+        "dem_bin": "../assets/terrain/dem-lake-3.bin",
+        "texture_jpg": "../assets/textures/photo-lake-3.jpg",
+        "source_dem_sha256": "4e6d2ec19ed517d3377320e3e53b5289b419f7d966716013c13e51d7d6768d34"
+      },
+      {
+        "level": 4,
+        "span_m": 6200,
+        "span_label": "6.20 km",
+        "min_m": 329.5,
+        "max_m": 890.1,
+        "relief_m": 560.5,
+        "mean_m": 363.6,
+        "bboxEPSG3857": [
+          -12776076.9453,
+          4306284.6548,
+          -12768406.607,
+          4313954.993
+        ],
+        "dem_bin": "../assets/terrain/dem-lake-4.bin",
+        "texture_jpg": "../assets/textures/photo-lake-4.jpg",
+        "source_dem_sha256": "06602a151ab58777a38d9694f6cf72717e664b31bf5ac9a455f073d73ef81741"
+      }
+    ],
+    "shots": [
+      {
+        "number": 1,
+        "label": "Continental Basin",
+        "in_s": 0.0,
+        "out_s": 4.0,
+        "duration_s": 4.0,
+        "timecode": "00:00 \u2013 00:04",
+        "layer": "3DEP + NAIP Level 0 (1,980 km)",
+        "action": "Orbit high above the Colorado River watershed showing snowpack mountains feeding the arid Mojave basin.",
+        "narration": "Across seven states and northern Mexico, one river system feeds more than forty million people.",
+        "sfx": "Low sub-bass pulse + desert wind swell",
+        "lower_third": "USGS 3DEP / NAIP Service (Scale: 1,980 km)",
+        "thumb": "frames/lake-01.jpg"
+      },
+      {
+        "number": 2,
+        "label": "Mojave & Basin Rim",
+        "in_s": 4.0,
+        "out_s": 8.0,
+        "duration_s": 4.0,
+        "timecode": "00:04 \u2013 00:08",
+        "layer": "3DEP + NAIP Level 1 (481 km)",
+        "action": "Smooth camera plunge from continental relief down onto the Mojave Desert and Colorado Plateau edge.",
+        "narration": "Nearly all of that stored water converges behind a single concrete plug in Black Canyon.",
+        "sfx": "Subtle whoosh on zoom transition",
+        "lower_third": "USGS 3DEP 10m DEM \u00b7 Mojave Region (481 km)",
+        "thumb": "frames/lake-02.jpg"
+      },
+      {
+        "number": 3,
+        "label": "Lake Mead Arms",
+        "in_s": 8.0,
+        "out_s": 12.0,
+        "duration_s": 4.0,
+        "timecode": "00:08 \u2013 00:12",
+        "layer": "3DEP + NAIP Level 2 (140 km)",
+        "action": "Tilt into oblique 3D perspective revealing Overton Arm, Virgin Basin, and Boulder Basin topography.",
+        "narration": "From orbit, Lake Mead looks like a branching blue fracture cut through red canyon rock.",
+        "sfx": "Crystalline string harmonic rises",
+        "lower_third": "USGS 3DEP + NAIP \u00b7 Lake Mead Basin (140 km)",
+        "thumb": "frames/lake-03.jpg"
+      },
+      {
+        "number": 4,
+        "label": "Boulder Basin Relief",
+        "in_s": 12.0,
+        "out_s": 16.0,
+        "duration_s": 4.0,
+        "timecode": "00:12 \u2013 00:16",
+        "layer": "3DEP + NAIP Level 3 (38 km)",
+        "action": "Drop lower over Boulder Basin as real 3DEP canyon walls rise steeply above the water surface.",
+        "narration": "Notice the bleached mineral bathtub ring tracing every shoreline inlet.",
+        "sfx": "Soft sonar ping over ambient bed",
+        "lower_third": "USGS 3DEP + NAIP \u00b7 Boulder Basin (38 km)",
+        "thumb": "frames/lake-04.jpg"
+      },
+      {
+        "number": 5,
+        "label": "Hoover Dam Ground Detail",
+        "in_s": 16.0,
+        "out_s": 20.0,
+        "duration_s": 4.0,
+        "timecode": "00:16 \u2013 00:20",
+        "layer": "3DEP + NAIP Level 4 (6.2 km)",
+        "action": "Lock onto 6.2 km ground-level detail over Hoover Dam, intake towers, and exposed shoreline benches.",
+        "narration": "Right beside the intake towers, exposed rock marks more than a hundred and seventy feet of missing water.",
+        "sfx": "Deep metallic dam resonance",
+        "lower_third": "USGS 3DEP + NAIP \u00b7 Hoover Dam (6.2 km)",
+        "thumb": "frames/lake-05.jpg"
+      },
+      {
+        "number": 6,
+        "label": "Landsat 2000 vs 2022 Wipe",
+        "in_s": 20.0,
+        "out_s": 25.0,
+        "duration_s": 5.0,
+        "timecode": "00:20 \u2013 00:25",
+        "layer": "NASA Earth Observatory Comparison",
+        "action": "Horizontal wipe comparing July 6, 2000 Landsat 7 ETM+ against July 3, 2022 Landsat 9 OLI-2.",
+        "narration": "Slide twenty-two years forward: July 2000 on the left, July 2022 on the right. Capacity dropped from near full to twenty-seven percent.",
+        "sfx": "Crisp divider sweep + data click",
+        "lower_third": "NASA Earth Observatory \u00b7 July 6, 2000 vs July 3, 2022",
+        "thumb": "frames/lake-06.jpg"
+      },
+      {
+        "number": 7,
+        "label": "Annual Satellite Timelapse",
+        "in_s": 25.0,
+        "out_s": 32.0,
+        "duration_s": 7.0,
+        "timecode": "00:25 \u2013 00:32",
+        "layer": "NASA SVS 15010 (mead.mp4)",
+        "action": "Play real 6.67s NASA Scientific Visualization Studio Landsat timelapse showing shoreline retreat year by year.",
+        "narration": "Year after year, the Overton Arm narrows and dry sediment deltas push out into what used to be deep water.",
+        "sfx": "Minimal piano pulse ticking per year",
+        "lower_third": "NASA SVS 15010 \u00b7 Landsat Timelapse 2000\u20132022",
+        "thumb": "frames/lake-07.jpg"
+      },
+      {
+        "number": 8,
+        "label": "Provenance & Relief Hold",
+        "in_s": 32.0,
+        "out_s": 36.0,
+        "duration_s": 4.0,
+        "timecode": "00:32 \u2013 00:36",
+        "layer": "3D Relief Closing Slate",
+        "action": "Pull slowly upward over the 3D Boulder Basin DEM mesh with verified source dates and credits.",
+        "narration": "Every meter of rock and every acquisition date comes straight from public federal elevation and satellite records.",
+        "sfx": "Final warm chord decay to silence",
+        "lower_third": "Sources: USGS 3DEP \u00b7 USGS NAIP \u00b7 NASA EO \u00b7 NASA SVS 15010",
+        "thumb": "frames/lake-08.jpg"
+      }
+    ],
+    "proof_film": "../films/Lake-Mead-Map-to-Ground.mp4"
+  },
+  {
+    "key": "port",
+    "slug": "port-of-long-beach",
+    "title": "Port of Long Beach: Waiting to Unload",
+    "location": "San Pedro Bay \u00b7 California",
+    "coords": "33.750\u00b0N, 118.201\u00b0W",
+    "summary": "From Southern California's coastal mountains down to San Pedro Bay's container piers \u2014 pairing 5-scale USGS 3DEP + NAIP terrain with NASA's October 10, 2021 ship-queue imagery and public-domain DVIDS dockside B-roll.",
+    "duration_s": 36.0,
+    "hooks": [
+      {
+        "id": "H1",
+        "strategy": "contrarian_metric",
+        "title": "Two Ports, One Bottleneck",
+        "line": "On October 10, 2021, Landsat 8 looked down on San Pedro Bay and counted dozens of container ships anchored offshore outside America's two busiest ports."
+      },
+      {
+        "id": "H2",
+        "strategy": "curiosity_gap",
+        "title": "Dots Outside the Breakwater",
+        "line": "Zoom in past the Los Angeles basin and tiny bright specks appear across open Pacific water. Each speck is a thousand-foot vessel waiting for a single crane slot."
+      },
+      {
+        "id": "H3",
+        "strategy": "visual_immersion",
+        "title": "From Coastal Range to Gantry Crane",
+        "line": "Drop from Southern California's mountain rim straight onto the steel breakwaters and container stacks of Long Beach."
+      }
+    ],
+    "broll_video": "../assets/broll/lb1_clip.mp4",
+    "broll_label": "DVIDS DOD_108693783 \u00b7 Long Beach Sea Port B-Roll (Mani Albrecht)",
+    "broll_credit": "DVIDS / Mani Albrecht \u00b7 Nov 2021 (Public Domain)",
+    "nasa_compare": {
+      "left_src": "../assets/nasa/longbeach_2021.jpg",
+      "left_label": "NASA Landsat 8 OLI \u00b7 Oct 10, 2021 (San Pedro Bay Queue)",
+      "right_src": "../assets/nasa/longbeach_pia24902.jpg",
+      "right_label": "NASA/JPL-Caltech PIA24902 \u00b7 Port Backup Overview",
+      "mid_src": "../assets/textures/photo-port-4.jpg",
+      "mid_label": "USGS NAIP Pier Detail (4.85 km)",
+      "credit": "NASA Earth Observatory 148956 & JPL PIA24902 (Public Domain)"
+    },
+    "levels": [
+      {
+        "level": 0,
+        "span_m": 1980000,
+        "span_label": "1980.0 km",
+        "min_m": -72.5,
+        "max_m": 3890.3,
+        "relief_m": 3962.8,
+        "mean_m": 646.7,
+        "bboxEPSG3857": [
+          -14348738.0074,
+          2804619.4535,
+          -11967412.2551,
+          5185945.2058
+        ],
+        "dem_bin": "../assets/terrain/dem-port-0.bin",
+        "texture_jpg": "../assets/textures/photo-port-0.jpg",
+        "source_dem_sha256": "4ad304a4a78fd83a4865aecacc376cc581d93459e31023bd7d8009a0247f6795"
+      },
+      {
+        "level": 1,
+        "span_m": 448000,
+        "span_label": "448.0 km",
+        "min_m": -72.5,
+        "max_m": 3110.4,
+        "relief_m": 3182.9,
+        "mean_m": 424.5,
+        "bboxEPSG3857": [
+          -13427477.6406,
+          3725879.8203,
+          -12888672.6219,
+          4264684.839
+        ],
+        "dem_bin": "../assets/terrain/dem-port-1.bin",
+        "texture_jpg": "../assets/textures/photo-port-1.jpg",
+        "source_dem_sha256": "b85971c92b3a6d44ad24f723299c4e5924975a3fca665cd6af4de397611627cc"
+      },
+      {
+        "level": 2,
+        "span_m": 96000,
+        "span_label": "96.0 km",
+        "min_m": -2.0,
+        "max_m": 1401.4,
+        "relief_m": 1403.4,
+        "mean_m": 78.2,
+        "bboxEPSG3857": [
+          -13215804.2404,
+          3937553.2205,
+          -13100346.0221,
+          4053011.4388
+        ],
+        "dem_bin": "../assets/terrain/dem-port-2.bin",
+        "texture_jpg": "../assets/textures/photo-port-2.jpg",
+        "source_dem_sha256": "62eb5211026a750070806ddf8728cef640cdd48cca909ca458c20a4081a25f4b"
+      },
+      {
+        "level": 3,
+        "span_m": 15400,
+        "span_label": "15.4 km",
+        "min_m": -4.5,
+        "max_m": 107.6,
+        "relief_m": 112.1,
+        "mean_m": 4.9,
+        "bboxEPSG3857": [
+          -13167335.8425,
+          3986021.6184,
+          -13148814.42,
+          4004543.0409
+        ],
+        "dem_bin": "../assets/terrain/dem-port-3.bin",
+        "texture_jpg": "../assets/textures/photo-port-3.jpg",
+        "source_dem_sha256": "410474de352c3e6e58244dbf2b5af0496c97feda65546181be66f967d1334b39"
+      },
+      {
+        "level": 4,
+        "span_m": 4850,
+        "span_label": "4.85 km",
+        "min_m": -4.7,
+        "max_m": 15.9,
+        "relief_m": 20.5,
+        "mean_m": 2.6,
+        "bboxEPSG3857": [
+          -13160991.654,
+          3992365.8069,
+          -13155158.6086,
+          3998198.8523
+        ],
+        "dem_bin": "../assets/terrain/dem-port-4.bin",
+        "texture_jpg": "../assets/textures/photo-port-4.jpg",
+        "source_dem_sha256": "0583b44f0e86f29cf9dfb50ed718d61f6d4e6f42b297abc202395505185e790d"
+      }
+    ],
+    "shots": [
+      {
+        "number": 1,
+        "label": "Pacific Coast Relief",
+        "in_s": 0.0,
+        "out_s": 4.0,
+        "duration_s": 4.0,
+        "timecode": "00:00 \u2013 00:04",
+        "layer": "3DEP + NAIP Level 0 (1,980 km)",
+        "action": "Establish California coastline and Transverse Ranges framing the Pacific gateway.",
+        "narration": "Nearly forty percent of America's containerized imports funnel through one sheltered stretch of Southern California coast.",
+        "sfx": "Oceanic low pad + distant foghorn shimmer",
+        "lower_third": "USGS 3DEP / NAIP Service (Scale: 1,980 km)",
+        "thumb": "frames/port-01.jpg"
+      },
+      {
+        "number": 2,
+        "label": "Los Angeles Basin",
+        "in_s": 4.0,
+        "out_s": 8.0,
+        "duration_s": 4.0,
+        "timecode": "00:04 \u2013 00:08",
+        "layer": "3DEP + NAIP Level 1 (448 km)",
+        "action": "Zoom past the San Gabriel Mountains into the dense metropolitan plain meeting San Pedro Bay.",
+        "narration": "Behind the harbor sits a flat coastal plain threaded with rail yards and freight corridors.",
+        "sfx": "Soft rhythmic marimba pulse enters",
+        "lower_third": "USGS 3DEP + NAIP \u00b7 Southern California (448 km)",
+        "thumb": "frames/port-02.jpg"
+      },
+      {
+        "number": 3,
+        "label": "San Pedro Bay Shelf",
+        "in_s": 8.0,
+        "out_s": 12.0,
+        "duration_s": 4.0,
+        "timecode": "00:08 \u2013 00:12",
+        "layer": "3DEP + NAIP Level 2 (96 km)",
+        "action": "Angle low across Palos Verdes Peninsula and the federal breakwater protecting twin ports.",
+        "narration": "Two side-by-side complexes \u2014 Los Angeles and Long Beach \u2014 share a single deep-water harbor mouth.",
+        "sfx": "Subtle harbor buoy chime",
+        "lower_third": "USGS 3DEP + NAIP \u00b7 San Pedro Bay (96 km)",
+        "thumb": "frames/port-03.jpg"
+      },
+      {
+        "number": 4,
+        "label": "Twin Breakwater & Piers",
+        "in_s": 12.0,
+        "out_s": 16.0,
+        "duration_s": 4.0,
+        "timecode": "00:12 \u2013 00:16",
+        "layer": "3DEP + NAIP Level 3 (15.4 km)",
+        "action": "Zoom onto artificial landfill piers, channel cuts, and the Gerald Desmond / Long Beach International Gateway span.",
+        "narration": "Every rectangular finger of land here was engineered to berth ultra-large container vessels.",
+        "sfx": "Mechanical pulse tightens",
+        "lower_third": "USGS 3DEP + NAIP \u00b7 Twin Ports Complex (15.4 km)",
+        "thumb": "frames/port-04.jpg"
+      },
+      {
+        "number": 5,
+        "label": "Container Yard Grid",
+        "in_s": 16.0,
+        "out_s": 20.0,
+        "duration_s": 4.0,
+        "timecode": "00:16 \u2013 00:20",
+        "layer": "3DEP + NAIP Level 4 (4.85 km)",
+        "action": "Drop to 4.85 km scale showing crisp crane rows, chassis lanes, and stacked steel boxes.",
+        "narration": "When warehouse space fills inland, every link from ship to crane to truck backs up into the bay.",
+        "sfx": "Crisp click-track cadence",
+        "lower_third": "USGS 3DEP + NAIP \u00b7 Long Beach Piers (4.85 km)",
+        "thumb": "frames/port-05.jpg"
+      },
+      {
+        "number": 6,
+        "label": "NASA Oct 10, 2021 Queue",
+        "in_s": 20.0,
+        "out_s": 25.0,
+        "duration_s": 5.0,
+        "timecode": "00:20 \u2013 00:25",
+        "layer": "NASA Landsat 8 OLI + PIA24902",
+        "action": "Compare NASA's October 10, 2021 Landsat view against JPL PIA24902 showing anchored vessels outside the breakwater.",
+        "narration": "On October tenth, 2021, NASA's Landsat eight captured the queue from seven hundred kilometers up \u2014 bright hulls waiting miles offshore.",
+        "sfx": "Clean comparison sweep SFX",
+        "lower_third": "NASA Earth Observatory 148956 \u00b7 Oct 10, 2021",
+        "thumb": "frames/port-06.jpg"
+      },
+      {
+        "number": 7,
+        "label": "Dockside Crane B-Roll",
+        "in_s": 25.0,
+        "out_s": 32.0,
+        "duration_s": 7.0,
+        "timecode": "00:25 \u2013 00:32",
+        "layer": "DVIDS DOD_108693783 & 108694070",
+        "action": "Cut to real public-domain DVIDS ground video of gantry cranes hoisting containers onto waiting chassis.",
+        "narration": "At ground level, each lift takes minutes, yet clearing a single mega-ship demands thousands of synchronized crane cycles.",
+        "sfx": "Authentic industrial rhythm beneath voice",
+        "lower_third": "DVIDS \u00b7 Mani Albrecht \u00b7 Nov 2021 (Public Domain)",
+        "thumb": "frames/port-07.jpg"
+      },
+      {
+        "number": 8,
+        "label": "Supply Chain Closing Slate",
+        "in_s": 32.0,
+        "out_s": 36.0,
+        "duration_s": 4.0,
+        "timecode": "00:32 \u2013 00:36",
+        "layer": "3D Harbor Relief Hold",
+        "action": "Pull upward over the Long Beach piers with dated federal provenance credits.",
+        "narration": "Satellite imagery, elevation grids, and dockside footage let us read global logistics from orbit down to one container latch.",
+        "sfx": "Warm synth fade out",
+        "lower_third": "Sources: USGS 3DEP/NAIP \u00b7 NASA EO 148956 \u00b7 JPL PIA24902 \u00b7 DVIDS",
+        "thumb": "frames/port-08.jpg"
+      }
+    ],
+    "proof_film": ""
+  },
+  {
+    "key": "lock",
+    "slug": "chicago-harbor-lock",
+    "title": "Chicago Harbor Lock: The Two-Foot Gate",
+    "location": "Chicago River Mouth \u00b7 Illinois",
+    "coords": "41.8884\u00b0N, 87.6064\u00b0W",
+    "summary": "From the Great Lakes watershed down to a 600-foot concrete chamber beside Navy Pier \u2014 linking 5-scale USGS 3DEP + NAIP tiles with NASA ISS041 orbital photography and USACE Chicago District's April 15, 2026 Opening Day B-roll.",
+    "duration_s": 36.0,
+    "hooks": [
+      {
+        "id": "H1",
+        "strategy": "contrarian_metric",
+        "title": "One Gate Between Two Watersheds",
+        "line": "Just south of Navy Pier, a single concrete lock separates Lake Michigan from a river engineered to flow backward away from the lake."
+      },
+      {
+        "id": "H2",
+        "strategy": "curiosity_gap",
+        "title": "Eleven Meters of Relief, Millions Protected",
+        "line": "Chicago's lakefront looks almost tabletop-flat on a 3D elevation map \u2014 which is exactly why two feet of water-level difference requires steel sector gates."
+      },
+      {
+        "id": "H3",
+        "strategy": "visual_immersion",
+        "title": "From the Space Station to the Sector Gate",
+        "line": "Track the Lake Michigan shoreline down from an International Space Station photograph until the gates of Chicago Harbor Lock swing open for spring traffic."
+      }
+    ],
+    "broll_video": "../assets/broll/lockvid_clip.mp4",
+    "broll_label": "DVIDS DOD_111630544 \u00b7 Chicago Harbor Lock Opening Day 2026 (Emily Helton)",
+    "broll_credit": "USACE Chicago District / DVIDS \u00b7 Emily Helton \u00b7 Apr 15, 2026",
+    "nasa_compare": {
+      "left_src": "../assets/nasa/chicago_iss041.jpg",
+      "left_label": "NASA ISS041-E-103791 \u00b7 Chicago & 26 km Lakefront (Oct 2014)",
+      "right_src": "../assets/textures/photo-lock-4.jpg",
+      "right_label": "USGS NAIP \u00b7 Chicago Harbor Lock Chamber (1.37 km)",
+      "mid_src": "../assets/textures/photo-lock-3.jpg",
+      "mid_label": "USGS NAIP \u00b7 Chicago Loop & Navy Pier (5.9 km)",
+      "credit": "NASA Earth Observatory 84943 (ISS041) & USGS National Map"
+    },
+    "levels": [
+      {
+        "level": 0,
+        "span_m": 1980000,
+        "span_label": "1980.0 km",
+        "min_m": -118.3,
+        "max_m": 1521.6,
+        "relief_m": 1639.9,
+        "mean_m": 290.6,
+        "bboxEPSG3857": [
+          -11082146.4853,
+          3814430.2897,
+          -8422453.1911,
+          6474123.5839
+        ],
+        "dem_bin": "../assets/terrain/dem-lock-0.bin",
+        "texture_jpg": "../assets/textures/photo-lock-0.jpg",
+        "source_dem_sha256": "22115ae534d4219da3dc0c2ae1b2e147237e44563c16fe2f0187429d65c7c97c"
+      },
+      {
+        "level": 1,
+        "span_m": 440000,
+        "span_label": "440.0 km",
+        "min_m": 131.3,
+        "max_m": 415.2,
+        "relief_m": 283.8,
+        "mean_m": 230.9,
+        "bboxEPSG3857": [
+          -10047821.3154,
+          4848755.4597,
+          -9456778.3611,
+          5439798.414
+        ],
+        "dem_bin": "../assets/terrain/dem-lock-1.bin",
+        "texture_jpg": "../assets/textures/photo-lock-1.jpg",
+        "source_dem_sha256": "c89134fad2671548b26b173acf94315ef0b9a51d9f1a6c5b2c66066b4635de11"
+      },
+      {
+        "level": 2,
+        "span_m": 76000,
+        "span_label": "76.0 km",
+        "min_m": 96.2,
+        "max_m": 263.3,
+        "relief_m": 167.1,
+        "mean_m": 187.8,
+        "bboxEPSG3857": [
+          -9803344.457,
+          5093232.3181,
+          -9701255.2195,
+          5195321.5556
+        ],
+        "dem_bin": "../assets/terrain/dem-lock-2.bin",
+        "texture_jpg": "../assets/textures/photo-lock-2.jpg",
+        "source_dem_sha256": "b3a71544b156beb497c04fe57623f0642d80571517ba5f96ecd4b284d5bac3c5"
+      },
+      {
+        "level": 3,
+        "span_m": 5900,
+        "span_label": "5.90 km",
+        "min_m": 174.4,
+        "max_m": 194.2,
+        "relief_m": 19.8,
+        "mean_m": 177.4,
+        "bboxEPSG3857": [
+          -9756262.5126,
+          5140314.2625,
+          -9748337.1639,
+          5148239.6112
+        ],
+        "dem_bin": "../assets/terrain/dem-lock-3.bin",
+        "texture_jpg": "../assets/textures/photo-lock-3.jpg",
+        "source_dem_sha256": "72d762dee067d97e6da0384490e5ff782cbaa3ba7cf0b10aba2ea15e539fbeb5"
+      },
+      {
+        "level": 4,
+        "span_m": 1370,
+        "span_label": "1.37 km",
+        "min_m": 175.2,
+        "max_m": 186.4,
+        "relief_m": 11.2,
+        "mean_m": 176.7,
+        "bboxEPSG3857": [
+          -9753219.9846,
+          5143356.7904,
+          -9751379.6918,
+          5145197.0833
+        ],
+        "dem_bin": "../assets/terrain/dem-lock-4.bin",
+        "texture_jpg": "../assets/textures/photo-lock-4.jpg",
+        "source_dem_sha256": "97242d3d915828d669a0e6dd367249a10e10417a356d7598e8f7f27fd741096e"
+      }
+    ],
+    "shots": [
+      {
+        "number": 1,
+        "label": "Great Lakes Watershed",
+        "in_s": 0.0,
+        "out_s": 4.0,
+        "duration_s": 4.0,
+        "timecode": "00:00 \u2013 00:04",
+        "layer": "3DEP + NAIP Level 0 (1,980 km)",
+        "action": "Open across the glacial basins of the Midwest showing Lake Michigan meeting the continental divide.",
+        "narration": "Across nearly two thousand kilometers of glacial plains, Lake Michigan sits just meters above the Mississippi watershed.",
+        "sfx": "Glass-like ambient pad + lake breeze",
+        "lower_third": "USGS 3DEP / NAIP Service (Scale: 1,980 km)",
+        "thumb": "frames/lock-01.jpg"
+      },
+      {
+        "number": 2,
+        "label": "Southern Lake Michigan",
+        "in_s": 4.0,
+        "out_s": 8.0,
+        "duration_s": 4.0,
+        "timecode": "00:04 \u2013 00:08",
+        "layer": "3DEP + NAIP Level 1 (440 km)",
+        "action": "Glide south along the Lake Michigan shoreline toward the Chicago metropolitan arc.",
+        "narration": "For two centuries, the mouth of the Chicago River served as the natural hinge between lake shipping and inland rivers.",
+        "sfx": "Soft plucked strings pulse",
+        "lower_third": "USGS 3DEP + NAIP \u00b7 Lake Michigan Basin (440 km)",
+        "thumb": "frames/lock-02.jpg"
+      },
+      {
+        "number": 3,
+        "label": "Chicagoland Shoreline",
+        "in_s": 8.0,
+        "out_s": 12.0,
+        "duration_s": 4.0,
+        "timecode": "00:08 \u2013 00:12",
+        "layer": "3DEP + NAIP Level 2 (76 km)",
+        "action": "Sweep across 76 km of flat glacial lakebed terrain meeting downtown towers and breakwaters.",
+        "narration": "In 1900, engineers reversed the river's flow to protect the city's drinking water in Lake Michigan.",
+        "sfx": "Low architectural drone builds",
+        "lower_third": "USGS 3DEP + NAIP \u00b7 Chicago Metro (76 km)",
+        "thumb": "frames/lock-03.jpg"
+      },
+      {
+        "number": 4,
+        "label": "The Loop & Navy Pier",
+        "in_s": 12.0,
+        "out_s": 16.0,
+        "duration_s": 4.0,
+        "timecode": "00:12 \u2013 00:16",
+        "layer": "3DEP + NAIP Level 3 (5.9 km)",
+        "action": "Dive to 5.9 km directly over the Loop, Lake Shore Drive, and the harbor mouth beside Navy Pier.",
+        "narration": "Today, controlling that boundary falls to one busy maritime structure right beside Navy Pier.",
+        "sfx": "Crisp mechanical click cadence",
+        "lower_third": "USGS 3DEP + NAIP \u00b7 Chicago Loop (5.9 km)",
+        "thumb": "frames/lock-04.jpg"
+      },
+      {
+        "number": 5,
+        "label": "Lock Chamber Micro-Relief",
+        "in_s": 16.0,
+        "out_s": 20.0,
+        "duration_s": 4.0,
+        "timecode": "00:16 \u2013 00:20",
+        "layer": "3DEP + NAIP Level 4 (1.37 km)",
+        "action": "Resolve down to 1.37 km over the 600-foot-long, 80-foot-wide lock chamber and outer seawall.",
+        "narration": "Inside an eighty-foot-wide concrete chamber, triangular sector gates step boats cleanly between lake level and river level.",
+        "sfx": "Water sluice rush SFX",
+        "lower_third": "USGS 3DEP + NAIP \u00b7 Chicago Harbor Lock (1.37 km)",
+        "thumb": "frames/lock-05.jpg"
+      },
+      {
+        "number": 6,
+        "label": "ISS041 Orbital View",
+        "in_s": 20.0,
+        "out_s": 25.0,
+        "duration_s": 5.0,
+        "timecode": "00:20 \u2013 00:25",
+        "layer": "NASA ISS041-E-103791 Comparison",
+        "action": "Wipe from astronaut photography aboard the International Space Station to USGS NAIP lock detail.",
+        "narration": "Astronauts aboard the Space Station captured twenty-six kilometers of shoreline \u2014 and the exact point where river and lake meet.",
+        "sfx": "Clean wipe transition SFX",
+        "lower_third": "NASA Earth Observatory 84943 \u00b7 ISS041 (Public Domain)",
+        "thumb": "frames/lock-06.jpg"
+      },
+      {
+        "number": 7,
+        "label": "USACE Opening Day B-Roll",
+        "in_s": 25.0,
+        "out_s": 32.0,
+        "duration_s": 7.0,
+        "timecode": "00:25 \u2013 00:32",
+        "layer": "DVIDS DOD_111630544 (Apr 15, 2026)",
+        "action": "Play real USACE Chicago District DVIDS ground video from April 15, 2026 lock reopening after off-season repairs.",
+        "narration": "On April fifteenth, 2026, U.S. Army Corps of Engineers crews finished winter repairs and swung the gates open for the summer season.",
+        "sfx": "Water lapping + lock horn undertone",
+        "lower_third": "USACE Chicago District / DVIDS \u00b7 Emily Helton \u00b7 Apr 15, 2026",
+        "thumb": "frames/lock-07.jpg"
+      },
+      {
+        "number": 8,
+        "label": "Waterfront Closing Hold",
+        "in_s": 32.0,
+        "out_s": 36.0,
+        "duration_s": 4.0,
+        "timecode": "00:32 \u2013 00:36",
+        "layer": "3D Lakefront Closing Slate",
+        "action": "Hold above the Chicago Harbor Lock 3D relief tile with complete public-domain provenance credits.",
+        "narration": "From orbital photography to real-time lock operations, public geographic data tells the full engineering story.",
+        "sfx": "Clean harmonic resolution fade",
+        "lower_third": "Sources: USGS 3DEP/NAIP \u00b7 NASA ISS041 \u00b7 USACE / DVIDS",
+        "thumb": "frames/lock-08.jpg"
+      }
+    ],
+    "proof_film": ""
+  }
+]

@@ -1,0 +1,483 @@
+[
+  {
+    "slug": "lake",
+    "file": "Lake-Mead-Zoom",
+    "name": "Lake Mead",
+    "title": "Lake Mead: Forty Years of Recession from Orbit to Hoover Dam",
+    "location": "LAKE MEAD · NEVADA / ARIZONA",
+    "coords": "36.069°N, 114.735°W",
+    "accent": "#f5b041",
+    "duration": 30,
+    "intro": "From a 1,980-kilometer regional relief view over the American Southwest down to Hoover Dam: verified USGS 3DEP terrain, pixel-registered Landsat imagery from 2000 to 2022, and NASA's 1985–2025 time series.",
+    "extra": "Basemap elevation and satellite layers come from the USGS National Map 3DEP and USGSImageryOnly services (composite basemaps, not single capture dates). Dated comparisons use Landsat 7 ETM+ (July 6, 2000), Landsat 8 OLI (July 8, 2021), Landsat 9 OLI-2 (July 3, 2022), USGS ground photography of Hoover Dam, and NASA SVS visualization #15010 (1985–2025).",
+    "bytes": 17870788,
+    "qa": {
+      "file": "Lake-Mead-Zoom.mp4",
+      "bytes": 17870788,
+      "sha256": "24ba3f25eeec124790189dbe984d2825a47162f2d3f49341653374ccec7567b7",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "frame_count": 720,
+      "fps": "24/1",
+      "duration": 30.0,
+      "loudness_lufs": -15.8,
+      "true_peak_dbtp": -4.4,
+      "fast_start": true,
+      "subtitle_cues": 4,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "profile": "High",
+          "codec_type": "video",
+          "width": 1920,
+          "height": 1080,
+          "pix_fmt": "yuv420p",
+          "color_space": "bt709",
+          "color_transfer": "bt709",
+          "color_primaries": "bt709",
+          "field_order": "progressive",
+          "r_frame_rate": "24/1",
+          "start_time": "0.000000",
+          "duration": "30.000000",
+          "bit_rate": "4502442",
+          "nb_frames": "720"
+        },
+        {
+          "codec_name": "aac",
+          "profile": "LC",
+          "codec_type": "audio",
+          "sample_rate": "48000",
+          "channels": 2,
+          "r_frame_rate": "0/0",
+          "start_time": "0.000000",
+          "duration": "30.000000",
+          "bit_rate": "257559",
+          "nb_frames": "1407"
+        }
+      ]
+    },
+    "captions": "data:text/vtt;base64,V0VCVlRUCgoxCjAwOjAwOjAwLjYwMCAtLT4gMDA6MDA6MDguOTQwCkRlc2NlbmRpbmcgYWNyb3NzIHRoZSBDb2xvcmFkbyBQbGF0ZWF1IGluIHJlYWwKVS5TLkcuUy4gZWxldmF0aW9uIHJlbGllZiwgQmxhY2sgQ2FueW9uCm5hcnJvd3MgYXJvdW5kIEFtZXJpY2EncyBsYXJnZXN0IHJlc2Vydm9pci4KCjIKMDA6MDA6MTEuNjAwIC0tPiAwMDowMDoyMi4wNjAKRnJvbSBKdWx5IHR3byB0aG91c2FuZCB0byBKdWx5IHR3ZW50eQp0d2VudHktdHdvLCBMYW5kc2F0IHRyYWNrZWQgTGFrZSBNZWFkIGZhbGxpbmcKdG8gdHdlbnR5LXNldmVuIHBlcmNlbnQgY2FwYWNpdHkg4oCUIGl0cyBsb3dlc3QKbGV2ZWwgc2luY2UgQXByaWwgbmluZXRlZW4gdGhpcnR5LXNldmVuLgoKMwowMDowMDoyMi4yNDAgLS0+IDAwOjAwOjI4LjEyMApBYm92ZSBIb292ZXIgRGFtLCBwYWxlIG1pbmVyYWwgcmluZ3MgZXhwb3NlCmRlY2FkZXMgb2YgbG9zdCB3YXRlciBhY3Jvc3MgdGhlIGNhbnlvbiB3YWxscy4KCjQKMDA6MDA6MjguMzAwIC0tPiAwMDowMDoyOC44NTAKQ29tcHJlc3NlZCBpbnRvIGZvdXIgZGVjYWRlcyBvZiBzYXRlbGxpdGUKZnJhbWVzLCBhIHNocmlua2luZyBzaG9yZWxpbmUgbWFwcyB0aGUgV2VzdGVybgptZWdhZHJvdWdodC4K",
+    "sources": [
+      {
+        "label": "USGS 3DEP Elevation & National Map Imagery",
+        "url": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+      },
+      {
+        "label": "NASA Earth Observatory · Lake Mead Keeps Dropping (2022)",
+        "url": "https://science.nasa.gov/earth/earth-observatory/lake-mead-keeps-dropping-150111/"
+      },
+      {
+        "label": "NASA Scientific Visualization Studio #15010 (1985–2025)",
+        "url": "https://svs.gsfc.nasa.gov/15010/"
+      },
+      {
+        "label": "USGS Media · Lake Mead at Hoover Dam",
+        "url": "https://www.usgs.gov/media/images/lake-mead-1"
+      }
+    ],
+    "narration": [
+      {
+        "start": 0.6,
+        "text": "Descending across the Colorado Plateau in real U.S.G.S. elevation relief, Black Canyon narrows around America's largest reservoir."
+      },
+      {
+        "start": 11.6,
+        "text": "From July two thousand to July twenty twenty-two, Landsat tracked Lake Mead falling to twenty-seven percent capacity — its lowest level since April nineteen thirty-seven."
+      },
+      {
+        "start": 18.5,
+        "text": "Above Hoover Dam, pale mineral rings expose decades of lost water across the canyon walls."
+      },
+      {
+        "start": 22.4,
+        "text": "Compressed into four decades of satellite frames, a shrinking shoreline maps the Western megadrought."
+      }
+    ],
+    "boards": [
+      {
+        "number": 1,
+        "in_s": 0.0,
+        "out_s": 11.5,
+        "at": "00:00 – 00:11",
+        "label": "3D TERRAIN DESCENT · 5 REGISTERED LEVELS",
+        "date": "USGS 3DEP + IMAGERY COMPOSITE",
+        "headline": "LARGEST U.S. RESERVOIR · COLORADO RIVER BASIN",
+        "subline": "Supplies millions across seven Western states, tribal lands, and northern Mexico.",
+        "source": "Source: USGS National Map 3DEP Elevation & USGSImageryOnly (basemap composite)",
+        "image": "board/lake-01.jpg"
+      },
+      {
+        "number": 2,
+        "in_s": 11.5,
+        "out_s": 18.2,
+        "at": "00:11 – 00:18",
+        "label": "PIXEL-REGISTERED LANDSAT COMPARISON",
+        "date": "JUL 6, 2000 → JUL 3, 2022",
+        "headline": "27% CAPACITY · LOWEST SINCE APRIL 1937",
+        "subline": "As of July 18, 2022, following a 22-year downward trend across the basin.",
+        "source": "Source: NASA Earth Observatory · Landsat 7 ETM+, Landsat 8 OLI & Landsat 9 OLI-2",
+        "image": "board/lake-02.jpg"
+      },
+      {
+        "number": 3,
+        "in_s": 18.2,
+        "out_s": 22.2,
+        "at": "00:18 – 00:22",
+        "label": "GROUND VIEW · HOOVER DAM BATHTUB RING",
+        "date": "USGS MEDIA ARCHIVE",
+        "headline": "HIGH-WATER MINERAL LINE ON BLACK CANYON",
+        "subline": "Pale carbonate bands mark the reservoir's former full-pool elevation.",
+        "source": "Source: U.S. Geological Survey (usgs.gov/media/images/lake-mead-1)",
+        "image": "board/lake-03.jpg"
+      },
+      {
+        "number": 4,
+        "in_s": 22.2,
+        "out_s": 28.6,
+        "at": "00:22 – 00:28",
+        "label": "40-YEAR SATELLITE TIME SERIES",
+        "date": "1985 – 2025 · LANDSAT",
+        "headline": "FOUR DECADES OF SHORELINE RETREAT",
+        "subline": "Continuous Landsat observations of Lake Mead's receding northern and eastern arms.",
+        "source": "Source: NASA Scientific Visualization Studio #15010 (1985–2025)",
+        "image": "board/lake-04.jpg"
+      },
+      {
+        "number": 5,
+        "in_s": 28.6,
+        "out_s": 30.0,
+        "at": "00:28 – 00:30",
+        "label": "DATA & IMAGERY PROVENANCE",
+        "date": "TELEION LABS · GEOFILMS",
+        "headline": "LAKE MEAD · MAP TO GROUND",
+        "subline": "USGS 3DEP / Imagery · NASA Earth Observatory · USGS Media · NASA SVS #15010",
+        "source": "All map layers, photographs, and video are U.S. public-domain scientific records.",
+        "image": "board/lake-05.jpg"
+      }
+    ]
+  },
+  {
+    "slug": "port",
+    "file": "Long-Beach-Queue",
+    "name": "Port of Long Beach",
+    "title": "Port of Long Beach: The 2021 Container Queue from Space to Pier",
+    "location": "SAN PEDRO BAY · LONG BEACH, CALIFORNIA",
+    "coords": "33.750°N, 118.201°W",
+    "accent": "#48d1b5",
+    "duration": 30,
+    "intro": "A map-to-ground documentary tracking the 2021 Pacific supply-chain bottleneck from Southern California 3D terrain down to San Pedro Bay anchorages and container terminal cranes.",
+    "extra": "USGS 3DEP elevation and USGSImageryOnly provide the registered five-level basemap descent. Offshore ship counts come from NASA Earth Observatory citing the Marine Exchange of Southern California for October 10, 2021 (87 container ships in vicinity; 27 in berths; 60 waiting offshore; prior peak of 73 waiting on September 19, 2021). Terminal B-roll filmed August 4, 2021 by Mani Albrecht (U.S. CBP via DVIDS).",
+    "bytes": 17126018,
+    "qa": {
+      "file": "Long-Beach-Queue.mp4",
+      "bytes": 17126018,
+      "sha256": "4555374480b76a45ac7429c94a4b55f751941ed2bab396719c004ff7ce214a7e",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "frame_count": 720,
+      "fps": "24/1",
+      "duration": 30.0,
+      "loudness_lufs": -15.9,
+      "true_peak_dbtp": -4.0,
+      "fast_start": true,
+      "subtitle_cues": 4,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "profile": "High",
+          "codec_type": "video",
+          "width": 1920,
+          "height": 1080,
+          "pix_fmt": "yuv420p",
+          "color_space": "bt709",
+          "color_transfer": "bt709",
+          "color_primaries": "bt709",
+          "field_order": "progressive",
+          "r_frame_rate": "24/1",
+          "start_time": "0.000000",
+          "duration": "30.000000",
+          "bit_rate": "4304174",
+          "nb_frames": "720"
+        },
+        {
+          "codec_name": "aac",
+          "profile": "LC",
+          "codec_type": "audio",
+          "sample_rate": "48000",
+          "channels": 2,
+          "r_frame_rate": "0/0",
+          "start_time": "0.000000",
+          "duration": "30.000000",
+          "bit_rate": "257229",
+          "nb_frames": "1407"
+        }
+      ]
+    },
+    "captions": "data:text/vtt;base64,V0VCVlRUCgoxCjAwOjAwOjAwLjYwMCAtLT4gMDA6MDA6MDguODgwCkZyb20gdGhlIENhbGlmb3JuaWEgY29hc3QgYW5kIFNhbiBHYWJyaWVsCk1vdW50YWlucywgZGVzY2VuZCB0b3dhcmQgU2FuIFBlZHJvIEJheSDigJQgaG9tZQp0byBBbWVyaWNhJ3MgdHdvIGJ1c2llc3QgY29udGFpbmVyIHBvcnRzLgoKMgowMDowMDoxMS4xMDAgLS0+IDAwOjAwOjIwLjczMApPbiBPY3RvYmVyIHRlbnRoLCB0d2VudHkgdHdlbnR5LW9uZSwgTGFuZHNhdAplaWdodCBjYXB0dXJlZCBlaWdodHktc2V2ZW4gY29udGFpbmVyIHNoaXBzCmFyb3VuZCBMb3MgQW5nZWxlcyBhbmQgTG9uZyBCZWFjaCwgd2l0aCBzaXh0eQp3YWl0aW5nIG9mZnNob3JlLgoKMwowMDowMDoyMC45MTAgLS0+IDAwOjAwOjI3LjA1MApJbiBUZXJyYSBBU1RFUiBpbmZyYXJlZCBvbiB0aGUgc2FtZSBkYXksCmFuY2hvcmVkIGh1bGxzIGRvdCB0aGUgZGFyayBjb2FzdGFsIHdhdGVyIGxpa2UKYnJpZ2h0IHBpbnMuCgo0CjAwOjAwOjI3LjIzMCAtLT4gMDA6MDA6MjguODUwCk9uIHRoZSBwaWVycyBiZWxvdywgZ2FudHJ5IGNyYW5lcyBhbmQgdGVybWluYWwKdHJ1Y2tzIHdvcmtlZCByb3VuZCB0aGUgY2xvY2sgdG8gY2xlYXIgc3RhY2tzCm9mIGdsb2JhbCBmcmVpZ2h0Lgo=",
+    "sources": [
+      {
+        "label": "USGS 3DEP Elevation & National Map Imagery",
+        "url": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+      },
+      {
+        "label": "NASA Earth Observatory · Waiting to Unload (Oct 10, 2021)",
+        "url": "https://science.nasa.gov/earth/earth-observatory/waiting-to-unload-148956/"
+      },
+      {
+        "label": "NASA/JPL Photojournal PIA24902 · Terra ASTER (Oct 10, 2021)",
+        "url": "https://science.nasa.gov/photojournal/backup-at-ports-of-la-and-long-beach/"
+      },
+      {
+        "label": "DVIDS · B-Roll Long Beach Sea Port (Aug 4, 2021, CBP / Mani Albrecht)",
+        "url": "https://www.dvidshub.net/video/822441/b-roll-long-beach-sea-port"
+      },
+      {
+        "label": "DVIDS · B-Roll Long Beach Sea Port II (Aug 4, 2021, CBP / Mani Albrecht)",
+        "url": "https://www.dvidshub.net/video/822461/b-roll-long-beach-sea-port"
+      }
+    ],
+    "narration": [
+      {
+        "start": 0.6,
+        "text": "From the California coast and San Gabriel Mountains, descend toward San Pedro Bay — home to America's two busiest container ports."
+      },
+      {
+        "start": 11.1,
+        "text": "On October tenth, twenty twenty-one, Landsat eight captured eighty-seven container ships around Los Angeles and Long Beach, with sixty waiting offshore."
+      },
+      {
+        "start": 15.6,
+        "text": "In Terra ASTER infrared on the same day, anchored hulls dot the dark coastal water like bright pins."
+      },
+      {
+        "start": 19.6,
+        "text": "On the piers below, gantry cranes and terminal trucks worked round the clock to clear stacks of global freight."
+      }
+    ],
+    "boards": [
+      {
+        "number": 1,
+        "in_s": 0.0,
+        "out_s": 11.0,
+        "at": "00:00 – 00:11",
+        "label": "3D COASTAL DESCENT · 5 REGISTERED LEVELS",
+        "date": "USGS 3DEP + IMAGERY COMPOSITE",
+        "headline": "BUSIEST CONTAINER GATEWAY IN THE U.S.",
+        "subline": "San Pedro Bay terminals handling Trans-Pacific cargo across Los Angeles and Long Beach.",
+        "source": "Source: USGS National Map 3DEP Elevation & USGSImageryOnly (basemap composite)",
+        "image": "board/port-01.jpg"
+      },
+      {
+        "number": 2,
+        "in_s": 11.0,
+        "out_s": 15.2,
+        "at": "00:11 – 00:15",
+        "label": "LANDSAT 8 OLI · NATURAL COLOR",
+        "date": "OCT 10, 2021",
+        "headline": "87 CONTAINER SHIPS · 60 WAITING OFFSHORE",
+        "subline": "27 ships in berths and 60 anchored or drifting outside the breakwater (Marine Exchange).",
+        "source": "Source: NASA Earth Observatory · Landsat 8 OLI (Oct 10, 2021)",
+        "image": "board/port-02.jpg"
+      },
+      {
+        "number": 3,
+        "in_s": 15.2,
+        "out_s": 19.2,
+        "at": "00:15 – 00:19",
+        "label": "TERRA ASTER · FALSE-COLOR INFRARED",
+        "date": "OCT 10, 2021",
+        "headline": "OFFSHORE ANCHORAGE QUEUE IN CONTRAST",
+        "subline": "Each white speck outside the breakwater marks a waiting vessel; peak reached 73 on Sept 19.",
+        "source": "Source: NASA/JPL-Caltech/METI/AIST · Terra ASTER PIA24902 (Oct 10, 2021)",
+        "image": "board/port-03.jpg"
+      },
+      {
+        "number": 4,
+        "in_s": 19.2,
+        "out_s": 23.9,
+        "at": "00:19 – 00:23",
+        "label": "TERMINAL B-ROLL · PORT OF LONG BEACH",
+        "date": "AUG 4, 2021 · DVIDS",
+        "headline": "GANTRY CRANES & INTERMODAL STACKS",
+        "subline": "Ship-to-shore cranes and chassis tractors moving stacked marine containers.",
+        "source": "Source: Mani Albrecht, U.S. Customs & Border Protection via DVIDS (Public Domain)",
+        "image": "board/port-04.jpg"
+      },
+      {
+        "number": 5,
+        "in_s": 23.9,
+        "out_s": 28.6,
+        "at": "00:23 – 00:28",
+        "label": "TERMINAL B-ROLL · CONTAINER TRANSFER",
+        "date": "AUG 4, 2021 · DVIDS",
+        "headline": "OVERHEAD LIFT TO WAITING DRAYAGE TRUCKS",
+        "subline": "Port yard cranes transferring boxes directly onto outbound highway chassis.",
+        "source": "Source: Mani Albrecht, U.S. Customs & Border Protection via DVIDS (Public Domain)",
+        "image": "board/port-05.jpg"
+      }
+    ]
+  },
+  {
+    "slug": "lock",
+    "file": "Chicago-Harbor-Lock",
+    "name": "Chicago Harbor Lock",
+    "title": "Chicago Harbor Lock: From Lake Michigan Orbit to Opening Day 2026",
+    "location": "CHICAGO HARBOR LOCK · LAKE MICHIGAN",
+    "coords": "41.8884°N, 87.6064°W",
+    "accent": "#5dade2",
+    "duration": 30,
+    "intro": "From the Great Lakes basin down to the 1.37-kilometer concrete gateway separating Lake Michigan from the Chicago River: USGS 3DEP terrain, ISS Expedition 41 photography, and USACE Opening Day 2026 footage.",
+    "extra": "USGS 3DEP elevation and USGSImageryOnly supply five nested basemap zoom levels from 1,980 km down to 1.37 km. Orbital photograph ISS041-E-103791 captured October 28, 2014 from the International Space Station. Reopening footage filmed April 15, 2026 by Emily Helton, U.S. Army Corps of Engineers Chicago District, via DVIDS following off-season concrete and gate-anchor repairs.",
+    "bytes": 17253292,
+    "qa": {
+      "file": "Chicago-Harbor-Lock.mp4",
+      "bytes": 17253292,
+      "sha256": "0646671a86bd084083f46e33751b179389502fdebf18c4fc176bdade0915d789",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "frame_count": 720,
+      "fps": "24/1",
+      "duration": 30.0,
+      "loudness_lufs": -15.9,
+      "true_peak_dbtp": -4.3,
+      "fast_start": true,
+      "subtitle_cues": 4,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "profile": "High",
+          "codec_type": "video",
+          "width": 1920,
+          "height": 1080,
+          "pix_fmt": "yuv420p",
+          "color_space": "bt709",
+          "color_transfer": "bt709",
+          "color_primaries": "bt709",
+          "field_order": "progressive",
+          "r_frame_rate": "24/1",
+          "start_time": "0.000000",
+          "duration": "30.000000",
+          "bit_rate": "4339784",
+          "nb_frames": "720"
+        },
+        {
+          "codec_name": "aac",
+          "profile": "LC",
+          "codec_type": "audio",
+          "sample_rate": "48000",
+          "channels": 2,
+          "r_frame_rate": "0/0",
+          "start_time": "0.000000",
+          "duration": "30.000000",
+          "bit_rate": "255597",
+          "nb_frames": "1407"
+        }
+      ]
+    },
+    "captions": "data:text/vtt;base64,V0VCVlRUCgoxCjAwOjAwOjAwLjYwMCAtLT4gMDA6MDA6MDYuMTgwCkRlc2NlbmRpbmcgYWxvbmcgTGFrZSBNaWNoaWdhbiwgZml2ZSBVLlMuRy5TLgpsYXllcnMgemVybyBpbiBvbiB0aGUgbW91dGggb2YgdGhlIENoaWNhZ28KUml2ZXIuCgoyCjAwOjAwOjExLjEwMCAtLT4gMDA6MDA6MTYuNDMwCkZyb20gb3JiaXQsIHRoZSBTcGFjZSBTdGF0aW9uIHJldmVhbHMgTmF2eQpQaWVyIGFuZCB0aGUgTG9vcCBhbmNob3JlZCB0byB0aGlzCmxha2UtdG8tcml2ZXIgaGluZ2UuCgozCjAwOjAwOjE2LjYxMCAtLT4gMDA6MDA6MjMuMzcwCk9uIEFwcmlsIGZpZnRlZW50aCwgdHdlbnR5IHR3ZW50eS1zaXgsIHRoZQpBcm15IENvcnBzIHJlb3BlbmVkIENoaWNhZ28gSGFyYm9yIExvY2sgYWZ0ZXIKd2ludGVyIHJlcGFpcnMuCgo0CjAwOjAwOjIzLjU1MCAtLT4gMDA6MDA6MjguODUwCkFzIHRoZSBnYXRlcyBvcGVuIHdpZGUsIHZlc3NlbHMgc3VyZ2UgYmFjawpvbnRvIExha2UgTWljaGlnYW4gdGhyb3VnaCBvbmUgb2YgQW1lcmljYSdzCmJ1c2llc3QgbG9ja3MuCg==",
+    "sources": [
+      {
+        "label": "USGS 3DEP Elevation & National Map Imagery",
+        "url": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+      },
+      {
+        "label": "NASA Earth Observatory · Chicago and Its Loop (Oct 28, 2014, ISS)",
+        "url": "https://science.nasa.gov/earth/earth-observatory/chicago-and-its-loop-84943/"
+      },
+      {
+        "label": "USACE Chicago District · Chicago Harbor Lock Project",
+        "url": "https://www.lrd.usace.army.mil/Missions/Projects/Article/3638585/chicago-harbor-lock/"
+      },
+      {
+        "label": "DVIDS · Chicago Harbor Lock Opening Day 2026 (Apr 15, 2026, USACE / Emily Helton)",
+        "url": "https://www.dvidshub.net/video/1002692/chicago-harbor-lock-opening-day-2026"
+      }
+    ],
+    "narration": [
+      {
+        "start": 0.6,
+        "text": "Descending along Lake Michigan, five U.S.G.S. layers zero in on the mouth of the Chicago River."
+      },
+      {
+        "start": 11.1,
+        "text": "From orbit, the Space Station reveals Navy Pier and the Loop anchored to this lake-to-river hinge."
+      },
+      {
+        "start": 16.3,
+        "text": "On April fifteenth, twenty twenty-six, the Army Corps reopened Chicago Harbor Lock after winter repairs."
+      },
+      {
+        "start": 22.5,
+        "text": "As the gates open wide, vessels surge back onto Lake Michigan through one of America's busiest locks."
+      }
+    ],
+    "boards": [
+      {
+        "number": 1,
+        "in_s": 0.0,
+        "out_s": 11.0,
+        "at": "00:00 – 00:11",
+        "label": "3D GREAT LAKES DESCENT · 1,980 KM → 1.37 KM",
+        "date": "USGS 3DEP + IMAGERY COMPOSITE",
+        "headline": "LAKE MICHIGAN TO CHICAGO RIVER GATEWAY",
+        "subline": "Separating Lake Michigan from the Chicago River beside Navy Pier and downtown Loop.",
+        "source": "Source: USGS National Map 3DEP Elevation & USGSImageryOnly (basemap composite)",
+        "image": "board/lock-01.jpg"
+      },
+      {
+        "number": 2,
+        "in_s": 11.0,
+        "out_s": 16.0,
+        "at": "00:11 – 00:16",
+        "label": "ISS EXPEDITION 41 · ASTRONAUT PHOTOGRAPH",
+        "date": "OCT 28, 2014 · ISS",
+        "headline": "26 KM OF SHORELINE · NAVY PIER BUILT 1916",
+        "subline": "High-rise shadows mark the Loop where lake freighters and inland river barges meet.",
+        "source": "Source: NASA Earth Observatory · ISS041-E-103791 (Oct 28, 2014)",
+        "image": "board/lock-02.jpg"
+      },
+      {
+        "number": 3,
+        "in_s": 16.0,
+        "out_s": 22.0,
+        "at": "00:16 – 00:22",
+        "label": "USACE B-ROLL · OPENING DAY 2026",
+        "date": "APR 15, 2026 · DVIDS",
+        "headline": "REOPENED AFTER OFF-SEASON REPAIRS",
+        "subline": "Crews placed fresh concrete and reinforced anchors in the lock chamber floor around the gates.",
+        "source": "Source: Emily Helton, U.S. Army Corps of Engineers Chicago District via DVIDS",
+        "image": "board/lock-03.jpg"
+      },
+      {
+        "number": 4,
+        "in_s": 22.0,
+        "out_s": 28.6,
+        "at": "00:22 – 00:28",
+        "label": "USACE B-ROLL · VESSEL TRANSIT",
+        "date": "APR 15, 2026 · DVIDS",
+        "headline": "ONE OF THE BUSIEST LOCKS IN THE NATION",
+        "subline": "Opening day marks the start of summer navigation between the Chicago River and Lake Michigan.",
+        "source": "Source: Emily Helton, U.S. Army Corps of Engineers Chicago District via DVIDS",
+        "image": "board/lock-04.jpg"
+      },
+      {
+        "number": 5,
+        "in_s": 28.6,
+        "out_s": 30.0,
+        "at": "00:28 – 00:30",
+        "label": "DATA & IMAGERY PROVENANCE",
+        "date": "TELEION LABS · GEOFILMS",
+        "headline": "CHICAGO HARBOR LOCK · MAP TO GROUND",
+        "subline": "USGS 3DEP / Imagery · NASA ISS Expedition 41 · USACE Chicago District via DVIDS",
+        "source": "DoD/USACE visual information does not imply endorsement. All sources public domain.",
+        "image": "board/lock-05.jpg"
+      }
+    ]
+  }
+]

@@ -1,0 +1,38 @@
+[
+  {
+    "key": "mead",
+    "file": "assets/broll/mead_timelapse.mp4",
+    "bytes": 8558973,
+    "sha256": "999cbc2238797c74873af9d640b5dbf3fe5283b379433cbc60aa92f52d69b650",
+    "source_url": "https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a015000/a015010/Lake_Mead_-_Hyperwall.mp4",
+    "capture_date": "2000\u20132022",
+    "credit": "NASA SVS 15010 (Public Domain)"
+  },
+  {
+    "key": "lb1",
+    "file": "assets/broll/lb1_clip.mp4",
+    "bytes": 1134437,
+    "sha256": "2094ff2b67f6285162ad5ede7a123ce3641e505d3ac67ca444d7ccb3a40605f1",
+    "source_url": "https://d34w7g4gy10iej.cloudfront.net/video/2111/DOD_108693783/DOD_108693783.mp4",
+    "capture_date": "Aug 4, 2021",
+    "credit": "DVIDS DOD_108693783 \u00b7 CBP / Mani Albrecht (Public Domain)"
+  },
+  {
+    "key": "lb2",
+    "file": "assets/broll/lb2_clip.mp4",
+    "bytes": 308585,
+    "sha256": "75120158a9728c389d9226e7e2ae32c07390e185443837bd3c69402c9d3d09cc",
+    "source_url": "https://d34w7g4gy10iej.cloudfront.net/video/2111/DOD_108694070/DOD_108694070.mp4",
+    "capture_date": "Aug 4, 2021",
+    "credit": "DVIDS DOD_108694070 \u00b7 CBP / Mani Albrecht (Public Domain)"
+  },
+  {
+    "key": "lockvid",
+    "file": "assets/broll/lockvid_clip.mp4",
+    "bytes": 704725,
+    "sha256": "35852cbbeb6ce86d64f994bc9e8dfbf42e8d6cdc487b855b205589bdec7fe01f",
+    "source_url": "https://d34w7g4gy10iej.cloudfront.net/video/2604/DOD_111630544/DOD_111630544.mp4",
+    "capture_date": "Apr 15, 2026",
+    "credit": "DVIDS DOD_111630544 \u00b7 USACE / Emily Helton (Public Domain)"
+  }
+]

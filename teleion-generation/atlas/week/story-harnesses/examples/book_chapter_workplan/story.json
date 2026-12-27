@@ -1,0 +1,225 @@
+{
+  "schema_version": "1.0.0",
+  "story_id": "chapter-seven-day-public-data-research",
+  "harness": "book-chapter-to-story",
+  "title": "Seven-day public data research — Visual Essay",
+  "subtitle": "Multi-act pacing adaptation from 3,599-word chapter exploring motifs: intel, source, drive, research.",
+  "created_at": "2026-12-27T17:09:58+00:00",
+  "aspect_ratio": "16:9",
+  "duration_target_s": 45.0,
+  "source": {
+    "title": "Seven-day public data research",
+    "author": "Teleion Public Data Research",
+    "source_type": "book_chapter",
+    "source_url": "https://github.com/Amarel-Taylor-Scott/creative-ai-code-and-styles-directory",
+    "local_input": "WORKPLAN.md",
+    "published_date": "2026-12-27",
+    "captured_date": "2026-12-27",
+    "license_or_terms": "Adapted from local text/chapter; verify copyright & fair-use quote limits before publishing."
+  },
+  "hook": {
+    "question_or_claim": "Beneath 3,599 words of 'Seven-day public data research', what single pattern drives the whole chapter?",
+    "hook_type": "mystery",
+    "opening_visual": "Minimal literary motion plate introducing 'Seven-day public data research' and recurring motifs (intel, source, drive, research).",
+    "duration_s": 5.5,
+    "payoff_beat_id": "b05_conceptual_pivot"
+  },
+  "visual_mix_plan": {
+    "distinct_styles": 4,
+    "counts_by_style": {
+      "motion_plate": 2,
+      "quote_plate": 2,
+      "diagram_plate": 2,
+      "photo": 1
+    },
+    "style_rationale": "Alternates verbatim quote plates, structural arc diagrams, kinetic motif motion plates, and an explicitly labeled illustrative ground photo."
+  },
+  "timeline_notes": [
+    "Source chapter length: 3,599 words across 8 detected sections.",
+    "Verbatim quoted passages are marked 'quoted_primary'; visual metaphors are explicitly separated as 'illustrative_visual'."
+  ],
+  "beats": [
+    {
+      "beat_id": "b01_inciting_motif",
+      "act": "hook",
+      "title": "Inciting Motif Plate",
+      "duration_s": 5.5,
+      "visual_style": "motion_plate",
+      "transition_in": "fade_in",
+      "camera_move": "Slow drifting typography through dark warm paper grain as motif keywords crystallize.",
+      "visual_prompt": "Minimal literary motion plate introducing 'Seven-day public data research' and recurring motifs (intel, source, drive, research).",
+      "on_screen_label": "CHAPTER ADAPTATION · 2026-12-27 · Teleion Public Data Research",
+      "narration": "Beneath 3,599 words of 'Seven-day public data research', what single pattern drives the whole chapter?",
+      "audio_cue": {
+        "music_mood": "Felt piano ostinato in minor ninth",
+        "sfx": "Soft page-turn brush and warm low resonance",
+        "voice_pacing": "hook_crisp"
+      },
+      "citation": {
+        "source_url": "https://github.com/Amarel-Taylor-Scott/creative-ai-code-and-styles-directory",
+        "captured_date": "2026-12-27",
+        "attribution": "Teleion Public Data Research"
+      },
+      "factual_status": "quoted_primary",
+      "index": 1,
+      "start_s": 0.0,
+      "end_s": 5.5
+    },
+    {
+      "beat_id": "b02_opening_quote",
+      "act": "setup",
+      "title": "Primary Passage Anchor",
+      "duration_s": 6.5,
+      "visual_style": "quote_plate",
+      "transition_in": "crossfade",
+      "camera_move": "Gentle horizontal dolly across highlighted serif passage with margin annotations.",
+      "visual_prompt": "Editorial quote plate displaying opening thesis line with subtle ink underline highlight.",
+      "on_screen_label": "VERBATIM EXCERPT · 2026-12-27 · Seven-day public data research",
+      "narration": "Requested by user 2026-12-27 06:34:08 UTC.",
+      "audio_cue": {
+        "music_mood": "Cello harmonic holds steady under voice",
+        "sfx": "Quiet pen stroke",
+        "voice_pacing": "measured"
+      },
+      "citation": {
+        "source_url": "https://github.com/Amarel-Taylor-Scott/creative-ai-code-and-styles-directory",
+        "captured_date": "2026-12-27",
+        "attribution": "Teleion Public Data Research"
+      },
+      "factual_status": "quoted_primary",
+      "index": 2,
+      "start_s": 5.5,
+      "end_s": 12.0
+    },
+    {
+      "beat_id": "b03_chapter_architecture",
+      "act": "setup",
+      "title": "Narrative Arc Diagram",
+      "duration_s": 6.5,
+      "visual_style": "diagram_plate",
+      "transition_in": "push_in",
+      "camera_move": "Camera tracks along a branching chapter timeline connecting key sections.",
+      "visual_prompt": "Clean structural arc diagram mapping sections: Opening -> Locations -> Day 1 initial work as of 07:20 UTC -> Day 1 at 07:43 UTC.",
+      "on_screen_label": "CHAPTER STRUCTURE · 2026-12-27 · 8 SECTIONS",
+      "narration": "The chapter moves in deliberate stages. Finish the seventh day on 2027-01-03 at 06:34:08 UTC (01:34:08 EST).",
+      "audio_cue": {
+        "music_mood": "Light wooden marimba pulse introduces momentum",
+        "sfx": "Soft node click as each section lights up",
+        "voice_pacing": "measured"
+      },
+      "citation": {
+        "source_url": "https://github.com/Amarel-Taylor-Scott/creative-ai-code-and-styles-directory",
+        "captured_date": "2026-12-27",
+        "attribution": "Teleion Public Data Research"
+      },
+      "factual_status": "illustrative_visual",
+      "index": 3,
+      "start_s": 12.0,
+      "end_s": 18.5
+    },
+    {
+      "beat_id": "b04_rising_tension",
+      "act": "escalation",
+      "title": "Rising Tension & Contrast",
+      "duration_s": 7.0,
+      "visual_style": "motion_plate",
+      "transition_in": "match_cut",
+      "camera_move": "Split-screen kinetic contrast pushing opposing ideas toward the center seam.",
+      "visual_prompt": "Abstract kinetic metaphor contrasting motifs 'intel' and 'source' using warm gold and slate ink.",
+      "on_screen_label": "MOTIF STUDY · 2026-12-27 · INTEL / SOURCE",
+      "narration": "Continue in this same session and report milestones.",
+      "audio_cue": {
+        "music_mood": "Strings thicken with subtle rhythmic tension",
+        "sfx": "Low metallic swell",
+        "voice_pacing": "building"
+      },
+      "citation": {
+        "source_url": "https://github.com/Amarel-Taylor-Scott/creative-ai-code-and-styles-directory",
+        "captured_date": "2026-12-27",
+        "attribution": "Teleion Public Data Research"
+      },
+      "factual_status": "illustrative_visual",
+      "index": 4,
+      "start_s": 18.5,
+      "end_s": 25.5
+    },
+    {
+      "beat_id": "b05_conceptual_pivot",
+      "act": "turn",
+      "title": "The Conceptual Pivot",
+      "duration_s": 7.0,
+      "visual_style": "quote_plate",
+      "transition_in": "cut",
+      "camera_move": "Sudden clean stillness; single spotlight illuminates the pivotal turning statement.",
+      "visual_prompt": "High-contrast serif pull-quote card freezing the chapter's decisive conceptual turn.",
+      "on_screen_label": "TURNING POINT · 2026-12-27 · Teleion Public Data Research",
+      "narration": "Daily snapshots plus a closing observation.",
+      "audio_cue": {
+        "music_mood": "Brief drop to near-silence before single warm chord",
+        "sfx": "Crisp silence break, soft glass harmonic",
+        "voice_pacing": "emphatic"
+      },
+      "citation": {
+        "source_url": "https://github.com/Amarel-Taylor-Scott/creative-ai-code-and-styles-directory",
+        "captured_date": "2026-12-27",
+        "attribution": "Teleion Public Data Research"
+      },
+      "factual_status": "quoted_primary",
+      "index": 5,
+      "start_s": 25.5,
+      "end_s": 32.5
+    },
+    {
+      "beat_id": "b06_motif_echo",
+      "act": "evidence",
+      "title": "Real-World Grounding Image",
+      "duration_s": 6.5,
+      "visual_style": "photo",
+      "transition_in": "crossfade",
+      "camera_move": "Slow contemplative drift across an evocative real-world still echoing the chapter motif.",
+      "visual_prompt": "Atmospheric documentary photograph illustrating 'drive' in concrete physical detail (explicitly marked illustrative).",
+      "on_screen_label": "ILLUSTRATIVE PLATE · 2026-12-27 CONTEXT · MOTIF: DRIVE",
+      "narration": "The run concerns public government datasets, corporate registration, file transfers, licensing and broader Google/GitHub dataset discovery.",
+      "audio_cue": {
+        "music_mood": "Warm expansive pad with gentle acoustic texture",
+        "sfx": "Subtle room air",
+        "voice_pacing": "reflective"
+      },
+      "citation": {
+        "source_url": "https://github.com/Amarel-Taylor-Scott/creative-ai-code-and-styles-directory",
+        "captured_date": "2026-12-27",
+        "attribution": "Teleion Public Data Research"
+      },
+      "factual_status": "illustrative_visual",
+      "index": 6,
+      "start_s": 32.5,
+      "end_s": 39.0
+    },
+    {
+      "beat_id": "b07_resolution",
+      "act": "synthesis",
+      "title": "Motif Synthesis & Epilogue",
+      "duration_s": 6.0,
+      "visual_style": "diagram_plate",
+      "transition_in": "crossfade",
+      "camera_move": "Pull back to full motif constellation with chapter attribution and reading cue.",
+      "visual_prompt": "Closing motif synthesis plate uniting intel, source, drive, research with clean bibliographic citation.",
+      "on_screen_label": "CHAPTER SYNTHESIS · 2026-12-27 · Teleion Public Data Research",
+      "narration": "Earlier visual lab submissions live two levels up at ../../intel-status.json with 78 requests.",
+      "audio_cue": {
+        "music_mood": "Felt piano returns to opening motif and resolves",
+        "sfx": "Warm fade tail",
+        "voice_pacing": "reflective"
+      },
+      "citation": {
+        "source_url": "https://github.com/Amarel-Taylor-Scott/creative-ai-code-and-styles-directory",
+        "captured_date": "2026-12-27",
+        "attribution": "Teleion Public Data Research"
+      },
+      "factual_status": "quoted_primary",
+      "index": 7,
+      "start_s": 39.0,
+      "end_s": 45.0
+    }
+  ]
+}

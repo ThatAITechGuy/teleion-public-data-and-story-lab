@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0a0f18"/>
+      <stop offset="100%" stop-color="#121b2a"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <line x1="80" y1="0" x2="80" y2="720" stroke="#1e2b3d" stroke-width="1" opacity="0.45"/><line x1="160" y1="0" x2="160" y2="720" stroke="#1e2b3d" stroke-width="1" opacity="0.45"/><line x1="240" y1="0" x2="240" y2="720" stroke="#1e2b3d" stroke-width="1" opacity="0.45"/><line x1="320" y1="0" x2="320" y2="720" stroke="#1e2b3d" stroke-width="1" opacity="0.45"/><line x1="400" y1="0" x2="400" y2="720" stroke="#1e2b3d" stroke-width="1" opacity="0.45"/><line x1="480" y1="0" x2="480" y2="720" stroke="#1e2b3d" stroke-width="1" opacity="0.45"/><line x1="560" y1="0" x2="560" y2="720" stroke="#1e2b3d" stroke-width="1" opacity="0.45"/><line x1="640" y1="0" x2="640" y2="720" stroke="#1e2b3d" stroke-width="1" opacity="0.45"/><line x1="720" y1="0" x2="720" y2="720" stroke="#1e2b3d" stroke-width="1" opacity="0.45"/><line x1="800" y1="0" x2="800" y2="720" stroke="#1e2b3d" stroke-width="1" opacity="0.45"/><line x1="880" y1="0" x2="880" y2="720" stroke="#1e2b3d" stroke-width="1" opacity="0.45"/><line x1="960" y1="0" x2="960" y2="720" stroke="#1e2b3d" stroke-width="1" opacity="0.45"/><line x1="1040" y1="0" x2="1040" y2="720" stroke="#1e2b3d" stroke-width="1" opacity="0.45"/><line x1="1120" y1="0" x2="1120" y2="720" stroke="#1e2b3d" stroke-width="1" opacity="0.45"/><line x1="1200" y1="0" x2="1200" y2="720" stroke="#1e2b3d" stroke-width="1" opacity="0.45"/><line x1="0" y1="80" x2="1280" y2="80" stroke="#1e2b3d" stroke-width="1" opacity="0.45"/><line x1="0" y1="160" x2="1280" y2="160" stroke="#1e2b3d" stroke-width="1" opacity="0.45"/><line x1="0" y1="240" x2="1280" y2="240" stroke="#1e2b3d" stroke-width="1" opacity="0.45"/><line x1="0" y1="320" x2="1280" y2="320" stroke="#1e2b3d" stroke-width="1" opacity="0.45"/><line x1="0" y1="400" x2="1280" y2="400" stroke="#1e2b3d" stroke-width="1" opacity="0.45"/><line x1="0" y1="480" x2="1280" y2="480" stroke="#1e2b3d" stroke-width="1" opacity="0.45"/><line x1="0" y1="560" x2="1280" y2="560" stroke="#1e2b3d" stroke-width="1" opacity="0.45"/><line x1="0" y1="640" x2="1280" y2="640" stroke="#1e2b3d" stroke-width="1" opacity="0.45"/>
+  <rect x="0" y="0" width="1280" height="62" fill="#080c13" opacity="0.92"/>
+  <rect x="72" y="18" width="8" height="26" fill="#48d1b5"/>
+  <text x="94" y="37" fill="#faf6ea" font-family="Menlo,monospace" font-size="15" letter-spacing="1.4">GITHUB-PROJECT-TO-STORY  ·  SHOT 02  ·  ARCHITECTURE</text>
+  <text x="1208" y="37" text-anchor="end" fill="#48d1b5" font-family="Menlo,monospace" font-size="15">00:06.5 – 00:14.0  (7.5s)</text>
+
+  <text x="72" y="128" fill="#48d1b5" font-family="Menlo,monospace" font-size="14" letter-spacing="1.5">REPOSITORY FILE TREE &amp; MODULES</text>
+  <text x="72" y="200" fill="#faf6ea" font-family="Georgia,serif" font-size="36" font-weight="bold">How the Codebase Is</text><text x="72" y="244" fill="#faf6ea" font-family="Georgia,serif" font-size="36" font-weight="bold">Structured</text>
+  <text x="72" y="365" fill="#bfd0e2" font-family="-apple-system,sans-serif" font-size="17">VISUAL: Animated module callout tree tracing</text><text x="72" y="389" fill="#bfd0e2" font-family="-apple-system,sans-serif" font-size="17">top-level directories and entry points.</text>
+  <rect x="72" y="446" width="4" height="90" fill="#48d1b5"/>
+  <text x="86" y="472" fill="#f6f1e4" font-family="Georgia,serif" font-style="italic" font-size="18">“This project is an evolution of the original</text><text x="86" y="498" fill="#f6f1e4" font-family="Georgia,serif" font-style="italic" font-size="18">FastNoise library and shares the same goal: An</text><text x="86" y="524" fill="#f6f1e4" font-family="Georgia,serif" font-style="italic" font-size="18">easy to use library that can quickly be</text>
+
+  
+        <rect x="650" y="95" width="560" height="470" rx="14" fill="#0c1522" stroke="#2a3d55" stroke-width="1.5"/>
+        <text x="690" y="130" fill="#48d1b5" font-family="Menlo,monospace" font-size="14" letter-spacing="1.4">FASTNOISELITE · MODULE TOPOLOGY</text>
+        
+            <rect x="690" y="148" width="480" height="52" rx="9" fill="#131f30" stroke="#48d1b5" stroke-width="1.6"/>
+            <circle cx="718" cy="174" r="7" fill="#48d1b5"/>
+            <text x="740" y="179" fill="#f3f6fa" font-family="Menlo,monospace" font-size="15">JavaScript/ (6 files)</text>
+            <line x1="718" y1="200" x2="718" y2="226" stroke="#48d1b5" stroke-width="1.8" opacity="0.7"/>
+            <rect x="690" y="226" width="480" height="52" rx="9" fill="#131f30" stroke="#334c66" stroke-width="1.6"/>
+            <circle cx="718" cy="252" r="7" fill="#48d1b5"/>
+            <text x="740" y="257" fill="#f3f6fa" font-family="Menlo,monospace" font-size="15">root (5 files)</text>
+            <line x1="718" y1="278" x2="718" y2="304" stroke="#48d1b5" stroke-width="1.8" opacity="0.7"/>
+            <rect x="690" y="304" width="480" height="52" rx="9" fill="#131f30" stroke="#334c66" stroke-width="1.6"/>
+            <circle cx="718" cy="330" r="7" fill="#48d1b5"/>
+            <text x="740" y="335" fill="#f3f6fa" font-family="Menlo,monospace" font-size="15">teleion/ (4 files)</text>
+            <line x1="718" y1="356" x2="718" y2="382" stroke="#48d1b5" stroke-width="1.8" opacity="0.7"/>
+            <rect x="690" y="382" width="480" height="52" rx="9" fill="#131f30" stroke="#48d1b5" stroke-width="1.6"/>
+            <circle cx="718" cy="408" r="7" fill="#48d1b5"/>
+            <text x="740" y="413" fill="#f3f6fa" font-family="Menlo,monospace" font-size="15">Rust/ (4 files)</text>
+            
+        
+
+  <rect x="0" y="624" width="1280" height="96" fill="#080c13" opacity="0.94"/>
+  <text x="72" y="658" fill="#86e0d2" font-family="Menlo,monospace" font-size="14">AUDIO CUE: Light percussive tick as each module node illuminates.</text>
+  <text x="72" y="688" fill="#90a5bc" font-family="Menlo,monospace" font-size="13">PROVENANCE: Inspected directory tree: JavaScript/ (6 files), root (5 files), teleion/ (4 files), Rust/ (4 files)</text>
+</svg>

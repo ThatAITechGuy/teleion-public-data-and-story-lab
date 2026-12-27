@@ -1,0 +1,12 @@
+{
+  "url": "https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a015000/a015010/Lake_Mead_-_Web.mp4",
+  "tracks": [
+    {
+      "handler": "vide",
+      "width": 1920.0,
+      "height": 1080.0
+    }
+  ],
+  "has_audio": false,
+  "metadata_bytes": 3081
+}

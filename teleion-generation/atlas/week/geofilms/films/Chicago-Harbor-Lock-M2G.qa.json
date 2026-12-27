@@ -1,0 +1,47 @@
+{
+  "file": "Chicago-Harbor-Lock-M2G.mp4",
+  "bytes": 18616014,
+  "sha256": "0a4134429d1784f01d0b57691d8985ba736bcba7dc2c6d2e9478c318e45c9a5c",
+  "resolution": [
+    1920,
+    1080
+  ],
+  "frame_count": 1299,
+  "fps": "30/1",
+  "duration": 43.3,
+  "loudness_lufs": -16.6,
+  "true_peak_dbtp": -6.6,
+  "fast_start": true,
+  "subtitle_cues": 8,
+  "streams": [
+    {
+      "codec_name": "h264",
+      "profile": "High",
+      "codec_type": "video",
+      "width": 1920,
+      "height": 1080,
+      "pix_fmt": "yuv420p",
+      "color_space": "bt709",
+      "color_transfer": "bt709",
+      "color_primaries": "bt709",
+      "field_order": "progressive",
+      "r_frame_rate": "30/1",
+      "start_time": "0.000000",
+      "duration": "43.300000",
+      "bit_rate": "3236493",
+      "nb_frames": "1299"
+    },
+    {
+      "codec_name": "aac",
+      "profile": "LC",
+      "codec_type": "audio",
+      "sample_rate": "48000",
+      "channels": 2,
+      "r_frame_rate": "0/0",
+      "start_time": "0.000000",
+      "duration": "43.300000",
+      "bit_rate": "193999",
+      "nb_frames": "2030"
+    }
+  ]
+}

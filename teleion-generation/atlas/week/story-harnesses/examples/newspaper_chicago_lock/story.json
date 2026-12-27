@@ -1,0 +1,208 @@
+{
+  "schema_version": "1.0.0",
+  "story_id": "news-chicago-harbor-lock-opening-day-2026",
+  "harness": "newspaper-to-story",
+  "title": "Chicago Harbor Lock Opening Day 2026 (2026-04-15)",
+  "subtitle": "Date-locked news dispatch storyboard anchored to Chicago, Illinois · 41.8884°N, 87.6064°W.",
+  "created_at": "2026-12-27T17:09:58+00:00",
+  "aspect_ratio": "16:9",
+  "duration_target_s": 40.3,
+  "source": {
+    "title": "Chicago Harbor Lock Opening Day 2026",
+    "author": "Emily Helton, U.S. Army Corps of Engineers",
+    "source_type": "newspaper",
+    "source_url": "https://www.dvidshub.net/video/1002692/chicago-harbor-lock-opening-day-2026",
+    "local_input": "lockvid.html",
+    "published_date": "2026-04-15",
+    "captured_date": "2026-04-15",
+    "location_callout": "Chicago, Illinois · 41.8884°N, 87.6064°W",
+    "license_or_terms": "Public-domain / agency visual information; non-endorsement notice applies for DoD/DVIDS clips."
+  },
+  "hook": {
+    "question_or_claim": "Dateline 2026-04-15: why did Chicago Harbor Lock Opening Day 2026 matter the moment the gates opened?",
+    "hook_type": "dateline_tension",
+    "opening_visual": "High-contrast editorial clipping headline card stamped '2026-04-15 · Chicago, Illinois · 41.8884°N, 87.6064°W'.",
+    "duration_s": 5.3,
+    "payoff_beat_id": "b04_date_locked_broll"
+  },
+  "visual_mix_plan": {
+    "distinct_styles": 6,
+    "counts_by_style": {
+      "archival_clip": 1,
+      "3d_map": 1,
+      "satellite": 1,
+      "b_roll": 1,
+      "diagram_plate": 1,
+      "motion_plate": 1
+    },
+    "style_rationale": "Locks dateline clipping -> 3D map callout -> date-separated archival satellite -> verified ground B-roll -> timeline verification diagram -> record outro."
+  },
+  "timeline_notes": [
+    "Primary event / footage capture date verified as 2026-04-15.",
+    "Archival overhead context date (2014-10-28) kept visibly separate via on-screen label and date_lock_note.",
+    "DoD/DVIDS visual information does not imply or constitute agency endorsement."
+  ],
+  "beats": [
+    {
+      "beat_id": "b01_dateline_hook",
+      "act": "hook",
+      "title": "Dateline Hook & Clipping Reveal",
+      "duration_s": 5.3,
+      "visual_style": "archival_clip",
+      "transition_in": "fade_in",
+      "camera_move": "Crisp macro focus pull over newspaper/dispatch dateline stamp locking the exact date.",
+      "visual_prompt": "High-contrast editorial clipping headline card stamped '2026-04-15 · Chicago, Illinois · 41.8884°N, 87.6064°W'.",
+      "on_screen_label": "DISPATCH DATELINE · 2026-04-15 · Emily Helton, U.S. Army Corps of Engineers",
+      "narration": "Dateline 2026-04-15: why did Chicago Harbor Lock Opening Day 2026 matter the moment the gates opened?",
+      "audio_cue": {
+        "music_mood": "Taut newsroom tick and deep bass note",
+        "sfx": "Mechanical date-stamp thud",
+        "voice_pacing": "hook_crisp"
+      },
+      "citation": {
+        "source_url": "https://www.dvidshub.net/video/1002692/chicago-harbor-lock-opening-day-2026",
+        "captured_date": "2026-04-15",
+        "event_date": "2026-04-15",
+        "attribution": "Emily Helton, U.S. Army Corps of Engineers"
+      },
+      "factual_status": "quoted_primary",
+      "index": 1,
+      "start_s": 0.0,
+      "end_s": 5.3
+    },
+    {
+      "beat_id": "b02_location_callout",
+      "act": "setup",
+      "title": "3D Map Location Callout",
+      "duration_s": 9.5,
+      "visual_style": "3d_map",
+      "transition_in": "map_dive",
+      "camera_move": "Fast 3D US locator dive directly onto the dateline coordinates with distance ring.",
+      "visual_prompt": "3D United States map dropping a sharp beacon onto Chicago, Illinois · 41.8884°N, 87.6064°W.",
+      "on_screen_label": "LOCATION CALLOUT · 2026-04-15 DISPATCH · Chicago, Illinois · 41.8884°N, 87.6064°W",
+      "narration": "Pin the coordinates: Chicago, Illinois · 41.8884°N, 87.6064°W. The U.S. Army Corps of Engineers (USACE) Chicago District opened the Chicago Harbor Lock April 15, 2026 after completing off-season repairs. This event kicks.",
+      "audio_cue": {
+        "music_mood": "Pulsing documentary strings enter",
+        "sfx": "Map zoom whoosh + location ping",
+        "voice_pacing": "measured"
+      },
+      "citation": {
+        "source_url": "https://www.dvidshub.net/video/1002692/chicago-harbor-lock-opening-day-2026",
+        "captured_date": "2026-04-15",
+        "attribution": "Emily Helton, U.S. Army Corps of Engineers"
+      },
+      "factual_status": "measured_fact",
+      "index": 2,
+      "start_s": 5.3,
+      "end_s": 14.8
+    },
+    {
+      "beat_id": "b03_context_archive",
+      "act": "evidence",
+      "title": "Archival Context Frame (Date-Locked)",
+      "duration_s": 6.5,
+      "visual_style": "satellite",
+      "transition_in": "push_in",
+      "camera_move": "Slow orbital sweep over city-waterway infrastructure showing surrounding chokepoint.",
+      "visual_prompt": "Archival overhead satellite context frame captured 2014-10-28, explicitly stamped with its own capture year.",
+      "on_screen_label": "ARCHIVAL CONTEXT · 2014-10-28 · SEPARATE FROM 2026-04-15 EVENT",
+      "narration": "To understand the geography, step back to an archival overhead view from 2014—labeled separately from the 2026 event.",
+      "audio_cue": {
+        "music_mood": "Open harmonic bed with light rhythmic hi-hat",
+        "sfx": "Optical telemetry chirp",
+        "voice_pacing": "measured"
+      },
+      "citation": {
+        "source_url": "https://science.nasa.gov/earth/earth-observatory/chicago-and-its-loop-84943/",
+        "captured_date": "2014-10-28",
+        "event_date": "2026-04-15",
+        "attribution": "Archival overhead context (NASA/USGS)",
+        "date_lock_note": "Archival overhead frame (2014-10-28) is 12 year(s) earlier than 2026-04-15 dispatch; explicitly separated onscreen."
+      },
+      "factual_status": "measured_fact",
+      "index": 3,
+      "start_s": 14.8,
+      "end_s": 21.3
+    },
+    {
+      "beat_id": "b04_date_locked_broll",
+      "act": "turn",
+      "title": "Date-Locked Ground B-Roll",
+      "duration_s": 7.5,
+      "visual_style": "b_roll",
+      "transition_in": "match_cut",
+      "camera_move": "Direct cut to stabilized 1080p public-domain ground footage with lower-third timestamp lock.",
+      "visual_prompt": "Real public-domain ground B-roll filmed on 2026-04-15, showing on-site activity matching the dispatch.",
+      "on_screen_label": "GROUND B-ROLL · FILMED 2026-04-15 · Emily Helton, U.S. Army Corps of Engineers",
+      "narration": "Army Corps of Engineers (USACE) Chicago District opened the Chicago Harbor Lock April 15, 2026 after completing off-season repairs.",
+      "audio_cue": {
+        "music_mood": "Score ducks softly to let natural ambient sound breathe",
+        "sfx": "Natural site ambiance (water, machinery, harbor)",
+        "voice_pacing": "building"
+      },
+      "citation": {
+        "source_url": "https://www.dvidshub.net/video/1002692/chicago-harbor-lock-opening-day-2026",
+        "captured_date": "2026-04-15",
+        "event_date": "2026-04-15",
+        "attribution": "Emily Helton, U.S. Army Corps of Engineers",
+        "date_lock_note": "Ground B-roll explicitly captured on 2026-04-15; visibly separated from archival context shot (2014-10-28)."
+      },
+      "factual_status": "measured_fact",
+      "index": 4,
+      "start_s": 21.3,
+      "end_s": 28.8
+    },
+    {
+      "beat_id": "b05_timeline_verify",
+      "act": "evidence",
+      "title": "Chronological Verification Strip",
+      "duration_s": 6.0,
+      "visual_style": "diagram_plate",
+      "transition_in": "wipe_compare",
+      "camera_move": "Horizontal timeline track scanning verified dates from historical context to dispatch day.",
+      "visual_prompt": "Clean chronological verification bar locking each visual source (2014-10-28 vs 2026-04-15) to its own tick mark.",
+      "on_screen_label": "TIMELINE VERIFICATION · 2026-04-15 · ZERO DATE CONFLATION",
+      "narration": "Notice the timeline: every archival image and every second of footage stays locked to its own verified date.",
+      "audio_cue": {
+        "music_mood": "Steady analytical pulse",
+        "sfx": "Crisp timeline tick marks",
+        "voice_pacing": "measured"
+      },
+      "citation": {
+        "source_url": "https://www.dvidshub.net/video/1002692/chicago-harbor-lock-opening-day-2026",
+        "captured_date": "2026-04-15",
+        "attribution": "Emily Helton, U.S. Army Corps of Engineers"
+      },
+      "factual_status": "measured_fact",
+      "index": 5,
+      "start_s": 28.8,
+      "end_s": 34.8
+    },
+    {
+      "beat_id": "b06_closing_record",
+      "act": "synthesis",
+      "title": "Public Record Credits & Takeaway",
+      "duration_s": 5.5,
+      "visual_style": "motion_plate",
+      "transition_in": "crossfade",
+      "camera_move": "Clean hold on editorial summary card and public-domain attribution notice.",
+      "visual_prompt": "Closing dispatch summary card for 'Chicago Harbor Lock Opening Day 2026' (2026-04-15) listing agency source and DVIDS/public-record URL.",
+      "on_screen_label": "PUBLIC RECORD · 2026-04-15 · Emily Helton, U.S. Army Corps of Engineers",
+      "narration": "One verified date, one verified place—and a clear paper trail for anyone checking the record.",
+      "audio_cue": {
+        "music_mood": "Resolved closing chord tapering cleanly",
+        "sfx": "Soft newsroom chime",
+        "voice_pacing": "emphatic"
+      },
+      "citation": {
+        "source_url": "https://www.dvidshub.net/video/1002692/chicago-harbor-lock-opening-day-2026",
+        "captured_date": "2026-04-15",
+        "attribution": "Emily Helton, U.S. Army Corps of Engineers"
+      },
+      "factual_status": "quoted_primary",
+      "index": 6,
+      "start_s": 34.8,
+      "end_s": 40.3
+    }
+  ]
+}

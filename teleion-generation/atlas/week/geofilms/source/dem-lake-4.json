@@ -1,0 +1,15 @@
+{
+  "file": "dem-lake-4.tif",
+  "lon": -114.735,
+  "lat": 36.069,
+  "span_m": 6200,
+  "bboxEPSG3857": [
+    -12776076.9453,
+    4306284.6548,
+    -12768406.607,
+    4313954.993
+  ],
+  "pixels": 640,
+  "source": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/exportImage?bbox=-12776076.9453%2C4306284.6548%2C-12768406.607%2C4313954.993&bboxSR=3857&imageSR=3857&size=640%2C640&format=tiff&f=image&pixelType=F32&interpolation=RSP_BilinearInterpolation&adjustAspectRatio=false",
+  "sha256": "06602a151ab58777a38d9694f6cf72717e664b31bf5ac9a455f073d73ef81741"
+}

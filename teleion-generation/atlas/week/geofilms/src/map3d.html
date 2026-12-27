@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Teleion GeoFilms 3D Multi-Zoom DEM Engine</title>
+<style>
+html, body { margin: 0; padding: 0; overflow: hidden; background: #060b14; }
+canvas { display: block; width: 100vw; height: 100vh; }
+</style>
+</head>
+<body>
+<script type="module">
+import * as THREE from '/three/three.module.js';
+
+let renderer, scene, camera, levels = [], beaconGroup, gridHelper, haloRing, pulseRing;
+let cfg = null;
+
+const VERT = /* glsl */`
+  uniform sampler2D uHeight;
+  uniform float uElevScale;
+  uniform float uBaseElev;
+  uniform float uElevRange;
+  uniform float uTexSize;
+  uniform float uPlaneSize;
+  varying vec2 vUv;
+  varying float vElevNorm;
+  varying vec3 vWorldPos;
+  varying vec3 vNormalEst;
+
+  float sampleElev(vec2 uv) {
+    return texture2D(uHeight, clamp(uv, 0.002, 0.998)).r;
+  }
+
+  void main() {
+    vUv = uv;
+    float h = sampleElev(uv);
+    float eps = 1.0 / uTexSize;
+    float hL = sampleElev(uv - vec2(eps, 0.0));
+    float hR = sampleElev(uv + vec2(eps, 0.0));
+    float hD = sampleElev(uv - vec2(0.0, eps));
+    float hU = sampleElev(uv + vec2(0.0, eps));
+
+    float disp = (h - uBaseElev) * uElevScale;
+    vec3 pos = position;
+    pos.y += disp;
+
+    float dHdx = (hR - hL) * uElevScale;
+    float dHdz = (hU - hD) * uElevScale;
+    float stepWorld = max(2.0 * eps * uPlaneSize, 0.0005);
+    vec3 n = normalize(vec3(-dHdx / stepWorld, 1.0, dHdz / stepWorld));
+    vNormalEst = n;
+    vElevNorm = clamp((h - uBaseElev) / max(uElevRange, 1.0), 0.0, 1.0);
+
+    vec4 wp = modelMatrix * vec4(pos, 1.0);
+    vWorldPos = wp.xyz;
+    gl_Position = projectionMatrix * viewMatrix * wp;
+  }
+`;
+
+const FRAG = /* glsl */`
+  uniform sampler2D uPhoto;
+  uniform float uOpacity;
+  uniform float uFeather;
+  uniform float uHillStrength;
+  uniform float uContourStrength;
+  uniform float uFogDensity;
+  uniform vec3 uFogColor;
+  uniform vec3 uSunDir;
+  uniform vec3 uTintAccent;
+  varying vec2 vUv;
+  varying float vElevNorm;
+  varying vec3 vWorldPos;
+  varying vec3 vNormalEst;
+
+  void main() {
+    vec3 col = texture2D(uPhoto, vUv).rgb;
+    // Slight documentary contrast & clarity curve
+    col = pow(max(col, vec3(0.0001)), vec3(0.96));
+
+    // Analytical hillshade from DEM gradient
+    vec3 N = normalize(vNormalEst);
+    float ndl = clamp(dot(N, normalize(uSunDir)), 0.0, 1.0);
+    float hill = mix(0.66, 1.18, ndl);
+    col *= mix(1.0, hill, uHillStrength);
+
+    // Subtle hypsometric contour lines on high relief
+    float contourPhase = abs(fract(vElevNorm * 14.0) - 0.5);
+    float contourLine = 1.0 - smoothstep(0.0, 0.045, contourPhase);
+    col = mix(col, col * 1.15 + uTintAccent * 0.14, contourLine * uContourStrength * smoothstep(0.04, 0.25, vElevNorm));
+
+    // Radial edge feathering + mask out pure-white untiled ocean/lake pixels on inner USGSImageryOnly tiles
+    float edgeDist = min(min(vUv.x, 1.0 - vUv.x), min(vUv.y, 1.0 - vUv.y));
+    float alpha = uOpacity;
+    if (uFeather > 0.001) {
+      float minC = min(col.r, min(col.g, col.b));
+      alpha *= 1.0 - smoothstep(0.935, 0.985, minC);
+      alpha *= smoothstep(0.0, uFeather, edgeDist);
+    }
+
+    // Smooth atmospheric aerial perspective toward horizon
+    float camDist = length(cameraPosition - vWorldPos);
+    float fogFactor = 1.0 - exp(-pow(camDist * uFogDensity, 1.8));
+    col = mix(col, uFogColor, clamp(fogFactor, 0.0, 0.88));
+
+    if (alpha < 0.005) discard;
+    gl_FragColor = vec4(col, alpha);
+  }
+`;
+
+function easeInOutCubic(t) {
+  return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+}
+function easeOutQuart(t) {
+  return 1 - Math.pow(1 - t, 4);
+}
+function smoothstep(a, b, x) {
+  const t = Math.max(0, Math.min(1, (x - a) / (b - a)));
+  return t * t * (3 - 2 * t);
+}
+
+function loadTexture(url) {
+  return new Promise((resolve, reject) => {
+    const loader = new THREE.TextureLoader();
+    loader.load(url, (tex) => {
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.anisotropy = 8;
+      tex.minFilter = THREE.LinearMipmapLinearFilter;
+      tex.magFilter = THREE.LinearFilter;
+      resolve(tex);
+    }, undefined, reject);
+  });
+}
+
+async function loadDemTexture(url, size) {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error('DEM fetch failed: ' + url);
+  const buf = await res.arrayBuffer();
+  const data = new Float32Array(buf);
+  const tex = new THREE.DataTexture(data, size, size, THREE.RedFormat, THREE.FloatType);
+  tex.flipY = true;
+  tex.minFilter = THREE.LinearFilter;
+  tex.magFilter = THREE.LinearFilter;
+  tex.wrapS = THREE.ClampToEdgeWrapping;
+  tex.wrapT = THREE.ClampToEdgeWrapping;
+  tex.needsUpdate = true;
+  return { tex, data };
+}
+
+window.initScene = async function(config) {
+  cfg = config;
+  renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
+  renderer.setPixelRatio(1);
+  renderer.setSize(config.width, config.height, false);
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.06;
+  document.body.innerHTML = '';
+  document.body.appendChild(renderer.domElement);
+
+  scene = new THREE.Scene();
+  scene.background = new THREE.Color(config.fogColor || '#08121f');
+
+  camera = new THREE.PerspectiveCamera(40, config.width / config.height, 0.05, 450);
+
+  // Subtle orbital coordinate grid at outer scale
+  gridHelper = new THREE.GridHelper(32, 32, 0x3f7ca6, 0x1a354d);
+  gridHelper.material.transparent = true;
+  gridHelper.material.opacity = 0.22;
+  gridHelper.position.y = -0.02;
+  scene.add(gridHelper);
+
+  levels = [];
+  const segs = 128;
+  const accent = new THREE.Color(config.accentColor || '#5ad7ff');
+  const fogCol = new THREE.Color(config.fogColor || '#08121f');
+
+  for (let j = 0; j < config.levels.length; j++) {
+    const lv = config.levels[j];
+    const [photoTex, demObj] = await Promise.all([
+      loadTexture(lv.photoUrl),
+      loadDemTexture(lv.demUrl, lv.demSize)
+    ]);
+    // Sample center elevation (pixel [size/2, size/2])
+    const mid = Math.floor(lv.demSize / 2);
+    const centerElev = demObj.data[mid * lv.demSize + mid];
+
+    const geo = new THREE.PlaneGeometry(1, 1, segs, segs);
+    geo.rotateX(-Math.PI / 2);
+
+    const mat = new THREE.ShaderMaterial({
+      vertexShader: VERT,
+      fragmentShader: FRAG,
+      transparent: j > 0,
+      depthWrite: true,
+      polygonOffset: j > 0,
+      polygonOffsetFactor: -j * 2,
+      polygonOffsetUnits: -j * 2,
+      uniforms: {
+        uHeight: { value: demObj.tex },
+        uPhoto: { value: photoTex },
+        uElevScale: { value: 0.0001 },
+        uBaseElev: { value: lv.baseElev },
+        uElevRange: { value: Math.max(10.0, lv.maxElev - lv.baseElev) },
+        uTexSize: { value: lv.demSize },
+        uPlaneSize: { value: 10.0 },
+        uOpacity: { value: 1.0 },
+        uFeather: { value: j === 0 ? 0.0 : 0.14 },
+        uHillStrength: { value: config.hillStrength ?? 0.55 },
+        uContourStrength: { value: config.contourStrength ?? 0.18 },
+        uFogDensity: { value: 0.032 },
+        uFogColor: { value: fogCol },
+        uSunDir: { value: new THREE.Vector3(-0.62, 0.58, 0.52).normalize() },
+        uTintAccent: { value: accent }
+      }
+    });
+
+    const mesh = new THREE.Mesh(geo, mat);
+    mesh.renderOrder = j;
+    scene.add(mesh);
+    levels.push({ mesh, mat, span: lv.span_m, baseElev: lv.baseElev, maxElev: lv.maxElev, centerElev });
+  }
+
+  // Target beacon: glowing inner dot + concentric ring + expanding radar pulse + thin vertical pin
+  beaconGroup = new THREE.Group();
+  const accentHex = new THREE.Color(config.accentColor || '#ffb85c');
+
+  const ringGeo = new THREE.RingGeometry(0.14, 0.18, 64);
+  ringGeo.rotateX(-Math.PI / 2);
+  haloRing = new THREE.Mesh(ringGeo, new THREE.MeshBasicMaterial({
+    color: accentHex, transparent: true, opacity: 0.92, side: THREE.DoubleSide, depthTest: false
+  }));
+  haloRing.renderOrder = 20;
+  beaconGroup.add(haloRing);
+
+  const pulseGeo = new THREE.RingGeometry(0.20, 0.23, 64);
+  pulseGeo.rotateX(-Math.PI / 2);
+  pulseRing = new THREE.Mesh(pulseGeo, new THREE.MeshBasicMaterial({
+    color: accentHex, transparent: true, opacity: 0.65, side: THREE.DoubleSide, depthTest: false
+  }));
+  pulseRing.renderOrder = 20;
+  beaconGroup.add(pulseRing);
+
+  const dotGeo = new THREE.CircleGeometry(0.06, 32);
+  dotGeo.rotateX(-Math.PI / 2);
+  const dot = new THREE.Mesh(dotGeo, new THREE.MeshBasicMaterial({
+    color: 0xffffff, transparent: true, opacity: 0.95, side: THREE.DoubleSide, depthTest: false
+  }));
+  dot.renderOrder = 21;
+  beaconGroup.add(dot);
+
+  const pinGeo = new THREE.CylinderGeometry(0.012, 0.004, 1.25, 12);
+  pinGeo.translate(0, 0.625, 0);
+  const pin = new THREE.Mesh(pinGeo, new THREE.MeshBasicMaterial({
+    color: accentHex, transparent: true, opacity: 0.65, depthTest: false
+  }));
+  pin.renderOrder = 19;
+  beaconGroup.add(pin);
+
+  scene.add(beaconGroup);
+  window.ready = true;
+  return { ok: true, levels: levels.length };
+};
+
+window.renderAt = function(u, width, height) {
+  if (width && height && (renderer.domElement.width !== width || renderer.domElement.height !== height)) {
+    renderer.setSize(width, height, false);
+    camera.aspect = width / height;
+    camera.updateProjectionMatrix();
+  }
+
+  // Smooth multi-stage zoom curve:
+  // 0.00 -> 0.16: hold high US regional overview with gentle drift
+  // 0.16 -> 0.88: continuous exponential dive across all 5 registered USGS DEM+imagery layers
+  // 0.88 -> 1.00: low oblique orbital reveal over target
+  const startSpan = levels[0].span * 0.92;
+  const endSpan = levels[levels.length - 1].span * (cfg.endSpanMult ?? 1.18);
+  const zoomPhase = smoothstep(0.10, 0.90, u);
+  const zoomEased = easeInOutCubic(zoomPhase);
+  const currentSpan = startSpan * Math.pow(endSpan / startSpan, zoomEased);
+
+  // Dynamic normalized world scale: visible patch is always ~10 world units wide -> zero z-fighting!
+  const worldPerMeter = 10.0 / currentSpan;
+
+  // Adaptive vertical exaggeration: high relief at continental scale, realistic crisp relief close up
+  const baseExag = cfg.verticalExag || 2.8;
+  const continentalBoost = 1.0 + 11.5 * Math.pow(Math.max(0, 1.0 - zoomEased), 1.7);
+  const exag = baseExag * continentalBoost;
+
+  // Find active bracketing levels
+  let activeElevCenter = 0;
+  let activeElevSpan = 100;
+  let refCenterY = 0;
+
+  for (let j = 0; j < levels.length; j++) {
+    const lv = levels[j];
+    const ratio = lv.span / currentSpan;
+    // Show tiles whose span is within useful range of currentSpan
+    let opacity = 1.0;
+    if (j > 0) {
+      // Fade in child tile smoothly as currentSpan drops below 1.75 * childSpan
+      opacity = smoothstep(1.85, 0.95, currentSpan / lv.span);
+    }
+    const visible = (ratio >= 0.42 && ratio <= 28.0 && opacity > 0.008) || (j === 0 && currentSpan > levels[1].span * 0.75);
+    lv.mesh.visible = visible;
+    if (!visible) continue;
+
+    // Scale plane in X, Z to exact meters * worldPerMeter; Y stays 1.0 because vertex shader handles meters directly
+    const planeSize = lv.span * worldPerMeter;
+    lv.mesh.scale.set(planeSize, 1.0, planeSize);
+
+    // Offset slightly in Y per layer so child never z-fights parent
+    const elevScale = worldPerMeter * exag;
+    // Align center elevation across layers so nested tiles stitch smoothly!
+    const layerCenterOffset = (lv.centerElev - lv.baseElev) * elevScale;
+    lv.mat.uniforms.uElevScale.value = elevScale;
+    lv.mat.uniforms.uPlaneSize.value = planeSize;
+    lv.mat.uniforms.uOpacity.value = opacity;
+    // Keep relief centered around y=0, slight positive offset per finer layer avoids z-fighting
+    lv.mesh.position.y = -layerCenterOffset + j * 0.008;
+    lv.mat.uniforms.uFogDensity.value = 0.018 + 0.008 * zoomEased;
+
+    if (opacity > 0.5 || j === 0) {
+      activeElevCenter = lv.centerElev;
+      activeElevSpan = Math.max(lv.maxElev - lv.baseElev, 1);
+      refCenterY = j * 0.004;
+    }
+  }
+
+  // Grid fades out as we zoom below regional overview
+  gridHelper.visible = zoomEased < 0.38;
+  gridHelper.material.opacity = 0.24 * (1.0 - smoothstep(0.05, 0.36, zoomEased));
+
+  // Target beacon stays crisp during overview & descent, fades gently at the very end to reveal unobstructed landscape
+  const beaconAlpha = 1.0 - smoothstep(0.84, 0.98, u);
+  beaconGroup.visible = beaconAlpha > 0.01;
+  beaconGroup.position.set(0, refCenterY + 0.03, 0);
+  const bScale = 0.95 - 0.35 * zoomEased;
+  beaconGroup.scale.setScalar(bScale);
+  const pulse = (u * 5.0) % 1.0;
+  pulseRing.scale.setScalar(1.0 + pulse * 2.4);
+  pulseRing.material.opacity = (1.0 - pulse) * 0.72 * beaconAlpha;
+  haloRing.material.opacity = 0.92 * beaconAlpha;
+  beaconGroup.children[2].material.opacity = 0.95 * beaconAlpha;
+  beaconGroup.children[3].material.opacity = 0.62 * beaconAlpha * (1.0 - smoothstep(0.55, 0.85, u));
+
+  // Camera trajectory: orbital top-down oblique (68 deg) -> sweeping dramatic 3D terrain relief (35 deg)
+  const pitchDeg = 68.0 - 33.0 * easeInOutCubic(smoothstep(0.05, 0.88, u));
+  const azimStart = (cfg.azimStartDeg ?? -18) * Math.PI / 180;
+  const azimEnd = (cfg.azimEndDeg ?? 22) * Math.PI / 180;
+  const azim = azimStart + (azimEnd - azimStart) * easeInOutCubic(u);
+  const pitch = pitchDeg * Math.PI / 180;
+
+  const dist = 11.4 - 2.6 * easeInOutCubic(smoothstep(0.15, 0.95, u));
+  const horiz = dist * Math.cos(pitch);
+  const camY = dist * Math.sin(pitch);
+
+  camera.position.set(Math.sin(azim) * horiz, camY, Math.cos(azim) * horiz);
+  camera.lookAt(0, refCenterY + 0.12 * zoomEased, 0);
+
+  renderer.render(scene, camera);
+  return {
+    dataUrl: renderer.domElement.toDataURL('image/jpeg', 0.95),
+    span_m: currentSpan,
+    center_elev_m: activeElevCenter,
+    contextLost: renderer.getContext().isContextLost()
+  };
+};
+</script>
+</body>
+</html>

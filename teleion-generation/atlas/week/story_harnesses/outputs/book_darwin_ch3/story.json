@@ -1,0 +1,277 @@
+{
+  "harness": "book-chapter-to-story",
+  "slug": "book_darwin_ch3",
+  "title": "On the Origin of Species · Ch. III: Struggle for Existence",
+  "subtitle": "Dramatic chapter adaptation (12 paragraphs · peak tension beat 1 · entities: Nature, Natural Selection, South America, British)",
+  "source_ref": "/Users/taylor/projects/teleion-generation/atlas/week/story_harnesses/samples/darwin_origin_ch3.txt",
+  "source_type": "Book Chapter Adaptation",
+  "accent_hex": "#c68ef7",
+  "created_utc": "2026-12-27T17:30:03+00:00",
+  "duration_s": 45.0,
+  "hooks": [
+    {
+      "angle": "Opening Premise",
+      "line": "Before entering on the subject of this chapter, I must make a few preliminary remarks, to show how the struggle for existence bears on Natural Selection."
+    },
+    {
+      "angle": "Peak Tension",
+      "line": "Before entering on the subject of this chapter, I must make a few preliminary remarks, to show how the struggle for existence bears on Natural Selection."
+    },
+    {
+      "angle": "Visual Metaphor",
+      "line": "Before entering on the subject of this chapter, I must make a few preliminary remarks, to show how the struggle for existence bears on Natural Selection."
+    }
+  ],
+  "verified_facts": [],
+  "quotes": [],
+  "beats": [
+    {
+      "number": 1,
+      "in_s": 0.0,
+      "out_s": 7.5,
+      "label": "Beat 1 · Tension 45%",
+      "phase": "Act I · Entry",
+      "visual_type": "hook",
+      "headline": "Before entering on the subject of…",
+      "visual_direction": "Wide atmospheric establishing visual introducing the chapter's central premise.",
+      "narration": "Before entering on the subject of this chapter, I must make a few preliminary remarks, to show how the struggle for existence bears on Natural Selection.",
+      "audio_cue": "Soft room tone + sparse solo piano pulse",
+      "source_attribution": "On the Origin of Species · Ch. III: Struggle for Existence (darwin_origin_ch3.txt, segment 1/6)",
+      "on_screen_text": [],
+      "diagram_data": {
+        "tension_curve": [
+          0.45,
+          0.38,
+          0.32,
+          0.28,
+          0.29,
+          0.3
+        ],
+        "callout": "Before entering on the subject of this chapter, I must make a few preliminary remarks, to show how…"
+      },
+      "tension": 0.45,
+      "image": "frames/shot-01.svg",
+      "at": "00:00.0 – 00:07.5",
+      "duration": 7.5
+    },
+    {
+      "number": 2,
+      "in_s": 7.5,
+      "out_s": 15.0,
+      "label": "Beat 2 · Tension 38%",
+      "phase": "Act I · Concept",
+      "visual_type": "metaphor",
+      "headline": "We will now discuss in a…",
+      "visual_direction": "Stylized conceptual visual metaphor translating abstract ideas into motion.",
+      "narration": "We will now discuss in a little more detail the struggle for existence.",
+      "audio_cue": "Layered harmonic drone + gentle Foley texture matching metaphor",
+      "source_attribution": "On the Origin of Species · Ch. III: Struggle for Existence (darwin_origin_ch3.txt, segment 2/6)",
+      "on_screen_text": [],
+      "diagram_data": {
+        "tension_curve": [
+          0.45,
+          0.38,
+          0.32,
+          0.28,
+          0.29,
+          0.3
+        ],
+        "callout": "We will now discuss in a little more detail the struggle for existence."
+      },
+      "tension": 0.38,
+      "image": "frames/shot-02.svg",
+      "at": "00:07.5 – 00:15.0",
+      "duration": 7.5
+    },
+    {
+      "number": 3,
+      "in_s": 15.0,
+      "out_s": 22.5,
+      "label": "Beat 3 · Tension 32%",
+      "phase": "Act II · Escalation",
+      "visual_type": "diagram",
+      "headline": "A struggle for existence inevitably follows…",
+      "visual_direction": "Structural relationship diagram mapping forces, characters, or cause-and-effect.",
+      "narration": "A struggle for existence inevitably follows from the high rate at which all organic beings tend to increase.",
+      "audio_cue": "Rhythmic cello ostinato rising with conceptual complexity",
+      "source_attribution": "On the Origin of Species · Ch. III: Struggle for Existence (darwin_origin_ch3.txt, segment 3/6)",
+      "on_screen_text": [],
+      "diagram_data": {
+        "tension_curve": [
+          0.45,
+          0.38,
+          0.32,
+          0.28,
+          0.29,
+          0.3
+        ],
+        "callout": "A struggle for existence inevitably follows from the high rate at which all organic beings tend to increase.",
+        "diagram_title": "CONCEPT & ENTITY INTERACTION MAP",
+        "nodes": [
+          "Nature",
+          "Natural Selection",
+          "South America",
+          "British"
+        ]
+      },
+      "tension": 0.32,
+      "image": "frames/shot-03.svg",
+      "at": "00:15.0 – 00:22.5",
+      "duration": 7.5
+    },
+    {
+      "number": 4,
+      "in_s": 22.5,
+      "out_s": 30.0,
+      "label": "Beat 4 · Tension 28%",
+      "phase": "Act II · Climax",
+      "visual_type": "quote_card",
+      "headline": "But we have better evidence on…",
+      "visual_direction": "High-contrast dramatic centerpiece frame timed to peak chapter tension.",
+      "narration": "But we have better evidence on this subject than mere theoretical calculations, namely, the numerous recorded cases of the astonishingly rapid increase of various animals in a state…",
+      "audio_cue": "Full harmonic swell + brief dramatic silence before climax line",
+      "source_attribution": "On the Origin of Species · Ch. III: Struggle for Existence (darwin_origin_ch3.txt, segment 4/6)",
+      "on_screen_text": [],
+      "diagram_data": {
+        "tension_curve": [
+          0.45,
+          0.38,
+          0.32,
+          0.28,
+          0.29,
+          0.3
+        ],
+        "callout": "But we have better evidence on this subject than mere theoretical calculations, namely, the numerous recorded cases of…"
+      },
+      "tension": 0.28,
+      "image": "frames/shot-04.svg",
+      "at": "00:22.5 – 00:30.0",
+      "duration": 7.5
+    },
+    {
+      "number": 5,
+      "in_s": 30.0,
+      "out_s": 37.5,
+      "label": "Beat 5 · Tension 28%",
+      "phase": "Act III · Turn",
+      "visual_type": "metaphor",
+      "headline": "The only difference between organisms which…",
+      "visual_direction": "Reflective wide camera pullback illustrating consequence and interconnection.",
+      "narration": "The only difference between organisms which annually produce eggs or seeds by the thousand, and those which produce extremely few, is, that the slow-breeders would require a few…",
+      "audio_cue": "Strings thin into warm acoustic resonance",
+      "source_attribution": "On the Origin of Species · Ch. III: Struggle for Existence (darwin_origin_ch3.txt, segment 5/6)",
+      "on_screen_text": [],
+      "diagram_data": {
+        "tension_curve": [
+          0.45,
+          0.38,
+          0.32,
+          0.28,
+          0.29,
+          0.3
+        ],
+        "callout": "The only difference between organisms which annually produce eggs or seeds by the thousand, and those which produce…"
+      },
+      "tension": 0.29,
+      "image": "frames/shot-05.svg",
+      "at": "00:30.0 – 00:37.5",
+      "duration": 7.5
+    },
+    {
+      "number": 6,
+      "in_s": 37.5,
+      "out_s": 45.0,
+      "label": "Beat 6 · Tension 30%",
+      "phase": "Act III · Resonance",
+      "visual_type": "outro",
+      "headline": "What checks the natural tendency of…",
+      "visual_direction": "Closing chapter card with provenance, key motifs, and next-episode bridge.",
+      "narration": "What checks the natural tendency of each species to increase in number is most obscure.",
+      "audio_cue": "Slow sustained chord resolving to clean fade-out",
+      "source_attribution": "On the Origin of Species · Ch. III: Struggle for Existence (darwin_origin_ch3.txt, segment 6/6)",
+      "on_screen_text": [],
+      "diagram_data": {
+        "tension_curve": [
+          0.45,
+          0.38,
+          0.32,
+          0.28,
+          0.29,
+          0.3
+        ],
+        "callout": "What checks the natural tendency of each species to increase in number is most obscure."
+      },
+      "tension": 0.3,
+      "image": "frames/shot-06.svg",
+      "at": "00:37.5 – 00:45.0",
+      "duration": 7.5
+    }
+  ],
+  "audio_plan": {
+    "voice_style": "Warm literary narrator (158 WPM), distinct timbre for dialogue quotes",
+    "tension_curve": [
+      0.45,
+      0.38,
+      0.32,
+      0.28,
+      0.29,
+      0.3
+    ],
+    "ambient_map": [
+      {
+        "beat": 1,
+        "cue": "Soft room tone + sparse solo piano pulse"
+      },
+      {
+        "beat": 2,
+        "cue": "Layered harmonic drone + gentle Foley texture matching metaphor"
+      },
+      {
+        "beat": 3,
+        "cue": "Rhythmic cello ostinato rising with conceptual complexity"
+      },
+      {
+        "beat": 4,
+        "cue": "Full harmonic swell + brief dramatic silence before climax line"
+      },
+      {
+        "beat": 5,
+        "cue": "Strings thin into warm acoustic resonance"
+      },
+      {
+        "beat": 6,
+        "cue": "Slow sustained chord resolving to clean fade-out"
+      }
+    ],
+    "target_lufs": -16.0
+  },
+  "render_manifest": {
+    "resolution": [
+      1920,
+      1080
+    ],
+    "fps": 24,
+    "visual_pipeline": "Conceptual animatic boards + procedural metaphor visuals + animated tension arc",
+    "qa_validator": "../publish/src/check.py"
+  },
+  "extras": {
+    "detected_entities": [
+      "Nature",
+      "Natural Selection",
+      "South America",
+      "British",
+      "Art",
+      "Candolle"
+    ],
+    "metaphor_sentences": [],
+    "tension_curve": [
+      0.45,
+      0.38,
+      0.32,
+      0.28,
+      0.29,
+      0.3
+    ],
+    "paragraph_count": 12
+  }
+}

@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark">
+<title>Teleion Labs · Three animated films</title>
+<style>
+:root{--bg:#0e1016;--panel:#171a21;--rule:#343745;--ink:#fcf6e7;--soft:#b4bbca;--cta:#ffc074;--mint:#85e4d7;--mono:Menlo,"Courier New",monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.53 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+main{width:min(1520px,95%);padding:23px 6px 47px;margin:auto}button,a,input,select{font:inherit}
+a{color:var(--cta);text-underline-offset:4px}a:hover{color:white}button,select,.button{border:1px solid var(--rule);background:var(--panel);color:var(--ink);padding:9px 15px;border-radius:6px;font-size:14px;cursor:pointer;line-height:1.3;text-decoration:none}
+button:hover,select:hover,.button:hover{border-color:var(--cta)}button:focus-visible,select:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+button[aria-pressed=true],.button.primary{border-color:var(--cta);background:var(--cta);color:#251509;font-weight:650}
+h1,h2,h3,p{margin:0}h1,h2{font-weight:400;letter-spacing:-.05em;line-height:1.07;font-family:Georgia,serif}h1{font-size:clamp(54px,6vw,96px)}h2{font-size:clamp(31px,3.5vw,54px)}
+header,.row,.actions,.tabs,.links,.handles,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.row,.handles,footer{justify-content:space-between}header{border-top:2px solid var(--rule);padding:14px 0 19px}
+.brand,.tag,.num,time{font:12px/1.45 var(--mono);letter-spacing:.065em;text-transform:uppercase}.brand{font:750 14px -apple-system,sans-serif;letter-spacing:.156em}.brand:before{content:'';display:inline-block;width:12px;height:12px;transform:rotate(45deg);background:var(--cta);margin:0 14px 0 2px}.tag,.num,.tip{color:var(--soft)}
+#heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:19px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);margin:0 0 19px;gap:9px}.tabs button{display:flex;align-items:center;text-align:left;gap:15px;padding:9px 13px 9px 9px;font-size:17px;min-width:0}
+.tabs img{border-radius:4px;width:103px;aspect-ratio:16/9;object-fit:cover}
+.tabs button[aria-pressed=true]{background:#32231b;color:#ffebd3;border-color:#f7b872}
+.tabs small{display:block;font:12px/1.7 var(--mono);color:#b5bdcc}
+.tabs button[aria-pressed=true] small{color:#ffcc91}
+.top{display:grid;grid-template-columns:minmax(0,2.55fr) minmax(300px,1fr);gap:17px;align-items:start}
+.top>div{min-width:0}.player{border-radius:9px;overflow:hidden;border:1px solid var(--rule);background:#070b12}
+video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#060910}
+.mix{padding:10px 15px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.mix time{margin-left:auto;font-size:14px}
+aside,.track{border:1px solid var(--rule);border-radius:10px;background:var(--panel);padding:20px;min-width:0}
+#current{font-size:33px;letter-spacing:-.028em;margin:12px 0;font-family:Georgia,serif;font-weight:normal;line-height:1.14}
+aside p{color:#d2d8df;margin-bottom:14px}
+#speech{display:block;border-left:3px solid var(--cta);padding:0 0 0 16px;color:var(--ink);font-family:Georgia,serif;font-size:21px}
+#cues{font-size:15px;color:#addad3}
+textarea{display:block;width:100%;height:96px;resize:vertical;border:1px solid #39414e;border-radius:5px;background:#0e121a;color:white;font:15px/1.43 -apple-system,BlinkMacSystemFont,Arial,sans-serif;padding:10px;margin-top:7px}
+#quality{font:12px var(--mono);color:var(--soft)}
+.tip{font-size:14px;max-width:78ch;margin-top:12px}
+.links{font-size:14px;gap:15px;margin-bottom:8px}
+#strip{display:flex;overflow-x:auto;gap:4px;align-items:stretch;background:#10131c;padding:12px 0;margin-top:10px}
+#strip button{padding:5px 4px 6px;min-width:50px;text-align:center;font:13px var(--mono);position:relative}
+#strip img{width:100%;height:47px;object-fit:cover;margin-bottom:4px;opacity:.86}
+#strip button[aria-pressed=true] img{opacity:1}
+#strip button:after{display:block;content:'';background:#e7783a;width:var(--p);height:3px;position:absolute;left:0;bottom:0}
+#tracks{margin-top:18px;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(270px,1fr))}
+.track{padding:17px}.track h3{font-size:20px;line-height:1.3;margin:5px 0}
+audio{width:100%;display:block;margin:14px 0;height:45px}.handles{font-size:14px}
+section.band{margin-top:29px;padding-top:25px;border-top:1px solid var(--rule)}
+#shots{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:20px 0}
+.shot{background:var(--panel);border:1px solid var(--rule);border-radius:9px;overflow:hidden}.shot.hot{border-color:var(--cta)}
+.shot img,.shot button{width:100%;display:block}
+.shot button{border-radius:0;padding:0;border:0;outline-offset:-3px}
+.shot .copy{padding:16px}.shot h3{font-size:20px;line-height:1.25;letter-spacing:-.014em;margin:6px 0 7px}
+.shot p{font-size:15px;color:#c4cdda;margin-bottom:9px}.shot p.sfx{color:#a1d4d2}
+.shot .line{font-family:Georgia,serif;font-size:17px;color:var(--ink)}
+.shot a{font-size:14px}
+#status{min-height:22px;color:var(--mint);font-size:14px}
+footer{margin-top:32px;border-top:1px solid var(--rule);padding-top:15px;color:#adb8c5;font-size:14px}
+#all-boards{display:none}
+#intro{max-width:57ch;font-size:17px;color:#d5d7e2}
+@media(max-width:995px){.top{grid-template-columns:minmax(0,1fr)}.tabs img{width:75px}.tabs button{font-size:15px;gap:9px}#shots{grid-template-columns:1fr 1fr}#strip button{min-width:64px}}
+@media(max-width:675px){main{width:99%;padding:11px 8px}header{gap:10px}.tabs{gap:5px}.tabs button{display:block;padding:5px;align-self:stretch;font-size:13px}.tabs img{display:block;width:100%;margin-bottom:4px}.tabs small{font-size:10px}#intro{font-size:15px}#shots{grid-template-columns:1fr}.mix{gap:5px;padding:8px}.mix button{padding:8px;font-size:13px}.mix .tag{display:none}.mix time{font-size:11px}aside{padding:14px}#tracks{grid-template-columns:minmax(0,1fr)}.row{gap:10px}}
+@page{size:A4 landscape;margin:11mm 13mm 10mm}
+@media print{
+ :root,html,body{color-scheme:light!important;background:white!important} body{background:white;color:#0e1821;font-size:10pt;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ main{display:none!important}#all-boards{display:block}
+ .sheet{break-before:page;break-inside:avoid}.sheet:first-child{break-before:auto}
+ .head{display:flex;justify-content:space-between;align-items:center;padding:9px 0 12px;border-top:2px solid #172e39}
+ .head b{font:29px Georgia,serif}.head span{font:12px Menlo,monospace;letter-spacing:1.2px;color:#285e65}
+ .frame{display:grid;grid-template-columns:260px 1fr;align-items:center;gap:23px;border-top:1px solid #b2bfc2;padding:8px 0}
+ .frame>img{width:260px;height:146.25px;display:block;object-fit:cover}
+ .frame h3{font-size:18px;margin-bottom:4px;display:flex;align-items:center;gap:20px}
+ .frame time{font:12.8px Menlo,monospace;color:#9a4c25;letter-spacing:0}
+ .frame p{font:14px/1.35 -apple-system,BlinkMacSystemFont,Arial,sans-serif;margin:3px 0}
+ .frame .voice{font:italic 15px/1.4 Georgia,serif}.frame .sound{color:#155858}.frame .review{color:#913719;font-size:13px}
+}
+</style></head><body><main>
+<header><span class="brand">Teleion Labs</span><div class="actions"><a href="Storyboards.pdf">Printable boards</a><a href="Shot-list.csv">Shot list</a><a href="Narration-and-cues.md">Scripts</a></div></header>
+<nav class="tabs" id="tabs" aria-label="Select film"></nav>
+<div id="heading"><h1 id="title"></h1><p id="intro"></p></div>
+<div class="top"><div>
+<div class="player"><video id="film" controls playsinline preload="metadata"></video><div class="mix"><span class="tag">Listen</span><button id="all">Full mix</button><button id="score">Music</button><button id="voice">Voice</button><time id="now"></time></div></div>
+<div id="strip" aria-label="Seek to a shot"></div>
+<p class="tip">Select a shot to jump to its first frame. Switch soundtracks to hear the same edit with just the score or narration. Music-only playback uses the original master.</p></div>
+<aside>
+<div class="row"><span id="shotnum" class="tag"></span><time id="interval"></time></div>
+<h3 id="current"></h3><p id="action"></p><p id="speech"></p><p id="cues"></p>
+<div class="row"><button id="previous">← Previous</button><button id="loop" aria-pressed="false">Loop shot</button><button id="next">Next →</button></div>
+<div style="margin-top:19px"><label for="note" class="tag">Your notes for this shot</label><textarea id="note" placeholder="Camera, timing or mix notes"></textarea></div>
+<div class="actions" style="margin-top:10px"><button id="save">Export notes</button><button id="open">Load notes</button><input id="file" type="file" accept=".json" hidden></div><p id="status" role="status"></p>
+</aside></div>
+<div class="row"><div class="links"><a class="button primary" id="mp4" target="_blank">Open MP4 ↗</a><a id="srt" target="_blank">English SRT</a><a id="txt" target="_blank">Post copy and credits</a><a id="report" target="_blank">File checks</a></div><span id="quality"></span></div>
+<section class="band"><div class="row"><h2>Soundtracks</h2><span class="tag" id="audio-tag"></span></div><div id="tracks"></div></section>
+<section class="band"><div class="row"><h2>Storyboard</h2><button id="print">Print with notes</button></div><p class="tip">Every still is sampled from the finished animation. The sound notes mark the intended edits. Export your notes as JSON before closing the page.</p>
+<div id="shots"></div></section>
+<footer>Original 3D animation by Teleion Labs. OpenAI Sound generated the music, effects and narration. <a href="README.md">Production notes ↗</a></footer>
+</main><div id="all-boards"></div>
+<script>
+const books=@@DATA@@;
+const $=id=>document.getElementById(id),put=(id,s)=>$(id).textContent=s;
+const v=$('film'),solo=new Audio();solo.preload='auto';
+let book,shot=-1,mix='all',loop=false,notes={},playing=false,nonce=0;
+let players=[];
+function create(tag,cls,txt){const el=document.createElement(tag);if(cls)el.className=cls;if(txt!==undefined)el.textContent=txt;return el}
+const noteName=(b,i)=>b.key+'-'+(i+1);
+function progress(){
+ let t=v.currentTime;
+ const idx=book.shots.findIndex(row=>t<row.out_s);
+ if(loop&&shot>=0&&playing&&(t>book.shots[shot].out_s-.02||t<book.shots[shot].in_s-.09)){
+  t=book.shots[shot].in_s;v.currentTime=t
+ }
+ const k=loop&&shot>=0?shot:idx===-1?book.shots.length-1:idx;
+ if(k!==shot)mark(k);
+ put('now',t.toFixed(1)+' / '+book.duration+' s');
+ if(mix!=='all'&&playing&&Math.abs(solo.currentTime-t)>.11&&!v.seeking)solo.currentTime=t;
+ const row=book.shots[k];
+ $('strip').children[k].style.setProperty('--p',Math.min(100,Math.max(0,100*(t-row.in_s)/row.duration))+'%')
+}
+function mark(i){
+ const r=book.shots[i];shot=i;
+ put('current',r.label);put('action',r.action);put('cues',r.sound);put('speech',r.narration?'“'+r.narration+'”':'');$('speech').hidden=!r.narration;
+ put('interval',r.at);put('shotnum','Shot '+r.number+' / '+book.shots.length);
+ $('note').value=notes[noteName(book,i)]||'';
+ Array.from($('strip').children).forEach((e,j)=>{e.setAttribute('aria-pressed',String(i===j));e.style.setProperty('--p','0%')});
+ Array.from($('shots').children).forEach((e,j)=>e.classList.toggle('hot',i===j))
+}
+function jump(n,show=false){
+ const k=(n+book.shots.length)%book.shots.length;
+ v.pause();mark(k);v.currentTime=book.shots[k].in_s+.01;progress();
+ if(show)$('heading').scrollIntoView({block:'start'})
+}
+function loopShot(on){loop=on;$('loop').setAttribute('aria-pressed',String(loop))}
+$('loop').onclick=()=>loopShot(!loop);
+$('previous').onclick=()=>jump(shot-1);$('next').onclick=()=>jump(shot+1);
+$('note').oninput=e=>{notes[noteName(book,shot)]=e.target.value.slice(0,1200);put('status','In this tab until you export.')};
+$('save').onclick=()=>{
+ const url=URL.createObjectURL(new Blob([JSON.stringify({project:'Teleion storyboards',version:1,notes},null,2)],{type:'application/json'}));
+ const a=document.createElement('a');a.href=url;a.download='Teleion-review.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),15000);put('status','Exported notes for all three films.')
+};
+$('open').onclick=()=>$('file').click();$('file').onchange=async e=>{
+ try{
+  const f=e.target.files[0];if(!f||f.size>150000)throw Error();
+  const obj=JSON.parse(await f.text());
+  if(obj.project!=='Teleion storyboards'||obj.version!==1||typeof obj.notes!=='object')throw Error();
+  let fresh={};
+  for(const b of books)b.shots.forEach((r,i)=>{const k=noteName(b,i),s=obj.notes[k];if(typeof s==='string')fresh[k]=s.slice(0,1200)});
+  notes=fresh;mark(shot);put('status','Loaded notes from your file.')
+ }catch{put('status','Choose an exported Teleion review JSON file.')}
+ e.target.value=''
+};
+function chooseMix(k){
+ solo.pause();mix=k;v.muted=mix!=='all';
+ for(let name of ['all','score','voice'])$(name).setAttribute('aria-pressed',String(k===name));
+ if(k!=='all'){
+  solo.src='audio/'+book.tracks[k==='score'?0:1]+'.mp3';solo.currentTime=v.currentTime;solo.playbackRate=v.playbackRate;
+  if(!v.paused)solo.play().catch(()=>put('status','Press play to hear the selected track.'))
+ }
+}
+for(let id of ['all','score','voice'])$(id).onclick=()=>chooseMix(id);
+function tick(){
+ progress();if(playing)requestAnimationFrame(tick)
+}
+v.onplay=()=>{
+ players.forEach(q=>q.pause());playing=true;tick();
+ if(mix!=='all'){v.muted=true;solo.currentTime=v.currentTime;solo.play().catch(()=>{})}
+};
+v.onpause=()=>{playing=false;solo.pause()};
+v.onended=()=>{if(loop){v.currentTime=book.shots[shot].in_s;v.play().catch(()=>{})}};
+v.onseeked=()=>{if(mix!=='all')solo.currentTime=v.currentTime;progress()};
+v.onratechange=()=>solo.playbackRate=v.playbackRate;
+v.onvolumechange=()=>{if(mix!=='all'&&!v.muted)chooseMix('all');solo.volume=v.volume};
+function tracks(){
+ players.forEach(q=>q.pause());players=[];$('tracks').replaceChildren();
+ put('audio-tag',book.key==='night'?'Original instrumental':'Original score + narration');
+ book.tracks.forEach((name,i)=>{
+  let card=create('div','track'),a=new Audio();a.controls=true;a.preload='metadata';a.src='audio/'+name+'.mp3';players.push(a);
+  a.onplay=()=>{v.pause();solo.pause();players.forEach(b=>{if(b!==a)b.pause()})};
+  card.append(create('span','tag',i?'Narration only':'Instrumental'),create('h3',null,i?book.name+' · Voice':name.replaceAll('-',' ')),a);
+  const links=create('div','handles');
+  for(let x of ['wav','mp3']){const link=create('a',null,'Download '+x.toUpperCase()+' ↓');link.href='audio/'+name+'.'+x;link.download='';link.target='_blank';links.append(link)}
+  card.append(links);$('tracks').append(card)
+ })
+}
+function load(k){
+ v.pause();solo.pause();book=books[k];shot=-1;loopShot(false);chooseMix('all');$('voice').hidden=book.key==='night';
+ Array.from($('tabs').children).forEach((b,i)=>b.setAttribute('aria-pressed',String(k===i)));
+ put('title',book.name);put('intro',book.description);put('status','');
+ v.replaceChildren();const prefix='films/'+book.file;v.src=prefix+'.mp4';v.poster=book.shots[book.key==='lens'?1:book.key==='spots'?5:0].image;
+ const track=document.createElement('track');track.kind='captions';track.srclang='en';track.label='English';track.src=book.captions;v.append(track);v.load();
+ put('quality','1920 × 1080   ·   '+(book.key==='night'?30:24)+' FPS   ·   Stereo');
+ for(const [name,ext] of [['mp4','.mp4'],['srt','.en.srt'],['txt','.txt'],['report','.qa.json']])$(name).href=prefix+ext;
+ $('strip').replaceChildren();$('shots').replaceChildren();
+ book.shots.forEach((r,i)=>{
+  let b=create('button'),im=new Image();im.src=r.image;im.alt='';b.append(im,document.createTextNode(String(r.number).padStart(2,'0')));b.title=r.label;
+  b.style.flex=r.duration+' 0 0';b.onclick=()=>jump(i);$('strip').append(b);
+  const cell=create('div','shot'),target=create('button');target.append(im.cloneNode());target.setAttribute('aria-label','Jump to '+r.label);target.onclick=()=>jump(i,true);
+  const copy=create('div','copy');copy.append(create('span','tag',r.at),create('h3',null,r.number+' / '+r.label),create('p',null,r.action));
+  if(r.narration)copy.append(create('p','line','“'+r.narration+'”'));
+  const link=create('a',null,'View still ↗');link.href=r.image;link.target='_blank';
+  copy.append(create('p','sfx',r.sound),link);cell.append(target,copy);$('shots').append(cell)
+ });
+ tracks();mark(0);progress()
+}
+function sheet(){
+ const container=$('all-boards');container.replaceChildren();
+ let page=0;
+ for(const b of books){
+  for(let j=0;j<b.shots.length;j+=4){
+   const out=create('section','sheet'),h=create('div','head');
+   h.append(create('b',null,b.name),create('span',null,'TELEION LABS    /    STORYBOARD    /    '+String(++page).padStart(2,'0')));
+   out.append(h);
+   b.shots.slice(j,j+4).forEach((r,index)=>{
+    const line=create('div','frame'),photo=new Image();photo.src=r.image;photo.alt=r.label;
+    const body=create('div'),t=create('h3',null,String(r.number).padStart(2,'0')+'   '+r.label);t.append(create('time',null,r.at));body.append(t,create('p',null,r.action));
+    if(r.narration)body.append(create('p','voice','“'+r.narration+'”'));
+    body.append(create('p','sound',r.sound));
+    let note=notes[noteName(b,j+index)];if(note)body.append(create('p','review','Review · '+note));
+    line.append(photo,body);out.append(line)
+   });container.append(out)
+  }
+ }
+}
+$('print').onclick=async()=>{sheet();await Promise.all([...document.querySelectorAll('.frame img')].map(i=>i.decode()));window.print()};
+window.onbeforeprint=()=>{if(Object.keys(notes).length)sheet()};
+for(const [k,b] of books.entries()){
+ const tab=create('button'),im=new Image();im.src=b.shots[k===0?8:k===1?1:5].image;im.alt='';
+ const label=create('span',null,b.name);label.append(create('small',null,b.shots.length+' shots  ·  '+b.duration+' s'));
+ tab.append(im,label);tab.onclick=()=>{load(k);history.replaceState(null,'','#'+b.key)};$('tabs').append(tab)
+}
+load(Math.max(0,books.findIndex(b=>b.key===location.hash.slice(1))));sheet()
+</script></body></html>

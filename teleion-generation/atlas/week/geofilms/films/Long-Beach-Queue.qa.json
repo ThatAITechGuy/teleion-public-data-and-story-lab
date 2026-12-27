@@ -1,0 +1,47 @@
+{
+  "file": "Long-Beach-Queue.mp4",
+  "bytes": 17126018,
+  "sha256": "4555374480b76a45ac7429c94a4b55f751941ed2bab396719c004ff7ce214a7e",
+  "resolution": [
+    1920,
+    1080
+  ],
+  "frame_count": 720,
+  "fps": "24/1",
+  "duration": 30.0,
+  "loudness_lufs": -15.9,
+  "true_peak_dbtp": -4.0,
+  "fast_start": true,
+  "subtitle_cues": 4,
+  "streams": [
+    {
+      "codec_name": "h264",
+      "profile": "High",
+      "codec_type": "video",
+      "width": 1920,
+      "height": 1080,
+      "pix_fmt": "yuv420p",
+      "color_space": "bt709",
+      "color_transfer": "bt709",
+      "color_primaries": "bt709",
+      "field_order": "progressive",
+      "r_frame_rate": "24/1",
+      "start_time": "0.000000",
+      "duration": "30.000000",
+      "bit_rate": "4304174",
+      "nb_frames": "720"
+    },
+    {
+      "codec_name": "aac",
+      "profile": "LC",
+      "codec_type": "audio",
+      "sample_rate": "48000",
+      "channels": 2,
+      "r_frame_rate": "0/0",
+      "start_time": "0.000000",
+      "duration": "30.000000",
+      "bit_rate": "257229",
+      "nb_frames": "1407"
+    }
+  ]
+}

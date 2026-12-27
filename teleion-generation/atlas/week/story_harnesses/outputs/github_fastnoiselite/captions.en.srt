@@ -1,0 +1,40 @@
+1
+00:00:00,000 --> 00:00:06,500
+How does FastNoiseLite solve its core
+challenge cleanly? FastNoise Lite is an
+extremely portable open source noise
+generation library with a large selection of
+noise algorithms.…
+
+2
+00:00:06,500 --> 00:00:14,000
+This project is an evolution of the original
+FastNoise library and shares the same goal: An
+easy to use library that can quickly be
+integrated into a project…
+
+3
+00:00:14,000 --> 00:00:21,500
+Scanning the repository directly reveals 5
+primary languages, led by C/C++ Header, with 2
+test files and 0 demo or benchmark assets.
+
+4
+00:00:21,500 --> 00:00:29,000
+If you are looking for a more extensive noise
+generation library consider using FastNoise2.
+It provides large performance gains thanks to
+SIMD and uses a node graph structure…
+
+5
+00:00:29,000 --> 00:00:36,500
+For the live demonstration, capture
+`JavaScript/test/FastNoiseLite.test.ts`
+executing cleanly on branch teleion and verify
+exact output hashes.
+
+6
+00:00:36,500 --> 00:00:42,000
+FastNoiseLite is documented cleanly from its
+source tree under MIT License. Check the
+attached manifest to reproduce every shot.

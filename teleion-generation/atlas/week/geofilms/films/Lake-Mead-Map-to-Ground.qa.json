@@ -1,0 +1,47 @@
+{
+  "file": "Lake-Mead-Map-to-Ground.mp4",
+  "bytes": 21262454,
+  "sha256": "0d75649d91dc01171f8571e39c38a7ecc11a55e57245af87579b4a626719220f",
+  "resolution": [
+    1920,
+    1080
+  ],
+  "frame_count": 902,
+  "fps": "30/1",
+  "duration": 30.066667,
+  "loudness_lufs": -14.8,
+  "true_peak_dbtp": -1.1,
+  "fast_start": true,
+  "subtitle_cues": 5,
+  "streams": [
+    {
+      "codec_name": "h264",
+      "profile": "High",
+      "codec_type": "video",
+      "width": 1920,
+      "height": 1080,
+      "pix_fmt": "yuv420p",
+      "color_space": "bt709",
+      "color_transfer": "bt709",
+      "color_primaries": "bt709",
+      "field_order": "progressive",
+      "r_frame_rate": "30/1",
+      "start_time": "0.000000",
+      "duration": "30.066667",
+      "bit_rate": "5452760",
+      "nb_frames": "902"
+    },
+    {
+      "codec_name": "aac",
+      "profile": "LC",
+      "codec_type": "audio",
+      "sample_rate": "48000",
+      "channels": 2,
+      "r_frame_rate": "0/0",
+      "start_time": "0.000000",
+      "duration": "30.087333",
+      "bit_rate": "197251",
+      "nb_frames": "1409"
+    }
+  ]
+}

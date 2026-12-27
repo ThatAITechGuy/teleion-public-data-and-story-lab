@@ -1,0 +1,33 @@
+{
+  "file": "broll-lock.mp4",
+  "slug": "lock",
+  "dvids_id": "1002692",
+  "page_url": "https://www.dvidshub.net/video/1002692/chicago-harbor-lock-opening-day-2026",
+  "media_url": "https://d34w7g4gy10iej.cloudfront.net/video/2604/DOD_111630544/DOD_111630544.mp4",
+  "title": "Chicago Harbor Lock Opening Day 2026",
+  "captured_date": "2026-04-15",
+  "attribution": "Emily Helton, U.S. Army Corps of Engineers Chicago District, via DVIDS (ID 1002692)",
+  "disclaimer": "The appearance of U.S. Department of Defense (DoD) visual information does not imply or constitute DoD endorsement.",
+  "extract_start_s": 18.0,
+  "extract_duration_s": 10.0,
+  "bytes": 6758611,
+  "sha256": "ec66ecb6d35acfd0058dc12e50aceb237c296179e2626f2e38b80aa208f3b0e5",
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1920,
+        "height": 1080,
+        "r_frame_rate": "30/1",
+        "nb_frames": "300"
+      }
+    ],
+    "format": {
+      "duration": "10.000000",
+      "size": "6758611"
+    }
+  },
+  "review_strip": "work/review/broll-lock-strip.jpg"
+}

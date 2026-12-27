@@ -1,0 +1,47 @@
+{
+  "file": "Long-Beach-Port.mp4",
+  "bytes": 14153401,
+  "sha256": "35a29a5e88c823fe03ac4c4c37eab53ce2952fc17d43849bb7f1941e6196e434",
+  "resolution": [
+    1920,
+    1080
+  ],
+  "frame_count": 1305,
+  "fps": "30/1",
+  "duration": 43.5,
+  "loudness_lufs": -16.5,
+  "true_peak_dbtp": -6.9,
+  "fast_start": true,
+  "subtitle_cues": 8,
+  "streams": [
+    {
+      "codec_name": "h264",
+      "profile": "High",
+      "codec_type": "video",
+      "width": 1920,
+      "height": 1080,
+      "pix_fmt": "yuv420p",
+      "color_space": "bt709",
+      "color_transfer": "bt709",
+      "color_primaries": "bt709",
+      "field_order": "progressive",
+      "r_frame_rate": "30/1",
+      "start_time": "0.000000",
+      "duration": "43.500000",
+      "bit_rate": "2399105",
+      "nb_frames": "1305"
+    },
+    {
+      "codec_name": "aac",
+      "profile": "LC",
+      "codec_type": "audio",
+      "sample_rate": "48000",
+      "channels": 2,
+      "r_frame_rate": "0/0",
+      "start_time": "0.000000",
+      "duration": "43.500000",
+      "bit_rate": "194898",
+      "nb_frames": "2040"
+    }
+  ]
+}

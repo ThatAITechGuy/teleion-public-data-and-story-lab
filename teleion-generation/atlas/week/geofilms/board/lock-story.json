@@ -1,0 +1,264 @@
+{
+  "schema_version": "1.0.0",
+  "story_id": "geofilm-chicago-harbor-lock",
+  "harness": "map-to-ground",
+  "title": "Chicago Harbor Lock: Lake to River Gateway",
+  "subtitle": "Map-to-ground journey from 3D US relief and 1.37 km USGS harbor detail to 2014 ISS astronaut photography and April 15, 2026 USACE reopening footage.",
+  "created_at": "2026-12-27T17:52:15+00:00",
+  "aspect_ratio": "16:9",
+  "duration_target_s": 43.3,
+  "source": {
+    "title": "Chicago and Its Loop (ISS 2014) & Chicago Harbor Lock Opening Day 2026",
+    "author": "NASA ISS Expedition 41, USGS, USACE Chicago District via DVIDS",
+    "source_type": "geofilm_dossier",
+    "source_url": "https://www.dvidshub.net/video/1002692/chicago-harbor-lock-opening-day-2026",
+    "published_date": "2026-04-15",
+    "captured_date": "2014-10-28..2026-04-15",
+    "location_callout": "Chicago Harbor Lock, Illinois · 41.8884°N, 87.6064°W",
+    "license_or_terms": "Public-domain NASA, USGS, Census, and USACE/DVIDS media; DoD visual information does not imply endorsement."
+  },
+  "hook": {
+    "question_or_claim": "What happens the morning Chicago Harbor Lock's gates swing open between Lake Michigan and the Loop?",
+    "hook_type": "question",
+    "opening_visual": "Opening question plate over Lake Michigan / Chicago River gateway with coordinate ticker 41.8884°N, 87.6064°W.",
+    "duration_s": 5.6,
+    "payoff_beat_id": "b07_dvids_opening_day"
+  },
+  "visual_mix_plan": {
+    "distinct_styles": 6,
+    "counts_by_style": {
+      "motion_plate": 1,
+      "3d_map": 1,
+      "usgs_zoom": 2,
+      "satellite": 2,
+      "b_roll": 1,
+      "diagram_plate": 1
+    },
+    "style_rationale": "Flows from hook plate -> 3D US locator -> 5-scale USGS NAIP/3DEP zoom & 1.37 km harbor mesh -> 2014 ISS astronaut photography -> 2026 USACE opening-day B-roll -> citation ledger."
+  },
+  "timeline_notes": [
+    "ISS astronaut photograph ISS041-E-103791 was acquired October 28, 2014; USACE Opening Day B-roll (DVIDS 1002692) was filmed April 15, 2026—explicitly separated by 12 years onscreen.",
+    "USGS National Map tiles are marked as composite service mosaics (not single-day captures)."
+  ],
+  "beats": [
+    {
+      "beat_id": "b01_hook",
+      "act": "hook",
+      "title": "The Narrow Gate",
+      "duration_s": 5.6,
+      "visual_style": "motion_plate",
+      "transition_in": "fade_in",
+      "camera_move": "Smooth dramatic push over Chicago shoreline mouth with hook title card.",
+      "visual_prompt": "Opening question plate over Lake Michigan / Chicago River gateway with coordinate ticker 41.8884°N, 87.6064°W.",
+      "on_screen_label": "CHICAGO HARBOR LOCK · IL · ISS 2014 / USACE OPENING DAY 2026",
+      "narration": "One narrow chamber separates Lake Michigan from downtown Chicago. What happens the morning its gates swing open?",
+      "audio_cue": {
+        "music_mood": "Crisp architectural synth pulse over subtle water tone",
+        "sfx": "Deep steel-gate resonance",
+        "voice_pacing": "hook_crisp"
+      },
+      "citation": {
+        "source_url": "https://www.dvidshub.net/video/1002692/chicago-harbor-lock-opening-day-2026",
+        "captured_date": "2014..2026",
+        "attribution": "NASA ISS Expedition 41 (2014) & USACE Chicago District via DVIDS (2026)"
+      },
+      "factual_status": "measured_fact",
+      "index": 1,
+      "start_s": 0.0,
+      "end_s": 5.6,
+      "image_preview": "board/lock-01.jpg"
+    },
+    {
+      "beat_id": "b02_us_map",
+      "act": "setup",
+      "title": "3D Great Lakes Locator",
+      "duration_s": 5.6,
+      "visual_style": "3d_map",
+      "transition_in": "map_dive",
+      "camera_move": "3D extruded US county map sweeping cleanly toward Lake Michigan and Chicago's Loop.",
+      "visual_prompt": "3D extruded US county relief map highlighting Cook County and the Chicago River mouth.",
+      "on_screen_label": "3D US LOCATOR · U.S. CENSUS 2023 BOUNDARIES · 41.8884°N, 87.6064°W",
+      "narration": "Zero in on the southwestern edge of Lake Michigan, where Great Lakes shipping meets the Chicago River.",
+      "audio_cue": {
+        "music_mood": "Warm rhythmic momentum builds",
+        "sfx": "Airy map zoom and beacon tick",
+        "voice_pacing": "measured"
+      },
+      "citation": {
+        "source_url": "https://www.census.gov/geographies/mapping-files/2023/geo/carto-boundary-file.html",
+        "captured_date": "2023",
+        "attribution": "U.S. Census Bureau Cartographic Boundaries (2023)"
+      },
+      "factual_status": "measured_fact",
+      "index": 2,
+      "start_s": 5.6,
+      "end_s": 11.2,
+      "image_preview": "board/lock-02.jpg"
+    },
+    {
+      "beat_id": "b03_usgs_regional",
+      "act": "setup",
+      "title": "USGS Midwest Descent",
+      "duration_s": 5.0,
+      "visual_style": "usgs_zoom",
+      "transition_in": "map_dive",
+      "camera_move": "Continuous multi-scale aerial zoom through USGS NAIP/3DEP spans 1,980 km -> 440 km -> 76 km.",
+      "visual_prompt": "Nested USGS NAIP + 3DEP hillshaded layers descending from Midwest plains to Chicago's shoreline grid.",
+      "on_screen_label": "USGS NATIONAL MAP (NAIP/3DEP) · COMPOSITE SERVICE MOSAIC · NOT SINGLE-DAY",
+      "narration": "Zoom from the Midwest plains across the shoreline grid down to Chicago's downtown Loop.",
+      "audio_cue": {
+        "music_mood": "Steady pulsing strings with soft woodblock",
+        "sfx": "Altitude descent tone",
+        "voice_pacing": "measured"
+      },
+      "citation": {
+        "source_url": "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer",
+        "captured_date": "composite-service-no-single-capture-date",
+        "attribution": "USGS The National Map (NAIP Imagery + 3DEP Elevation)",
+        "date_lock_note": "USGS National Map is a multi-date service mosaic, distinct from 2014 ISS photography and 2026 B-roll."
+      },
+      "factual_status": "measured_fact",
+      "index": 3,
+      "start_s": 11.2,
+      "end_s": 16.2,
+      "image_preview": "board/lock-03.jpg"
+    },
+    {
+      "beat_id": "b04_usgs_3d_harbor",
+      "act": "evidence",
+      "title": "3D Navy Pier & Lock Mouth",
+      "duration_s": 5.6,
+      "visual_style": "usgs_zoom",
+      "transition_in": "push_in",
+      "camera_move": "Ultra-close 3D perspective glide over Navy Pier and the 1.37 km Chicago Harbor Lock tile.",
+      "visual_prompt": "Tilted 3D perspective heightfield draped with NAIP imagery directly over Navy Pier and the harbor lock chamber.",
+      "on_screen_label": "USGS 3DEP / NAIP · COMPOSITE SERVICE MOSAIC · 1.37 KM LOCK SPAN",
+      "narration": "At thirteen hundred meters across, Navy Pier and the harbor lock sit right at the river mouth.",
+      "audio_cue": {
+        "music_mood": "Focused architectural pulse",
+        "sfx": "Subtle harbor water shimmer",
+        "voice_pacing": "measured"
+      },
+      "citation": {
+        "source_url": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer",
+        "captured_date": "composite-service-no-single-capture-date",
+        "attribution": "USGS 3DEP 3D Elevation Program + NAIP"
+      },
+      "factual_status": "measured_fact",
+      "index": 4,
+      "start_s": 16.2,
+      "end_s": 21.8,
+      "image_preview": "board/lock-04.jpg"
+    },
+    {
+      "beat_id": "b05_iss_overview",
+      "act": "evidence",
+      "title": "ISS Astronaut View (2014)",
+      "duration_s": 5.5,
+      "visual_style": "satellite",
+      "transition_in": "crossfade",
+      "camera_move": "Smooth orbital pan across 26 km of Lake Michigan shoreline captured from the ISS.",
+      "visual_prompt": "ISS Expedition 41 photograph ISS041-E-103791 (Oct 28, 2014, Nikon D4 800mm) of Chicago shoreline & Navy Pier.",
+      "on_screen_label": "NASA ISS EXPEDITION 41 · CAPTURED 2014-10-28 · ARCHIVAL ORBITAL PHOTO",
+      "narration": "From orbit in October 2014, astronauts captured twenty-six kilometers of shoreline converging on Navy Pier.",
+      "audio_cue": {
+        "music_mood": "Spacious high-altitude harmonic strings",
+        "sfx": "Camera shutter click",
+        "voice_pacing": "measured"
+      },
+      "citation": {
+        "source_url": "https://science.nasa.gov/earth/earth-observatory/chicago-and-its-loop-84943/",
+        "captured_date": "2014-10-28",
+        "attribution": "ISS Expedition 41 Crew / NASA Earth Observatory (#84943)",
+        "date_lock_note": "Archival ISS astronaut photo captured October 28, 2014—explicitly separated from composite USGS map and 2026 ground B-roll."
+      },
+      "factual_status": "measured_fact",
+      "index": 5,
+      "start_s": 21.8,
+      "end_s": 27.3,
+      "image_preview": "board/lock-05.jpg"
+    },
+    {
+      "beat_id": "b06_iss_loop_callout",
+      "act": "escalation",
+      "title": "River & Rail Convergence",
+      "duration_s": 5.0,
+      "visual_style": "satellite",
+      "transition_in": "push_in",
+      "camera_move": "Tight zoom on the ISS photograph highlighting the Loop, river branches, and 1916 pier node.",
+      "visual_prompt": "Close orbital crop of ISS041-E-103791 calling out Chicago Loop, North/South river branches, and Navy Pier.",
+      "on_screen_label": "NASA ISS PHOTO DETAIL · 2014-10-28 · LOOP & CHICAGO RIVER MOUTH",
+      "narration": "Highways, rail lines, and barge branches all trace back to this single engineered river gateway.",
+      "audio_cue": {
+        "music_mood": "Percussion tightens anticipating ground cut",
+        "sfx": "Subtle telemetry lock tone",
+        "voice_pacing": "building"
+      },
+      "citation": {
+        "source_url": "https://science.nasa.gov/earth/earth-observatory/chicago-and-its-loop-84943/",
+        "captured_date": "2014-10-28",
+        "attribution": "ISS Expedition 41 Crew / NASA Earth Observatory (#84943)"
+      },
+      "factual_status": "measured_fact",
+      "index": 6,
+      "start_s": 27.3,
+      "end_s": 32.3,
+      "image_preview": "board/lock-06.jpg"
+    },
+    {
+      "beat_id": "b07_dvids_opening_day",
+      "act": "turn",
+      "title": "Opening Day 2026 B-Roll",
+      "duration_s": 6.0,
+      "visual_style": "b_roll",
+      "transition_in": "cut",
+      "camera_move": "Direct cut to 1080p USACE Opening Day 2026 footage with explicit 12-year date-lock badge.",
+      "visual_prompt": "Real public-domain USACE DVIDS B-roll (ID 1002692, filmed April 15, 2026) of Chicago Harbor Lock reopening.",
+      "on_screen_label": "GROUND B-ROLL · FILMED 2026-04-15 · USACE/DVIDS 1002692 (12 YRS AFTER 2014 ISS)",
+      "narration": "Twelve years later—on April fifteenth, 2026—Army Corps crews reopened the lock after winter concrete repairs.",
+      "audio_cue": {
+        "music_mood": "Bright lifting chord opening into spring harbor motion",
+        "sfx": "Gentle lock water rush",
+        "voice_pacing": "emphatic"
+      },
+      "citation": {
+        "source_url": "https://www.dvidshub.net/video/1002692/chicago-harbor-lock-opening-day-2026",
+        "captured_date": "2026-04-15",
+        "attribution": "Emily Helton, U.S. Army Corps of Engineers Chicago District, via DVIDS (ID 1002692)",
+        "date_lock_note": "Ground B-roll filmed April 15, 2026—explicitly separated by 12 years from the October 28, 2014 ISS photograph."
+      },
+      "factual_status": "measured_fact",
+      "index": 7,
+      "start_s": 32.3,
+      "end_s": 38.3,
+      "image_preview": "board/lock-07.jpg"
+    },
+    {
+      "beat_id": "b08_synthesis",
+      "act": "synthesis",
+      "title": "Verified Dates & Credits",
+      "duration_s": 5.0,
+      "visual_style": "diagram_plate",
+      "transition_in": "crossfade",
+      "camera_move": "Clean hold summarizing 2014 orbital view vs 2026 ground reopening and public sources.",
+      "visual_prompt": "Closing Teleion citation ledger listing Census 2023, USGS NAIP/3DEP composite, NASA ISS 2014, and USACE DVIDS 2026.",
+      "on_screen_label": "VERIFIED SOURCES · CHICAGO HARBOR LOCK · 2014 & 2026 LEDGER",
+      "narration": "From space station lens to harbor lock gate—twelve years apart, each moment dated and verified.",
+      "audio_cue": {
+        "music_mood": "Resolving harmonic chord fading cleanly",
+        "sfx": "Soft steel bell tail",
+        "voice_pacing": "reflective"
+      },
+      "citation": {
+        "source_url": "https://www.dvidshub.net/video/1002692/chicago-harbor-lock-opening-day-2026",
+        "captured_date": "2026-04-15",
+        "attribution": "Teleion Labs Geography Series · NASA, USGS, Census, USACE/DVIDS (no DoD endorsement)"
+      },
+      "factual_status": "quoted_primary",
+      "index": 8,
+      "start_s": 38.3,
+      "end_s": 43.3,
+      "image_preview": "board/lock-08.jpg"
+    }
+  ]
+}

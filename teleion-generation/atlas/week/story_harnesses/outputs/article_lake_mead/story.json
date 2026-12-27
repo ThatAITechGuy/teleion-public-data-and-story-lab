@@ -1,0 +1,267 @@
+{
+  "harness": "article-to-story",
+  "slug": "article_lake_mead",
+  "title": "Lake Mead Keeps Dropping",
+  "subtitle": "Water levels are at their lowest since 1937.",
+  "source_ref": "/Users/taylor/projects/teleion-generation/atlas/week/geofilms/work/pages/lake.html",
+  "source_type": "Article / Essay",
+  "accent_hex": "#f5b041",
+  "created_utc": "2026-12-27T17:28:53+00:00",
+  "duration_s": 42.0,
+  "hooks": [
+    {
+      "angle": "Quantitative Shock",
+      "line": "As of July 18, 2022, Lake Mead was filled to just 27 percent of capacity."
+    },
+    {
+      "angle": "Documentary Lead",
+      "line": "Water levels are at their lowest since 1937."
+    },
+    {
+      "angle": "Dated Turning Point",
+      "line": "By 2022-07-22, the evidence became unmistakable: Water levels are at their lowest since 1937."
+    }
+  ],
+  "verified_facts": [
+    {
+      "date": "1937",
+      "metric": "",
+      "statement": "Water levels are at their lowest since 1937."
+    },
+    {
+      "date": "1937",
+      "metric": "",
+      "statement": "Continuing a 22-year downward trend, water levels in Lake Mead stand at their lowest since April 1937 , when the reservoir was still being filled for the first time."
+    },
+    {
+      "date": "July 18, 2022",
+      "metric": "27 percent",
+      "statement": "As of July 18, 2022, Lake Mead was filled to just 27 percent of capacity."
+    },
+    {
+      "date": "Source undated",
+      "metric": "74 percent",
+      "statement": "The low water level comes at time when 74 percent of nine Western states face some level of drought ; 35 percent of the area is in extreme or exceptional drought."
+    },
+    {
+      "date": "Source undated",
+      "metric": "83 percent",
+      "statement": "In Colorado, location of the headwaters of the Colorado River, 83 percent of the state is now in drought, and the snowpack from last winter was below average in many places."
+    },
+    {
+      "date": "July 6, 2000",
+      "metric": "",
+      "statement": "The natural-color images above were acquired on July 6, 2000, and July 3, 2022, by Landsat 7 and Landsat 8 ."
+    },
+    {
+      "date": "July 8, 2021",
+      "metric": "",
+      "statement": "The detailed images below also include a view from Landsat 8 on July 8, 2021 (middle)."
+    },
+    {
+      "date": "2021",
+      "metric": "",
+      "statement": "The light-colored fringes along the shorelines in 2021 and 2022 are mineralized areas of the lakeshore that were formerly underwater when the reservoir was filled closer to capacity."
+    }
+  ],
+  "quotes": [
+    "Declining water levels due to climate change and 20 years of ongoing drought have reshaped the park’s shorelines,",
+    "As Lake Mead continues to recede, extending launch ramps becomes more difficult and more expensive due to the topography and projected decline in water levels."
+  ],
+  "beats": [
+    {
+      "number": 1,
+      "in_s": 0.0,
+      "out_s": 6.5,
+      "label": "Cold Open · Primary Claim",
+      "phase": "Hook",
+      "visual_type": "hook",
+      "headline": "Lake Mead Keeps Dropping",
+      "visual_direction": "Full-bleed editorial establishing shot with clean date stamp and kinetic lower-third metric reveal.",
+      "narration": "As of July 18, 2022, Lake Mead was filled to just 27 percent of capacity.",
+      "audio_cue": "Subtle low documentary pulse enters (-18 dB), crisp transition breath at 00:06.2.",
+      "source_attribution": "Lake Mead Keeps Dropping (2022-07-22) — /Users/taylor/projects/teleion-generation/atlas/week/geofilms/work/pages/lake.html",
+      "on_screen_text": [],
+      "diagram_data": {
+        "callout": "As of July 18, 2022, Lake Mead was filled to just 27 percent of capacity.",
+        "tension_curve": [
+          0.45,
+          0.62,
+          0.78,
+          0.9,
+          0.72,
+          0.55
+        ]
+      },
+      "tension": 0.68,
+      "image": "frames/shot-01.svg",
+      "at": "00:00.0 – 00:06.5",
+      "duration": 6.5
+    },
+    {
+      "number": 2,
+      "in_s": 6.5,
+      "out_s": 13.5,
+      "label": "Geographic & Historical Frame",
+      "phase": "Context",
+      "visual_type": "map_zoom",
+      "headline": "Setting the Scale",
+      "visual_direction": "Map-to-ground zoom locating the setting described in the article with calibrated distance scale.",
+      "narration": "Water levels are at their lowest since 1937.",
+      "audio_cue": "Warm harmonic pad opens underneath narration; subtle aerial wind texture.",
+      "source_attribution": "Verified dated context (1937)",
+      "on_screen_text": [],
+      "diagram_data": {
+        "coords": "LAKE MEAD KEEPS DROPPING",
+        "span": "Regional → Site Scale"
+      },
+      "tension": 0.58,
+      "image": "frames/shot-02.svg",
+      "at": "00:06.5 – 00:13.5",
+      "duration": 7.0
+    },
+    {
+      "number": 3,
+      "in_s": 13.5,
+      "out_s": 21.0,
+      "label": "Verified Quantitative Evidence",
+      "phase": "Evidence",
+      "visual_type": "metric_chart",
+      "headline": "What the Numbers Show",
+      "visual_direction": "Animated horizontal bar comparison plotting verified source figures with direct citation footnote.",
+      "narration": "Continuing a 22-year downward trend, water levels in Lake Mead stand at their lowest since April 1937 , when the reservoir was still being filled for the first…",
+      "audio_cue": "Soft rhythmic marimba/glass pulse underscores quantitative comparison.",
+      "source_attribution": "Metrics extracted verbatim from /Users/taylor/projects/teleion-generation/atlas/week/geofilms/work/pages/lake.html",
+      "on_screen_text": [],
+      "diagram_data": {
+        "chart_title": "SOURCE-VERIFIED FIGURES",
+        "bars": [
+          {
+            "label": "As of July 18, 2022…",
+            "value": 27.0,
+            "display": "27 percent"
+          },
+          {
+            "label": "The low water level comes…",
+            "value": 74.0,
+            "display": "74 percent"
+          },
+          {
+            "label": "In Colorado, location of the…",
+            "value": 83.0,
+            "display": "83 percent"
+          }
+        ]
+      },
+      "tension": 0.78,
+      "image": "frames/shot-03.svg",
+      "at": "00:13.5 – 00:21.0",
+      "duration": 7.5
+    },
+    {
+      "number": 4,
+      "in_s": 21.0,
+      "out_s": 28.5,
+      "label": "Cause & System Diagram",
+      "phase": "Mechanism",
+      "visual_type": "diagram",
+      "headline": "Why It Happened",
+      "visual_direction": "Clean step-by-step causal diagram connecting drivers to observed outcomes.",
+      "narration": "As of July 18, 2022, Lake Mead was filled to just 27 percent of capacity.",
+      "audio_cue": "Score swells gently as causal links draw on screen.",
+      "source_attribution": "Causal synthesis from Lake Mead Keeps Dropping",
+      "on_screen_text": [],
+      "diagram_data": {
+        "diagram_title": "CAUSAL MECHANISM PLAN",
+        "nodes": [
+          "Water levels are at their lowest…",
+          "Water levels are at their lowest…",
+          "Continuing a 22-year downward trend, water…",
+          "As of July 18, 2022, Lake…"
+        ]
+      },
+      "tension": 0.88,
+      "image": "frames/shot-04.svg",
+      "at": "00:21.0 – 00:28.5",
+      "duration": 7.5
+    },
+    {
+      "number": 5,
+      "in_s": 28.5,
+      "out_s": 35.5,
+      "label": "Direct Evidence & Stakes",
+      "phase": "Human / Archival Voice",
+      "visual_type": "quote_card",
+      "headline": "Stakes on the Ground",
+      "visual_direction": "High-contrast documentary highlight card foregrounding primary statement or direct quote.",
+      "narration": "Declining water levels due to climate change and 20 years of ongoing drought have reshaped the park’s shorelines,",
+      "audio_cue": "Backing bed drops to solo string resonance for clear vocal intimacy.",
+      "source_attribution": "Primary text — Lake Mead Keeps Dropping (2022-07-22)",
+      "on_screen_text": [],
+      "diagram_data": {
+        "callout": "Declining water levels due to climate change and 20 years of ongoing drought have reshaped the park’s shorelines,",
+        "tension_curve": [
+          0.55,
+          0.7,
+          0.85,
+          0.94,
+          0.78,
+          0.5
+        ]
+      },
+      "tension": 0.82,
+      "image": "frames/shot-05.svg",
+      "at": "00:28.5 – 00:35.5",
+      "duration": 7.0
+    },
+    {
+      "number": 6,
+      "in_s": 35.5,
+      "out_s": 42.0,
+      "label": "Closing Implication & Provenance",
+      "phase": "Resolution",
+      "visual_type": "outro",
+      "headline": "What to Watch Next",
+      "visual_direction": "Clean provenance credit slate listing primary publication date, URL, and verification notes.",
+      "narration": "The low water level comes at time when 74 percent of nine Western states face some level of drought ; 35 percent of the area…",
+      "audio_cue": "Final chord resolves cleanly to silence (-16 LUFS mastered target).",
+      "source_attribution": "Full attribution: /Users/taylor/projects/teleion-generation/atlas/week/geofilms/work/pages/lake.html",
+      "on_screen_text": [],
+      "diagram_data": {
+        "callout": "Published: 2022-07-22 · 8 verified facts logged",
+        "tension_curve": [
+          0.45,
+          0.62,
+          0.78,
+          0.9,
+          0.72,
+          0.42
+        ]
+      },
+      "tension": 0.45,
+      "image": "frames/shot-06.svg",
+      "at": "00:35.5 – 00:42.0",
+      "duration": 6.5
+    }
+  ],
+  "audio_plan": {
+    "narration_wpm": 165,
+    "backing_mood": "Documentary editorial pulse (minor/modal)",
+    "target_lufs": -16.0,
+    "true_peak_dbtp_max": -1.5
+  },
+  "render_manifest": {
+    "resolution": [
+      1920,
+      1080
+    ],
+    "fps": 24,
+    "codec": "H.264 High / yuv420p / bt709 / AAC-LC 48kHz stereo",
+    "qa_validator": "../publish/src/check.py",
+    "visual_pipeline": "Hybrid 3D map-to-ground + SVG/PIL motion graphics + archival stills"
+  },
+  "extras": {
+    "published_date": "2022-07-22",
+    "paragraph_count": 16
+  }
+}

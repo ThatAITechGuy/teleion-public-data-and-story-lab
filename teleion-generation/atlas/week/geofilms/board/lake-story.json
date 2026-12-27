@@ -1,0 +1,266 @@
+{
+  "schema_version": "1.0.0",
+  "story_id": "geofilm-lake-mead",
+  "harness": "map-to-ground",
+  "title": "Lake Mead: From Orbit to the Bathtub Ring",
+  "subtitle": "Map-to-ground visual investigation of America's largest reservoir across 3D US relief, 5 USGS zoom scales, Landsat comparisons, and shoreline proof.",
+  "created_at": "2026-12-27T17:52:15+00:00",
+  "aspect_ratio": "16:9",
+  "duration_target_s": 44.4,
+  "source": {
+    "title": "Lake Mead Keeps Dropping & Lake Mead Recedes",
+    "author": "NASA Earth Observatory, NASA SVS #15010, USGS & USBR",
+    "source_type": "geofilm_dossier",
+    "source_url": "https://science.nasa.gov/earth/earth-observatory/lake-mead-keeps-dropping-150111/",
+    "published_date": "2022-07-22",
+    "captured_date": "2000-07-06..2022-07-03",
+    "location_callout": "Lake Mead, Nevada / Arizona · 36.069°N, 114.735°W",
+    "license_or_terms": "Public-domain NASA, USGS, USBR, and U.S. Census sources; credit describes source data with no agency endorsement."
+  },
+  "hook": {
+    "question_or_claim": "Where did half of America's largest reservoir go?",
+    "hook_type": "question",
+    "opening_visual": "High-contrast Lake Mead canyon bathtub ring opening plate with coordinate ticker 36.069°N, 114.735°W.",
+    "duration_s": 6.2,
+    "payoff_beat_id": "b07_ground_photo"
+  },
+  "visual_mix_plan": {
+    "distinct_styles": 6,
+    "counts_by_style": {
+      "motion_plate": 1,
+      "3d_map": 1,
+      "usgs_zoom": 2,
+      "satellite": 2,
+      "photo": 1,
+      "diagram_plate": 1
+    },
+    "style_rationale": "Transitions seamlessly from hook plate -> 3D US county locator -> 5-scale USGS NAIP/3DEP zoom & 3D terrain -> Landsat wipe & 40-yr timelapse -> USGS ground photo -> citation ledger."
+  },
+  "timeline_notes": [
+    "USGS National Map NAIP/3DEP tiles are explicitly marked as composite service mosaics (not single-day captures).",
+    "Landsat single-day passes (2000-07-06, 2021-07-08, 2022-07-03) and SVS 15010 (1984–2024+) carry separate onscreen labels.",
+    "Hoover Dam water elevation (1,041.30 ft / 317.4 m, 27% capacity) is anchored to USBR July 18, 2022 measurement."
+  ],
+  "beats": [
+    {
+      "beat_id": "b01_hook",
+      "act": "hook",
+      "title": "The Mineral Ring",
+      "duration_s": 6.2,
+      "visual_style": "motion_plate",
+      "transition_in": "fade_in",
+      "camera_move": "Slow dramatic push-in over canyon shoreline silhouette with serif hook question.",
+      "visual_prompt": "High-contrast Lake Mead canyon bathtub ring opening plate with coordinate ticker 36.069°N, 114.735°W.",
+      "on_screen_label": "LAKE MEAD · NV / AZ · NASA & USGS RECORDS (2000–2022)",
+      "narration": "Look at the pale mineral ring etched into Nevada's canyon rock. Where did half of America's largest reservoir go?",
+      "audio_cue": {
+        "music_mood": "Sparse low pulse with desert resonance",
+        "sfx": "Soft sub-bass drop on question reveal",
+        "voice_pacing": "hook_crisp"
+      },
+      "citation": {
+        "source_url": "https://science.nasa.gov/earth/earth-observatory/lake-mead-keeps-dropping-150111/",
+        "captured_date": "2000..2022",
+        "attribution": "NASA Earth Observatory / USGS Landsat & USBR"
+      },
+      "factual_status": "measured_fact",
+      "index": 1,
+      "start_s": 0.0,
+      "end_s": 6.2,
+      "image_preview": "board/lake-01.jpg"
+    },
+    {
+      "beat_id": "b02_us_map",
+      "act": "setup",
+      "title": "3D US Locator Dive",
+      "duration_s": 5.5,
+      "visual_style": "3d_map",
+      "transition_in": "map_dive",
+      "camera_move": "Tilted 3D extruded United States county relief diving onto Nevada-Arizona border beacon.",
+      "visual_prompt": "3D extruded US county relief map (Census 2023 boundaries) spotlighting Lake Mead on the Colorado River.",
+      "on_screen_label": "3D US LOCATOR · U.S. CENSUS 2023 BOUNDARIES · 36.069°N, 114.735°W",
+      "narration": "Start at continental scale. Lake Mead sits where the Colorado River meets the Nevada-Arizona border.",
+      "audio_cue": {
+        "music_mood": "Warm harmonic bed enters behind narration",
+        "sfx": "Airy map-sweep whoosh and location ping",
+        "voice_pacing": "measured"
+      },
+      "citation": {
+        "source_url": "https://www.census.gov/geographies/mapping-files/2023/geo/carto-boundary-file.html",
+        "captured_date": "2023",
+        "attribution": "U.S. Census Bureau Cartographic Boundaries (2023)"
+      },
+      "factual_status": "measured_fact",
+      "index": 2,
+      "start_s": 6.2,
+      "end_s": 11.7,
+      "image_preview": "board/lake-02.jpg"
+    },
+    {
+      "beat_id": "b03_usgs_regional",
+      "act": "setup",
+      "title": "USGS Regional Descent",
+      "duration_s": 5.0,
+      "visual_style": "usgs_zoom",
+      "transition_in": "map_dive",
+      "camera_move": "Continuous log-scale aerial descent through USGS NAIP/3DEP spans 1,980 km -> 481 km -> 140 km.",
+      "visual_prompt": "Multi-scale USGS NAIP imagery hillshaded with 3DEP Float32 elevation across the Colorado Plateau.",
+      "on_screen_label": "USGS NATIONAL MAP (NAIP/3DEP) · COMPOSITE SERVICE MOSAIC · NOT SINGLE-DAY",
+      "narration": "Drop from nineteen hundred kilometers down through the Colorado Plateau into the Black Canyon basin.",
+      "audio_cue": {
+        "music_mood": "Steady pulsing strings as altitude drops",
+        "sfx": "Filtered altitude descent sweep",
+        "voice_pacing": "measured"
+      },
+      "citation": {
+        "source_url": "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer",
+        "captured_date": "composite-service-no-single-capture-date",
+        "attribution": "USGS The National Map (NAIP Imagery + 3DEP Elevation)",
+        "date_lock_note": "USGS National Map is a multi-date service mosaic, separate from single-day Landsat passes."
+      },
+      "factual_status": "measured_fact",
+      "index": 3,
+      "start_s": 11.7,
+      "end_s": 16.7,
+      "image_preview": "board/lake-03.jpg"
+    },
+    {
+      "beat_id": "b04_usgs_3d_terrain",
+      "act": "evidence",
+      "title": "3D Canyon Terrain Relief",
+      "duration_s": 5.0,
+      "visual_style": "usgs_zoom",
+      "transition_in": "push_in",
+      "camera_move": "Tilted 3D terrain orbit gliding over 3DEP elevation model (38 km -> 6.2 km span).",
+      "visual_prompt": "3D perspective heightfield draped with NAIP orthophoto over Boulder Basin and Hoover Dam canyon walls.",
+      "on_screen_label": "USGS 3DEP 3D TERRAIN · COMPOSITE SERVICE MOSAIC · 6.2 KM SPAN",
+      "narration": "At six kilometers across, every cove and dry tributary arm stands out in three-dimensional elevation.",
+      "audio_cue": {
+        "music_mood": "Deep cinematic brass warmth beneath texture",
+        "sfx": "Subtle canyon wind swell",
+        "voice_pacing": "measured"
+      },
+      "citation": {
+        "source_url": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer",
+        "captured_date": "composite-service-no-single-capture-date",
+        "attribution": "USGS 3DEP 3D Elevation Program + NAIP"
+      },
+      "factual_status": "measured_fact",
+      "index": 4,
+      "start_s": 16.7,
+      "end_s": 21.7,
+      "image_preview": "board/lake-04.jpg"
+    },
+    {
+      "beat_id": "b05_landsat_wipe",
+      "act": "escalation",
+      "title": "Landsat 2000 vs 2022 Wipe",
+      "duration_s": 6.0,
+      "visual_style": "satellite",
+      "transition_in": "wipe_compare",
+      "camera_move": "Animated vertical wipe sweeping from Landsat 7 (Jul 6, 2000) to Landsat 9 (Jul 3, 2022).",
+      "visual_prompt": "Registered Landsat 7 (2000-07-06) and Landsat 9 (2022-07-03) natural-color comparison showing shoreline retreat.",
+      "on_screen_label": "NASA LANDSAT 7 (2000-07-06) → LANDSAT 9 (2022-07-03) · 27% CAPACITY",
+      "narration": "Compare July 2000 to July 2022. Water fell to twenty-seven percent of capacity—its lowest since 1937.",
+      "audio_cue": {
+        "music_mood": "Rhythmic urgency builds cleanly across wipe",
+        "sfx": "Mechanical optical wipe sweep",
+        "voice_pacing": "building"
+      },
+      "citation": {
+        "source_url": "https://science.nasa.gov/earth/earth-observatory/lake-mead-keeps-dropping-150111/",
+        "captured_date": "2000-07-06..2022-07-03",
+        "attribution": "NASA Earth Observatory / Lauren Dauphin (USGS Landsat 7 & 9)",
+        "date_lock_note": "Dated single-day Landsat acquisitions (July 6, 2000 and July 3, 2022), distinct from composite USGS basemap."
+      },
+      "factual_status": "measured_fact",
+      "index": 5,
+      "start_s": 21.7,
+      "end_s": 27.7,
+      "image_preview": "board/lake-05.jpg"
+    },
+    {
+      "beat_id": "b06_svs_timelapse",
+      "act": "evidence",
+      "title": "40-Year Landsat Time Series",
+      "duration_s": 5.5,
+      "visual_style": "satellite",
+      "transition_in": "crossfade",
+      "camera_move": "Full-frame NASA SVS 15010 multi-decade Landsat sequence playback with telemetry frame.",
+      "visual_prompt": "NASA SVS #15010 Lake Mead Recedes 40-year Landsat time series showing progressive basin contraction.",
+      "on_screen_label": "NASA SVS 15010 · 1984–2024+ LANDSAT TIME SERIES (PUBLISHED 2026-04-28)",
+      "narration": "Forty years of Landsat imagery trace the shoreline pulling inward across decades of Western drought.",
+      "audio_cue": {
+        "music_mood": "Evolving synth pulse tracking multi-year cadence",
+        "sfx": "Soft time-series shutter ticks",
+        "voice_pacing": "measured"
+      },
+      "citation": {
+        "source_url": "https://svs.gsfc.nasa.gov/15010/",
+        "captured_date": "1984..2024",
+        "attribution": "NASA Scientific Visualization Studio (#15010) / USGS Landsat",
+        "date_lock_note": "40-year Landsat archive sequence (1984–2024+) distinct from single-day 2000/2022 stills."
+      },
+      "factual_status": "measured_fact",
+      "index": 6,
+      "start_s": 27.7,
+      "end_s": 33.2,
+      "image_preview": "board/lake-06.jpg"
+    },
+    {
+      "beat_id": "b07_ground_photo",
+      "act": "turn",
+      "title": "Ground Shoreline Proof",
+      "duration_s": 5.9,
+      "visual_style": "photo",
+      "transition_in": "match_cut",
+      "camera_move": "Gentle parallax push-in across USGS ground photo with Hoover Dam elevation gauge.",
+      "visual_prompt": "USGS shoreline photograph of Lake Mead mineralized bathtub ring paired with 1,220 ft vs 1,041.3 ft USBR gauge.",
+      "on_screen_label": "USGS GROUND PHOTO (LAKE MEAD) · USBR ELEVATION 1,041.3 FT (2022-07-18)",
+      "narration": "On the ground, that drop leaves a bleached band—from twelve twenty feet full down to one thousand forty-one.",
+      "audio_cue": {
+        "music_mood": "Intimate felt piano and warm air bed",
+        "sfx": "Soft desert air wash",
+        "voice_pacing": "reflective"
+      },
+      "citation": {
+        "source_url": "https://www.usgs.gov/media/images/lake-mead-1",
+        "captured_date": "2022-07-18",
+        "attribution": "U.S. Geological Survey photo; Bureau of Reclamation elevation (Jul 18, 2022)",
+        "date_lock_note": "Ground shoreline view paired with USBR July 18, 2022 reading, separated from 1984–2024 timelapse."
+      },
+      "factual_status": "measured_fact",
+      "index": 7,
+      "start_s": 33.2,
+      "end_s": 39.1,
+      "image_preview": "board/lake-07.jpg"
+    },
+    {
+      "beat_id": "b08_synthesis",
+      "act": "synthesis",
+      "title": "Verified Dates & Credits",
+      "duration_s": 5.3,
+      "visual_style": "diagram_plate",
+      "transition_in": "crossfade",
+      "camera_move": "Clean hold assembling date-locked source ledger.",
+      "visual_prompt": "Teleion closing citation plate listing Census 2023, USGS NAIP/3DEP composite, NASA Landsat 2000/2021/2022, SVS 15010, USGS photo.",
+      "on_screen_label": "VERIFIED SOURCES · LAKE MEAD · 2000–2022 & 1984–2026 LEDGER",
+      "narration": "Every zoom layer, satellite pass, and ground frame stays dated—so you see the whole basin clearly.",
+      "audio_cue": {
+        "music_mood": "Resolving major-ninth chord fading cleanly",
+        "sfx": "Soft glass chime",
+        "voice_pacing": "emphatic"
+      },
+      "citation": {
+        "source_url": "https://science.nasa.gov/earth/earth-observatory/lake-mead-keeps-dropping-150111/",
+        "captured_date": "2022-07-22",
+        "attribution": "Teleion Labs Geography Series · Public-domain NASA/USGS/Census sources"
+      },
+      "factual_status": "quoted_primary",
+      "index": 8,
+      "start_s": 39.1,
+      "end_s": 44.4,
+      "image_preview": "board/lake-08.jpg"
+    }
+  ]
+}

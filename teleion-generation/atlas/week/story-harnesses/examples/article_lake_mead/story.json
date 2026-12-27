@@ -1,0 +1,233 @@
+{
+  "schema_version": "1.0.0",
+  "story_id": "article-lake-mead-keeps-dropping",
+  "harness": "article-to-story",
+  "title": "Lake Mead Keeps Dropping",
+  "subtitle": "Water levels are at their lowest since 1937.",
+  "created_at": "2026-12-27T17:09:58+00:00",
+  "aspect_ratio": "16:9",
+  "duration_target_s": 49.8,
+  "source": {
+    "title": "Lake Mead Keeps Dropping",
+    "author": "NASA Earth Observatory / USGS",
+    "source_type": "article",
+    "source_url": "https://science.nasa.gov/earth/earth-observatory/lake-mead-keeps-dropping-150111/",
+    "local_input": "lake.html",
+    "published_date": "2022-07-18",
+    "captured_date": "2021-07-08",
+    "location_callout": "Nevada / Arizona border · 36.07°N, 114.74°W",
+    "license_or_terms": "Verify source media licensing & credit attribution before public posting."
+  },
+  "hook": {
+    "question_or_claim": "How much changed in Lake Mead Keeps Dropping between 2022 and 2021?",
+    "hook_type": "question",
+    "opening_visual": "Full-bleed editorial hook card for 'Lake Mead Keeps Dropping' with key visual silhouette and numeric callout.",
+    "duration_s": 5.0,
+    "payoff_beat_id": "b06_ground_proof"
+  },
+  "visual_mix_plan": {
+    "distinct_styles": 6,
+    "counts_by_style": {
+      "motion_plate": 1,
+      "3d_map": 1,
+      "satellite": 2,
+      "usgs_zoom": 1,
+      "photo": 1,
+      "diagram_plate": 1
+    },
+    "style_rationale": "Transitions from kinetic question hook -> 3D locator -> dated satellite comparison -> USGS terrain composite -> ground photo -> citation diagram."
+  },
+  "timeline_notes": [
+    "Distinct dates verified in source: earlier reference 2022-07-18 vs later observation 2021-07-08; labeled separately onscreen.",
+    "Composite USGS basemap is explicitly marked as multi-date service imagery, never conflated with single-day satellite acquisitions."
+  ],
+  "beats": [
+    {
+      "beat_id": "b01_hook",
+      "act": "hook",
+      "title": "The Question Hook",
+      "duration_s": 5.0,
+      "visual_style": "motion_plate",
+      "transition_in": "fade_in",
+      "camera_move": "Slow push-in across high-contrast title plate with live telemetry coordinates.",
+      "visual_prompt": "Full-bleed editorial hook card for 'Lake Mead Keeps Dropping' with key visual silhouette and numeric callout.",
+      "on_screen_label": "SOURCE ARTICLE · 2022-07-18 · NASA Earth Observatory / USGS",
+      "narration": "How much changed in Lake Mead Keeps Dropping between 2022 and 2021?",
+      "audio_cue": {
+        "music_mood": "Sparse low pulse with subtle crystalline tension",
+        "sfx": "Soft sub-bass drop on title reveal",
+        "voice_pacing": "hook_crisp"
+      },
+      "citation": {
+        "source_url": "https://science.nasa.gov/earth/earth-observatory/lake-mead-keeps-dropping-150111/",
+        "captured_date": "2022-07-18",
+        "event_date": "2021-07-08",
+        "attribution": "NASA Earth Observatory / USGS"
+      },
+      "factual_status": "quoted_primary",
+      "index": 1,
+      "start_s": 0.0,
+      "end_s": 5.0
+    },
+    {
+      "beat_id": "b02_locator",
+      "act": "setup",
+      "title": "Locate the Story on the 3D Map",
+      "duration_s": 8.0,
+      "visual_style": "3d_map",
+      "transition_in": "map_dive",
+      "camera_move": "Orbital tilt onto 3D extruded US map, sweeping directly toward target beacon.",
+      "visual_prompt": "3D stylized relief locator highlighting Nevada / Arizona border · 36.07°N, 114.74°W with clean state borders and coordinate grid.",
+      "on_screen_label": "3D LOCATOR MAP · 2022-07-18 CONTEXT · Nevada / Arizona border · 36.07°N, 114.74°W",
+      "narration": "Start wide at Nevada / Arizona border · 36.07°N, 114.74°W. As of July 18, 2022, Lake Mead was filled to just 27 percent of capacity.",
+      "audio_cue": {
+        "music_mood": "Warm harmonic swell entering behind narration",
+        "sfx": "Airy map-sweep whoosh and crisp radar tick",
+        "voice_pacing": "measured"
+      },
+      "citation": {
+        "source_url": "https://science.nasa.gov/earth/earth-observatory/lake-mead-keeps-dropping-150111/",
+        "captured_date": "2022-07-18",
+        "attribution": "NASA Earth Observatory / USGS"
+      },
+      "factual_status": "measured_fact",
+      "index": 2,
+      "start_s": 5.0,
+      "end_s": 13.0
+    },
+    {
+      "beat_id": "b03_baseline_sat",
+      "act": "evidence",
+      "title": "Satellite Baseline View",
+      "duration_s": 9.5,
+      "visual_style": "satellite",
+      "transition_in": "push_in",
+      "camera_move": "Slow orthographic pan across wide orbital frame establishing baseline geometry.",
+      "visual_prompt": "High-resolution satellite frame anchored to 2022-07-18, calling out shoreline/footprint landmarks.",
+      "on_screen_label": "SATELLITE BASELINE · 2022-07-18 · NASA Earth Observatory / USGS",
+      "narration": "In the 2022 baseline, the scale is clear. In June 2022, USBR issued an emergency request to the Colorado River basin states to reduce water usage by 2 million to 4.",
+      "audio_cue": {
+        "music_mood": "Steady documentary pulse with muted strings",
+        "sfx": "Subtle optical shutter click",
+        "voice_pacing": "measured"
+      },
+      "citation": {
+        "source_url": "https://science.nasa.gov/earth/earth-observatory/lake-mead-keeps-dropping-150111/",
+        "captured_date": "2022-07-18",
+        "attribution": "NASA Earth Observatory / USGS",
+        "date_lock_note": "Anchored explicitly to baseline date 2022-07-18; separated from later comparison frame."
+      },
+      "factual_status": "measured_fact",
+      "index": 3,
+      "start_s": 13.0,
+      "end_s": 22.5
+    },
+    {
+      "beat_id": "b04_comparison_sat",
+      "act": "escalation",
+      "title": "Measured Shift Comparison",
+      "duration_s": 7.1,
+      "visual_style": "satellite",
+      "transition_in": "wipe_compare",
+      "camera_move": "Animated horizontal comparison wipe revealing spatial change between verified dates.",
+      "visual_prompt": "Side-by-side or wipe comparison revealing measurable change as of 2021-07-08 with highlighted boundary overlay.",
+      "on_screen_label": "SATELLITE COMPARISON · 2021-07-08 · NASA Earth Observatory / USGS",
+      "narration": "As of July 18, 2022, the water elevation at the Hoover Dam was 1041.30 feet (317.4 meters) above sea level; the water.",
+      "audio_cue": {
+        "music_mood": "Rhythmic urgency rises softly on wipe",
+        "sfx": "Clean mechanical wipe sweep",
+        "voice_pacing": "building"
+      },
+      "citation": {
+        "source_url": "https://science.nasa.gov/earth/earth-observatory/lake-mead-keeps-dropping-150111/",
+        "captured_date": "2021-07-08",
+        "attribution": "NASA Earth Observatory / USGS",
+        "date_lock_note": "Distinct dates verified in source: earlier reference 2022-07-18 vs later observation 2021-07-08; labeled separately onscreen."
+      },
+      "factual_status": "measured_fact",
+      "index": 4,
+      "start_s": 22.5,
+      "end_s": 29.6
+    },
+    {
+      "beat_id": "b05_usgs_scale",
+      "act": "evidence",
+      "title": "Terrain & Scale Dive",
+      "duration_s": 7.7,
+      "visual_style": "usgs_zoom",
+      "transition_in": "map_dive",
+      "camera_move": "Continuous multi-scale zoom from regional basin down to local terrain relief.",
+      "visual_prompt": "USGS National Map imagery draped over 3DEP elevation model showing local topography and scale bar.",
+      "on_screen_label": "USGS NATIONAL MAP · COMPOSITE SERVICE MOSAIC (NOT SINGLE-DAY)",
+      "narration": "Drop closer into the terrain itself. Lake levels at the dam should stay above 1000 feet to continue operating hydropower turbines at normal levels.",
+      "audio_cue": {
+        "music_mood": "Atmospheric pads open wide over quiet percussion",
+        "sfx": "Filtered altitude descent tone",
+        "voice_pacing": "measured"
+      },
+      "citation": {
+        "source_url": "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer",
+        "captured_date": "composite-service-no-single-capture-date",
+        "attribution": "USGS The National Map (NAIP/3DEP)",
+        "date_lock_note": "USGS National Map is a multi-date service mosaic, distinct from dated satellite frames above."
+      },
+      "factual_status": "measured_fact",
+      "index": 5,
+      "start_s": 29.6,
+      "end_s": 37.3
+    },
+    {
+      "beat_id": "b06_ground_proof",
+      "act": "turn",
+      "title": "Ground-Level Visual Proof",
+      "duration_s": 6.5,
+      "visual_style": "photo",
+      "transition_in": "match_cut",
+      "camera_move": "Gentle 2.5D parallax drift across ground photograph with annotated measurement callout.",
+      "visual_prompt": "Verified ground photograph tied to Lake Mead Keeps Dropping, showing human-scale evidence matching orbital observations.",
+      "on_screen_label": "GROUND EVIDENCE · 2022-07-18 REPORT · NASA Earth Observatory / USGS",
+      "narration": "On the ground, those orbital numbers become physical marks anyone can measure by eye.",
+      "audio_cue": {
+        "music_mood": "Intimate piano/felt motif takes foreground",
+        "sfx": "Subtle natural ambient air bed",
+        "voice_pacing": "reflective"
+      },
+      "citation": {
+        "source_url": "https://science.nasa.gov/earth/earth-observatory/lake-mead-keeps-dropping-150111/",
+        "captured_date": "2022-07-18",
+        "attribution": "NASA Earth Observatory / USGS",
+        "date_lock_note": "Ground evidence contextualized to 2022-07-18 publication; clearly distinct from composite USGS mosaic."
+      },
+      "factual_status": "measured_fact",
+      "index": 6,
+      "start_s": 37.3,
+      "end_s": 43.8
+    },
+    {
+      "beat_id": "b07_synthesis",
+      "act": "synthesis",
+      "title": "Takeaway & Verified Sources",
+      "duration_s": 6.0,
+      "visual_style": "diagram_plate",
+      "transition_in": "crossfade",
+      "camera_move": "Clean pull-back assembling summary metric bar and full source citation ledger.",
+      "visual_prompt": "Minimal editorial closing card for 'Lake Mead Keeps Dropping' displaying verified metrics, exact dates (2022-07-18..2021-07-08), and credits.",
+      "on_screen_label": "SUMMARY & CITATIONS · 2022-07-18 · NASA Earth Observatory / USGS",
+      "narration": "Every frame carries its own date and source, so the story shows what changed—and exactly when.",
+      "audio_cue": {
+        "music_mood": "Resolving major-ninth chord fading cleanly to tail",
+        "sfx": "Soft closing bell chime",
+        "voice_pacing": "emphatic"
+      },
+      "citation": {
+        "source_url": "https://science.nasa.gov/earth/earth-observatory/lake-mead-keeps-dropping-150111/",
+        "captured_date": "2022-07-18",
+        "attribution": "NASA Earth Observatory / USGS"
+      },
+      "factual_status": "quoted_primary",
+      "index": 7,
+      "start_s": 43.8,
+      "end_s": 49.8
+    }
+  ]
+}

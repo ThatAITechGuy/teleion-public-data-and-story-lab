@@ -1,0 +1,15 @@
+{
+  "file": "dem-port-4.tif",
+  "lon": -118.201,
+  "lat": 33.75,
+  "span_m": 4850,
+  "bboxEPSG3857": [
+    -13160991.654,
+    3992365.8069,
+    -13155158.6086,
+    3998198.8523
+  ],
+  "pixels": 640,
+  "source": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/exportImage?bbox=-13160991.654%2C3992365.8069%2C-13155158.6086%2C3998198.8523&bboxSR=3857&imageSR=3857&size=640%2C640&format=tiff&f=image&pixelType=F32&interpolation=RSP_BilinearInterpolation&adjustAspectRatio=false",
+  "sha256": "0583b44f0e86f29cf9dfb50ed718d61f6d4e6f42b297abc202395505185e790d"
+}

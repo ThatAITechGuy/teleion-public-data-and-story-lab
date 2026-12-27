@@ -1,0 +1,15 @@
+{
+  "file": "dem-lock-0.tif",
+  "lon": -87.6064,
+  "lat": 41.8884,
+  "span_m": 1980000,
+  "bboxEPSG3857": [
+    -11082146.4853,
+    3814430.2897,
+    -8422453.1911,
+    6474123.5839
+  ],
+  "pixels": 640,
+  "source": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/exportImage?bbox=-11082146.4853%2C3814430.2897%2C-8422453.1911%2C6474123.5839&bboxSR=3857&imageSR=3857&size=640%2C640&format=tiff&f=image&pixelType=F32&interpolation=RSP_BilinearInterpolation&adjustAspectRatio=false",
+  "sha256": "22115ae534d4219da3dc0c2ae1b2e147237e44563c16fe2f0187429d65c7c97c"
+}

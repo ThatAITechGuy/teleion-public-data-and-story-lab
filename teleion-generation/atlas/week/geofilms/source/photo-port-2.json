@@ -1,0 +1,15 @@
+{
+  "file": "photo-port-2.jpg",
+  "lon": -118.201,
+  "lat": 33.75,
+  "span_m": 96000,
+  "bboxEPSG3857": [
+    -13215804.2404,
+    3937553.2205,
+    -13100346.0221,
+    4053011.4388
+  ],
+  "pixels": 2048,
+  "source": "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/export?bbox=-13215804.2404%2C3937553.2205%2C-13100346.0221%2C4053011.4388&bboxSR=3857&imageSR=3857&size=2048%2C2048&format=jpg&f=image&dpi=96&transparent=false",
+  "sha256": "4c77321df2cd0803c060ba029cd146943b19e5ecb22daa36306262fdd3dfc918"
+}

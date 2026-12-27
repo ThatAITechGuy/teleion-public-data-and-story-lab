@@ -1,0 +1,14 @@
+{
+  "port": "https://science.nasa.gov/earth/earth-observatory/waiting-to-unload-148956/",
+  "portT": "https://science.nasa.gov/photojournal/backup-at-ports-of-la-and-long-beach/",
+  "lb1": "https://www.dvidshub.net/video/822441/b-roll-long-beach-sea-port",
+  "lb2": "https://www.dvidshub.net/video/822461/b-roll-long-beach-sea-port",
+  "lake": "https://science.nasa.gov/earth/earth-observatory/lake-mead-keeps-dropping-150111/",
+  "mead": "https://svs.gsfc.nasa.gov/15010/",
+  "mark": "https://www.usgs.gov/media/images/lake-mead-1",
+  "lock": "https://www.lrd.usace.army.mil/Missions/Projects/Article/3638585/chicago-harbor-lock/",
+  "chi": "https://science.nasa.gov/earth/earth-observatory/chicago-and-its-loop-84943/",
+  "lockvid": "https://www.dvidshub.net/video/1002692/chicago-harbor-lock-opening-day-2026",
+  "usgs": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map",
+  "gibs": "https://www.earthdata.nasa.gov/eosdis/science-system-description/eosdis-components/gibs"
+}

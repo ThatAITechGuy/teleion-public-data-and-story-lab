@@ -1,0 +1,199 @@
+{
+  "schema_version": "1.0.0",
+  "story_id": "github-delaunator",
+  "harness": "github-project-to-story",
+  "title": "delaunator: Visual Code Walkthrough",
+  "subtitle": "Repository storyboard for delaunator (branch teleion @ 6a44eef8, 2026-12-27).",
+  "created_at": "2026-12-27T17:09:58+00:00",
+  "aspect_ratio": "16:9",
+  "duration_target_s": 40.1,
+  "source": {
+    "title": "delaunator",
+    "author": "delaunator contributors",
+    "source_type": "github_project",
+    "source_url": "https://github.com/mapbox/delaunator",
+    "local_input": "delaunator",
+    "published_date": "2026-12-27",
+    "captured_date": "2026-12-27",
+    "license_or_terms": "ISC"
+  },
+  "hook": {
+    "question_or_claim": "How does delaunator turn 8 focused source files into repeatable engineering output?",
+    "hook_type": "artifact_reveal",
+    "opening_visual": "Hero motion card for 'delaunator' (teleion@6a44eef8) pairing problem statement with crisp geometric output.",
+    "duration_s": 5.0,
+    "payoff_beat_id": "b05_verification_proof"
+  },
+  "visual_mix_plan": {
+    "distinct_styles": 4,
+    "counts_by_style": {
+      "motion_plate": 1,
+      "quote_plate": 1,
+      "diagram_plate": 2,
+      "terminal_code_plate": 2
+    },
+    "style_rationale": "Mixes kinetic launch plate -> README quote card -> architecture flow diagram -> syntax-highlighted terminal/code plates -> commit timeline."
+  },
+  "timeline_notes": [
+    "Inspected live git HEAD 6a44eef8 on branch 'teleion' (commit date 2026-12-27).",
+    "Detected 2 recent commits spanning 2026-12-22 to 2026-12-27."
+  ],
+  "beats": [
+    {
+      "beat_id": "b01_launch_hook",
+      "act": "hook",
+      "title": "Launch Hook & Artifact Preview",
+      "duration_s": 5.0,
+      "visual_style": "motion_plate",
+      "transition_in": "fade_in",
+      "camera_move": "Crisp zoom-out from live output artifact into clean repository title badge.",
+      "visual_prompt": "Hero motion card for 'delaunator' (teleion@6a44eef8) pairing problem statement with crisp geometric output.",
+      "on_screen_label": "REPO WALKTHROUGH · delaunator @ 6a44eef8 · 2026-12-27",
+      "narration": "How does delaunator turn 8 focused source files into repeatable engineering output?",
+      "audio_cue": {
+        "music_mood": "Clean synth arpeggio with punchy minimalist kick",
+        "sfx": "Subtle mechanical key-switch click",
+        "voice_pacing": "hook_crisp"
+      },
+      "citation": {
+        "source_url": "https://github.com/mapbox/delaunator",
+        "captured_date": "2026-12-27",
+        "attribution": "delaunator (teleion@6a44eef8)"
+      },
+      "factual_status": "measured_fact",
+      "index": 1,
+      "start_s": 0.0,
+      "end_s": 5.0
+    },
+    {
+      "beat_id": "b02_problem_setup",
+      "act": "setup",
+      "title": "What the Repo Solves",
+      "duration_s": 6.0,
+      "visual_style": "quote_plate",
+      "transition_in": "crossfade",
+      "camera_move": "Gentle focus track across README summary and license badge.",
+      "visual_prompt": "Editorial README card displaying 'An incredibly fast JavaScript library for Delaunay triangulation of 2D points' and license (ISC).",
+      "on_screen_label": "README SUMMARY · 2026-12-27 · ISC",
+      "narration": "An incredibly fast JavaScript library for Delaunay triangulation of 2D points.",
+      "audio_cue": {
+        "music_mood": "Steady lo-fi engineering pulse",
+        "sfx": "Soft card slide",
+        "voice_pacing": "measured"
+      },
+      "citation": {
+        "source_url": "https://github.com/mapbox/delaunator",
+        "captured_date": "2026-12-27",
+        "attribution": "delaunator README"
+      },
+      "factual_status": "quoted_primary",
+      "index": 2,
+      "start_s": 5.0,
+      "end_s": 11.0
+    },
+    {
+      "beat_id": "b03_architecture_map",
+      "act": "evidence",
+      "title": "Repository Architecture Diagram",
+      "duration_s": 6.5,
+      "visual_style": "diagram_plate",
+      "transition_in": "push_in",
+      "camera_move": "Left-to-right animated flow tracing inputs -> core module -> verified outputs.",
+      "visual_prompt": "Clean system diagram showing JSON (11), JavaScript (8), JavaScript (ESM) (3) and key files: bench.js, docs/diagrams.js, eslint.config.js, index.js.",
+      "on_screen_label": "ARCHITECTURE MAP · 2026-12-27 · JSON (11), JavaScript (8), JavaScript (ESM) (3)",
+      "narration": "Under the hood, the codebase stays lean across JSON (11), JavaScript (8), JavaScript (ESM) (3), anchored around bench.js.",
+      "audio_cue": {
+        "music_mood": "Layered bass and crisp percussive clicks",
+        "sfx": "Data-node ping sequence",
+        "voice_pacing": "measured"
+      },
+      "citation": {
+        "source_url": "https://github.com/mapbox/delaunator",
+        "captured_date": "2026-12-27",
+        "attribution": "delaunator tree (6a44eef8)"
+      },
+      "factual_status": "measured_fact",
+      "index": 3,
+      "start_s": 11.0,
+      "end_s": 17.5
+    },
+    {
+      "beat_id": "b04_code_in_motion",
+      "act": "escalation",
+      "title": "Code-in-Motion Walkthrough",
+      "duration_s": 7.0,
+      "visual_style": "terminal_code_plate",
+      "transition_in": "cut",
+      "camera_move": "Syntax-highlighted code camera sliding down the core function with callout spotlight.",
+      "visual_prompt": "Dark terminal/code plate highlighting bench.js with live execution trace.",
+      "on_screen_label": "CODE PLATE · bench.js · COMMIT 6a44eef8 (2026-12-27)",
+      "narration": "Open bench.js and watch the core loop run directly—no bloated abstractions hiding the math.",
+      "audio_cue": {
+        "music_mood": "Driving synth pulse rises subtly",
+        "sfx": "Soft terminal typing burst",
+        "voice_pacing": "building"
+      },
+      "citation": {
+        "source_url": "https://github.com/mapbox/delaunator",
+        "captured_date": "2026-12-27",
+        "attribution": "delaunator/bench.js"
+      },
+      "factual_status": "quoted_primary",
+      "index": 4,
+      "start_s": 17.5,
+      "end_s": 24.5
+    },
+    {
+      "beat_id": "b05_verification_proof",
+      "act": "turn",
+      "title": "Live Test & Output Proof",
+      "duration_s": 6.5,
+      "visual_style": "terminal_code_plate",
+      "transition_in": "wipe_compare",
+      "camera_move": "Split screen: test runner stdout on left, deterministic generated artifact on right.",
+      "visual_prompt": "Terminal test pass verification paired with rendered visual/data output for delaunator.",
+      "on_screen_label": "TEST VERIFICATION · 2026-12-27 · BRANCH teleion",
+      "narration": "Verified by 2 test module(s) including teleion/bit.test.mjs. Every run reproduces byte-consistent geometry and assertions.",
+      "audio_cue": {
+        "music_mood": "Bright harmonic lift on passing test badge",
+        "sfx": "Crisp pass chime",
+        "voice_pacing": "emphatic"
+      },
+      "citation": {
+        "source_url": "https://github.com/mapbox/delaunator",
+        "captured_date": "2026-12-27",
+        "attribution": "delaunator test suite"
+      },
+      "factual_status": "measured_fact",
+      "index": 5,
+      "start_s": 24.5,
+      "end_s": 31.0
+    },
+    {
+      "beat_id": "b06_commit_velocity",
+      "act": "synthesis",
+      "title": "Commit History & Next Steps",
+      "duration_s": 9.1,
+      "visual_style": "diagram_plate",
+      "transition_in": "crossfade",
+      "camera_move": "Pull back across recent commit timeline landing on latest milestone and repo link.",
+      "visual_prompt": "Commit history strip (2026-12-22..2026-12-27) spotlighting latest commit 'Add a seeded SVG aqueduct mosaic with terrain inputs, centro'.",
+      "on_screen_label": "GIT LOG · 2026-12-22..2026-12-27 · teleion@6a44eef8",
+      "narration": "Latest commit on branch teleion: Add a seeded SVG aqueduct mosaic with terrain inputs, centroid outputs and offline predicates. Clone it, run the tests, and fork your next build.",
+      "audio_cue": {
+        "music_mood": "Clean resolving synth chord and fade",
+        "sfx": "Soft closing resonance",
+        "voice_pacing": "reflective"
+      },
+      "citation": {
+        "source_url": "https://github.com/mapbox/delaunator",
+        "captured_date": "2026-12-22..2026-12-27",
+        "attribution": "git log delaunator"
+      },
+      "factual_status": "measured_fact",
+      "index": 6,
+      "start_s": 31.0,
+      "end_s": 40.1
+    }
+  ]
+}

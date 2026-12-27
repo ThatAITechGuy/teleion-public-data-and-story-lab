@@ -1,0 +1,15 @@
+{
+  "file": "photo-lake-2.jpg",
+  "lon": -114.666,
+  "lat": 36.125,
+  "span_m": 140000,
+  "bboxEPSG3857": [
+    -12851223.0617,
+    4231172.5084,
+    -12677898.4009,
+    4404497.1692
+  ],
+  "pixels": 2048,
+  "source": "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/export?bbox=-12851223.0617%2C4231172.5084%2C-12677898.4009%2C4404497.1692&bboxSR=3857&imageSR=3857&size=2048%2C2048&format=jpg&f=image&dpi=96&transparent=false",
+  "sha256": "424cfbc406b0fee667320ee40d43857f97862e74be699ae6c0ced055865a36f5"
+}

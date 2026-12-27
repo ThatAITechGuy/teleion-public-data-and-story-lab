@@ -1,0 +1,46 @@
+{
+  "lb1-clip.mp4": {
+    "source_page": "https://www.dvidshub.net/video/822441/b-roll-long-beach-sea-port",
+    "media_url": "https://d34w7g4gy10iej.cloudfront.net/video/2111/DOD_108693783/DOD_108693783.mp4",
+    "virin": "210804-H-VJ018-0001",
+    "date_taken": "2021-08-04",
+    "credit": "Mani Albrecht, U.S. Customs and Border Protection (DVIDS Public Domain)",
+    "location": "Long Beach, California",
+    "trim_start_s": 10,
+    "trim_duration_s": 10,
+    "rights": "Public Domain (DoD visual information does not imply endorsement)"
+  },
+  "lb2-clip.mp4": {
+    "source_page": "https://www.dvidshub.net/video/822461/b-roll-long-beach-sea-port",
+    "media_url": "https://d34w7g4gy10iej.cloudfront.net/video/2111/DOD_108694070/DOD_108694070.mp4",
+    "virin": "210804-H-VJ018-0003",
+    "date_taken": "2021-08-04",
+    "credit": "Mani Albrecht, U.S. Customs and Border Protection (DVIDS Public Domain)",
+    "location": "Long Beach, California",
+    "trim_start_s": 275,
+    "trim_duration_s": 10,
+    "rights": "Public Domain (DoD visual information does not imply endorsement)"
+  },
+  "lock-wide-clip.mp4": {
+    "source_page": "https://www.dvidshub.net/video/1002692/chicago-harbor-lock-opening-day-2026",
+    "media_url": "https://d34w7g4gy10iej.cloudfront.net/video/2604/DOD_111630544/DOD_111630544.mp4",
+    "virin": "260415-O-JV047-2331",
+    "date_taken": "2026-04-15",
+    "credit": "Emily Helton, U.S. Army Corps of Engineers, Chicago District (DVIDS Public Domain)",
+    "location": "Chicago, Illinois",
+    "trim_start_s": 8,
+    "trim_duration_s": 8,
+    "rights": "Public Domain (DoD visual information does not imply endorsement)"
+  },
+  "lock-boat-clip.mp4": {
+    "source_page": "https://www.dvidshub.net/video/1002692/chicago-harbor-lock-opening-day-2026",
+    "media_url": "https://d34w7g4gy10iej.cloudfront.net/video/2604/DOD_111630544/DOD_111630544.mp4",
+    "virin": "260415-O-JV047-2331",
+    "date_taken": "2026-04-15",
+    "credit": "Emily Helton, U.S. Army Corps of Engineers, Chicago District (DVIDS Public Domain)",
+    "location": "Chicago, Illinois",
+    "trim_start_s": 91,
+    "trim_duration_s": 8,
+    "rights": "Public Domain (DoD visual information does not imply endorsement)"
+  }
+}
