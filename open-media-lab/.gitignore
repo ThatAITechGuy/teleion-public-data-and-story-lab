@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.DS_Store
+fetched_sources/
+*.mp4
+*.mov
+*.y4m
+*.ogv
+*.webm
+*.part

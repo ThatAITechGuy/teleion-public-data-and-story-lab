@@ -1,0 +1,605 @@
+{
+  "harness": "article-to-story",
+  "story_id": "article-perpetual-ocean",
+  "title": "Perpetual Ocean",
+  "subtitle": "Verified Documentary Storyboard · 8 Source-Anchored Claims",
+  "logline": "Visualizations by: Greg Shirah View full credits",
+  "source_title": "Perpetual Ocean",
+  "generated_at": "2026-12-27T18:31:25Z",
+  "total_duration_s": 62.0,
+  "hooks": [
+    {
+      "variant_id": "H-01",
+      "strategy": "contrarian_metric",
+      "title": "Anchor With The Hard Figure",
+      "spoken_line": "This visualization shows ocean surface currents around the world during the period from June 2005 through December 2007.",
+      "visual_opener": "Split-screen comparison with animated data counter locking onto the headline figure.",
+      "duration_s": 8.0,
+      "claim_ids": [
+        "C-01"
+      ]
+    },
+    {
+      "variant_id": "H-02",
+      "strategy": "curiosity_gap",
+      "title": "Withhold Then Reveal",
+      "spoken_line": "Look closely at Perpetual Ocean. The visualization does not include a narration or annotations; the goal was to use ocean flow data to create a...",
+      "visual_opener": "Hold on an unlabeled detail for two seconds before pulling back to reveal full scale.",
+      "duration_s": 10.9,
+      "claim_ids": [
+        "C-01",
+        "C-02"
+      ]
+    },
+    {
+      "variant_id": "H-03",
+      "strategy": "visual_immersion",
+      "title": "Drop Straight Into The Frame",
+      "spoken_line": "Picture the scene from above before a single chart appears: This visualization was produced using model output from the joint MIT/JPL project: Estimating the Circulation and...",
+      "visual_opener": "Slow, uninterrupted establishing push-in with ambient room tone before voice enters.",
+      "duration_s": 11.4,
+      "claim_ids": [
+        "C-03"
+      ]
+    }
+  ],
+  "beats": [
+    {
+      "beat_id": "B-01",
+      "phase": "hook",
+      "title": "The Signal in the Data",
+      "summary": "This visualization shows ocean surface currents around the world during the period from June 2005 through December 2007.",
+      "target_duration_s": 6.0,
+      "tension_score": 0.78,
+      "claim_ids": [
+        "C-01"
+      ]
+    },
+    {
+      "beat_id": "B-02",
+      "phase": "setup",
+      "title": "Scale & Geographic Context",
+      "summary": "The visualization does not include a narration or annotations; the goal was to use ocean flow data to create a simple, visceral experie",
+      "target_duration_s": 6.0,
+      "tension_score": 0.45,
+      "claim_ids": [
+        "C-02"
+      ]
+    },
+    {
+      "beat_id": "B-03",
+      "phase": "escalation",
+      "title": "Measured Trajectory",
+      "summary": "This visualization was produced using model output from the joint MIT/JPL project: Estimating the Circulation and Climate of the Ocean,",
+      "target_duration_s": 6.0,
+      "tension_score": 0.68,
+      "claim_ids": [
+        "C-03",
+        "C-04"
+      ]
+    },
+    {
+      "beat_id": "B-04",
+      "phase": "pivot",
+      "title": "Drivers Beneath the Trend",
+      "summary": "ECCO2 provides ocean flows at all depths, but only surface flows are used in this visualization.",
+      "target_duration_s": 6.0,
+      "tension_score": 0.84,
+      "claim_ids": [
+        "C-04"
+      ]
+    },
+    {
+      "beat_id": "B-05",
+      "phase": "proof",
+      "title": "Verified Record & Voices",
+      "summary": "The dark patterns under the ocean represent the undersea bathymetry.",
+      "target_duration_s": 6.0,
+      "tension_score": 0.92,
+      "claim_ids": [
+        "C-05",
+        "C-06"
+      ]
+    },
+    {
+      "beat_id": "B-06",
+      "phase": "resolution",
+      "title": "What the Evidence Means",
+      "summary": "Topographic land exaggeration is 20x and bathymetric exaggeration is 40x.",
+      "target_duration_s": 6.0,
+      "tension_score": 0.62,
+      "claim_ids": [
+        "C-06"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "C-01",
+      "text": "This visualization shows ocean surface currents around the world during the period from June 2005 through December 2007.",
+      "category": "metric",
+      "anchor": {
+        "source_id": "perpetual-ocean",
+        "locator": "Paragraph 2",
+        "quote_excerpt": "This visualization shows ocean surface currents around the world during the period from June 2005 through December 2007.",
+        "char_start": 50,
+        "char_end": 170,
+        "url": "https://svs.gsfc.nasa.gov/3827/"
+      },
+      "numeric_values": [
+        "2005",
+        "2007"
+      ],
+      "date_mentions": [
+        "June 2005",
+        "December 2007"
+      ],
+      "verified": true
+    },
+    {
+      "claim_id": "C-02",
+      "text": "The visualization does not include a narration or annotations; the goal was to use ocean flow data to create a simple, visceral experience.",
+      "category": "fact",
+      "anchor": {
+        "source_id": "perpetual-ocean",
+        "locator": "Paragraph 2",
+        "quote_excerpt": "The visualization does not include a narration or annotations; the goal was to use ocean flow data to create a simple, visceral experience.",
+        "char_start": 171,
+        "char_end": 310,
+        "url": "https://svs.gsfc.nasa.gov/3827/"
+      },
+      "numeric_values": [],
+      "date_mentions": [],
+      "verified": true
+    },
+    {
+      "claim_id": "C-03",
+      "text": "This visualization was produced using model output from the joint MIT/JPL project: Estimating the Circulation and Climate of the Ocean, Phase II or ECCO2.",
+      "category": "fact",
+      "anchor": {
+        "source_id": "perpetual-ocean",
+        "locator": "Paragraph 3",
+        "quote_excerpt": "This visualization was produced using model output from the joint MIT/JPL project: Estimating the Circulation and Climate of the Ocean, Phase II or ECCO2.",
+        "char_start": 312,
+        "char_end": 466,
+        "url": "https://svs.gsfc.nasa.gov/3827/"
+      },
+      "numeric_values": [],
+      "date_mentions": [],
+      "verified": true
+    },
+    {
+      "claim_id": "C-04",
+      "text": "ECCO2 provides ocean flows at all depths, but only surface flows are used in this visualization.",
+      "category": "fact",
+      "anchor": {
+        "source_id": "perpetual-ocean",
+        "locator": "Paragraph 3",
+        "quote_excerpt": "ECCO2 provides ocean flows at all depths, but only surface flows are used in this visualization.",
+        "char_start": 725,
+        "char_end": 821,
+        "url": "https://svs.gsfc.nasa.gov/3827/"
+      },
+      "numeric_values": [],
+      "date_mentions": [],
+      "verified": true
+    },
+    {
+      "claim_id": "C-05",
+      "text": "The dark patterns under the ocean represent the undersea bathymetry.",
+      "category": "fact",
+      "anchor": {
+        "source_id": "perpetual-ocean",
+        "locator": "Paragraph 3",
+        "quote_excerpt": "The dark patterns under the ocean represent the undersea bathymetry.",
+        "char_start": 822,
+        "char_end": 890,
+        "url": "https://svs.gsfc.nasa.gov/3827/"
+      },
+      "numeric_values": [],
+      "date_mentions": [],
+      "verified": true
+    },
+    {
+      "claim_id": "C-06",
+      "text": "Topographic land exaggeration is 20x and bathymetric exaggeration is 40x.",
+      "category": "fact",
+      "anchor": {
+        "source_id": "perpetual-ocean",
+        "locator": "Paragraph 3",
+        "quote_excerpt": "Topographic land exaggeration is 20x and bathymetric exaggeration is 40x.",
+        "char_start": 891,
+        "char_end": 964,
+        "url": "https://svs.gsfc.nasa.gov/3827/"
+      },
+      "numeric_values": [],
+      "date_mentions": [],
+      "verified": true
+    },
+    {
+      "claim_id": "C-07",
+      "text": "This visualization was shown at the SIGGRAPH Asia 2012 Computer Animation Festival.",
+      "category": "metric",
+      "anchor": {
+        "source_id": "perpetual-ocean",
+        "locator": "Paragraph 4",
+        "quote_excerpt": "This visualization was shown at the SIGGRAPH Asia 2012 Computer Animation Festival.",
+        "char_start": 966,
+        "char_end": 1049,
+        "url": "https://svs.gsfc.nasa.gov/3827/"
+      },
+      "numeric_values": [
+        "2012"
+      ],
+      "date_mentions": [
+        "2012"
+      ],
+      "verified": true
+    },
+    {
+      "claim_id": "C-08",
+      "text": "This page was originally published on the NASA Scientific Visualization Studio website as visualization ID #3827.",
+      "category": "metric",
+      "anchor": {
+        "source_id": "perpetual-ocean",
+        "locator": "Paragraph 8",
+        "quote_excerpt": "This page was originally published on the NASA Scientific Visualization Studio website as visualization ID #3827.",
+        "char_start": 1229,
+        "char_end": 1342,
+        "url": "https://svs.gsfc.nasa.gov/3827/"
+      },
+      "numeric_values": [
+        "3827"
+      ],
+      "date_mentions": [],
+      "verified": true
+    }
+  ],
+  "shots": [
+    {
+      "shot_number": 1,
+      "beat_id": "B-01",
+      "label": "Opening Hook",
+      "in_s": 0.0,
+      "out_s": 8.5,
+      "duration_s": 8.5,
+      "camera_move": "Slow aerial push-in",
+      "visual_treatment": "Full-bleed opening visual with crisp headline counter",
+      "action": "Split-screen comparison with animated data counter locking onto the headline figure.",
+      "narration": "This visualization shows ocean surface currents around the world during the period from June 2005 through December 2007.",
+      "sound_cues": [
+        "Music: low documentary pulse enters (-18 dB)",
+        "SFX: soft data-lock click"
+      ],
+      "lower_third": {
+        "line1": "Perpetual Ocean",
+        "line2": "Opening Hook · Paragraph 2",
+        "date_label": "June 2005",
+        "source_credit": "NASA Goddard Space Flight Center Scientific Visualization Studio",
+        "style": "documentary"
+      },
+      "asset_ref": "A-01",
+      "frame_svg": "frames/shot-01.svg",
+      "claim_ids": [
+        "C-01"
+      ],
+      "metadata": {
+        "headline_metric": "2005"
+      }
+    },
+    {
+      "shot_number": 2,
+      "beat_id": "B-02",
+      "label": "Baseline Context",
+      "in_s": 8.5,
+      "out_s": 19.1,
+      "duration_s": 10.6,
+      "camera_move": "Pull-back reveal",
+      "visual_treatment": "Annotated map/context card anchoring geographic scale",
+      "action": "Establish primary context from Paragraph 2.",
+      "narration": "The visualization does not include a narration or annotations; the goal was to use ocean flow data to create a simple, visceral experience.",
+      "sound_cues": [
+        "Ambience: subtle wind / field tone (-26 dB)"
+      ],
+      "lower_third": {
+        "line1": "Perpetual Ocean",
+        "line2": "Baseline Context · Paragraph 2",
+        "date_label": "2011-08-15",
+        "source_credit": "NASA Goddard Space Flight Center Scientific Visualization Studio",
+        "style": "documentary"
+      },
+      "asset_ref": "A-02",
+      "frame_svg": "frames/shot-02.svg",
+      "claim_ids": [
+        "C-02"
+      ],
+      "metadata": {
+        "headline_metric": "FACT"
+      }
+    },
+    {
+      "shot_number": 3,
+      "beat_id": "B-03",
+      "label": "Historical Benchmark",
+      "in_s": 19.1,
+      "out_s": 30.1,
+      "duration_s": 11.0,
+      "camera_move": "Side-by-side comparison wipe",
+      "visual_treatment": "Before/after divider sweep marking verified baseline dates",
+      "action": "Wipe between earliest and latest observations cited in Paragraph 3.",
+      "narration": "This visualization was produced using model output from the joint MIT/JPL project: Estimating the Circulation and Climate of the Ocean, Phase II or ECCO2.",
+      "sound_cues": [
+        "SFX: clean vertical wipe whoosh",
+        "Music: rhythmic pulse tightens"
+      ],
+      "lower_third": {
+        "line1": "Perpetual Ocean",
+        "line2": "Historical Benchmark · Paragraph 3",
+        "date_label": "2011-08-15",
+        "source_credit": "NASA Goddard Space Flight Center Scientific Visualization Studio",
+        "style": "documentary"
+      },
+      "asset_ref": "A-03",
+      "frame_svg": "frames/shot-03.svg",
+      "claim_ids": [
+        "C-03"
+      ],
+      "metadata": {
+        "headline_metric": "FACT"
+      }
+    },
+    {
+      "shot_number": 4,
+      "beat_id": "B-03",
+      "label": "Quantified Shift",
+      "in_s": 30.1,
+      "out_s": 37.8,
+      "duration_s": 7.7,
+      "camera_move": "Macro chart zoom",
+      "visual_treatment": "Animated numeric callout locking onto measured figure",
+      "action": "Zoom onto primary measurement from Paragraph 3.",
+      "narration": "ECCO2 provides ocean flows at all depths, but only surface flows are used in this visualization.",
+      "sound_cues": [
+        "SFX: crisp telemetry tick on key number"
+      ],
+      "lower_third": null,
+      "asset_ref": "A-04",
+      "frame_svg": "frames/shot-04.svg",
+      "claim_ids": [
+        "C-04"
+      ],
+      "metadata": {
+        "headline_metric": "FACT"
+      }
+    },
+    {
+      "shot_number": 5,
+      "beat_id": "B-04",
+      "label": "Systemic Driver",
+      "in_s": 37.8,
+      "out_s": 43.0,
+      "duration_s": 5.2,
+      "camera_move": "Annotated overlay pan",
+      "visual_treatment": "Layered diagram linking cause to observed change",
+      "action": "Highlight underlying mechanism reported in Paragraph 3.",
+      "narration": "The dark patterns under the ocean represent the undersea bathymetry.",
+      "sound_cues": [
+        "Music: strings swell slowly beneath narration"
+      ],
+      "lower_third": {
+        "line1": "Perpetual Ocean",
+        "line2": "Systemic Driver · Paragraph 3",
+        "date_label": "2011-08-15",
+        "source_credit": "NASA Goddard Space Flight Center Scientific Visualization Studio",
+        "style": "documentary"
+      },
+      "asset_ref": "A-05",
+      "frame_svg": "frames/shot-05.svg",
+      "claim_ids": [
+        "C-05"
+      ],
+      "metadata": {
+        "headline_metric": "FACT"
+      }
+    },
+    {
+      "shot_number": 6,
+      "beat_id": "B-05",
+      "label": "Primary Evidence",
+      "in_s": 43.0,
+      "out_s": 48.2,
+      "duration_s": 5.2,
+      "camera_move": "Measured push-in",
+      "visual_treatment": "Direct excerpt callout anchored to original source span",
+      "action": "Present verified observation from Paragraph 3.",
+      "narration": "Topographic land exaggeration is 20x and bathymetric exaggeration is 40x.",
+      "sound_cues": [
+        "Voice: slow down slightly on key figures"
+      ],
+      "lower_third": null,
+      "asset_ref": "A-06",
+      "frame_svg": "frames/shot-06.svg",
+      "claim_ids": [
+        "C-06"
+      ],
+      "metadata": {
+        "headline_metric": "FACT"
+      }
+    },
+    {
+      "shot_number": 7,
+      "beat_id": "B-05",
+      "label": "Wider Consequence",
+      "in_s": 48.2,
+      "out_s": 54.3,
+      "duration_s": 6.1,
+      "camera_move": "Wide establishing hold",
+      "visual_treatment": "Contextual plate showing downstream impact",
+      "action": "Frame broader implications cited in Paragraph 4.",
+      "narration": "This visualization was shown at the SIGGRAPH Asia 2012 Computer Animation Festival.",
+      "sound_cues": [
+        "Music: strip percussion to open space for voice"
+      ],
+      "lower_third": {
+        "line1": "Perpetual Ocean",
+        "line2": "Wider Consequence · Paragraph 4",
+        "date_label": "2012",
+        "source_credit": "NASA Goddard Space Flight Center Scientific Visualization Studio",
+        "style": "documentary"
+      },
+      "asset_ref": "A-07",
+      "frame_svg": "frames/shot-07.svg",
+      "claim_ids": [
+        "C-07"
+      ],
+      "metadata": {
+        "headline_metric": "2012"
+      }
+    },
+    {
+      "shot_number": 8,
+      "beat_id": "B-06",
+      "label": "Closing Takeaway",
+      "in_s": 54.3,
+      "out_s": 62.0,
+      "duration_s": 7.7,
+      "camera_move": "Slow pull-out to slate",
+      "visual_treatment": "Clean end frame with full source attribution and date",
+      "action": "Hold final visual frame and fade in verifiable source provenance.",
+      "narration": "This page was originally published on the NASA Scientific Visualization Studio website as visualization ID #3827.",
+      "sound_cues": [
+        "Music: resolve chord and fade to silence (-inf)"
+      ],
+      "lower_third": {
+        "line1": "Perpetual Ocean",
+        "line2": "Closing Takeaway · Paragraph 8",
+        "date_label": "2011-08-15",
+        "source_credit": "NASA Goddard Space Flight Center Scientific Visualization Studio",
+        "style": "documentary"
+      },
+      "asset_ref": "A-08",
+      "frame_svg": "frames/shot-08.svg",
+      "claim_ids": [
+        "C-08"
+      ],
+      "metadata": {
+        "headline_metric": "3827"
+      }
+    }
+  ],
+  "audio_map": [
+    {
+      "cue_type": "music",
+      "timestamp_s": 0.0,
+      "duration_s": 62.0,
+      "description": "Minimal documentary pulse (piano + warm low synth bed)",
+      "level_db": -19.0
+    },
+    {
+      "cue_type": "sfx",
+      "timestamp_s": 19.1,
+      "duration_s": 1.2,
+      "description": "Clean comparison divider sweep",
+      "level_db": -15.0
+    },
+    {
+      "cue_type": "ambience",
+      "timestamp_s": 8.5,
+      "duration_s": 50.5,
+      "description": "Subtle natural exterior tone matching setting",
+      "level_db": -26.0
+    },
+    {
+      "cue_type": "music",
+      "timestamp_s": 58.0,
+      "duration_s": 4.0,
+      "description": "Final chord sustain and clean tail fade",
+      "level_db": -16.0
+    }
+  ],
+  "assets": [
+    {
+      "asset_id": "A-01",
+      "kind": "photo",
+      "path_or_url": "https://science.nasa.gov/wp-content/themes/nasa-child/assets/images/nasa-logo@2x.png",
+      "caption": "NASA Logo",
+      "credit": "NASA Goddard Space Flight Center Scientific Visualization Studio",
+      "license": "US Federal Government Public Domain (17 U.S.C. § 105)"
+    },
+    {
+      "asset_id": "A-02",
+      "kind": "photo",
+      "path_or_url": "https://www.nasa.gov/wp-content/uploads/2026/12/hrk01034.jpg?w=150&h=150&crop=1",
+      "caption": "NASA Launches First Balloon of 2026-2027 Antarctic Season",
+      "credit": "NASA Goddard Space Flight Center Scientific Visualization Studio",
+      "license": "US Federal Government Public Domain (17 U.S.C. § 105)"
+    },
+    {
+      "asset_id": "A-03",
+      "kind": "photo",
+      "path_or_url": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/dragonfly/DraGNS_Install.jpg?w=1024",
+      "caption": "NASA’s Dragonfly Gears Up to Probe Titan, Element by Element",
+      "credit": "NASA Goddard Space Flight Center Scientific Visualization Studio",
+      "license": "US Federal Government Public Domain (17 U.S.C. § 105)"
+    },
+    {
+      "asset_id": "A-04",
+      "kind": "photo",
+      "path_or_url": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/webb/science/2026/12/STScI-01M4RGRNK1RM91ZMJHWVPRT7C6.jpg?w=1024",
+      "caption": "Evidence Stacks Up: NASA’s Webb Details Some of First Stars to Form",
+      "credit": "NASA Goddard Space Flight Center Scientific Visualization Studio",
+      "license": "US Federal Government Public Domain (17 U.S.C. § 105)"
+    },
+    {
+      "asset_id": "A-05",
+      "kind": "photo",
+      "path_or_url": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/muse/MUSE%20Spectrograph.jpg?w=1024",
+      "caption": "NASA’s MUSE Targets Late 2027 Launch, Assembles Key Instruments",
+      "credit": "NASA Goddard Space Flight Center Scientific Visualization Studio",
+      "license": "US Federal Government Public Domain (17 U.S.C. § 105)"
+    },
+    {
+      "asset_id": "A-06",
+      "kind": "photo",
+      "path_or_url": "https://www.nasa.gov/wp-content/uploads/2026/09/starliner.jpg?w=150&h=150&crop=1",
+      "caption": "NASA’s Boeing Starliner-1",
+      "credit": "NASA Goddard Space Flight Center Scientific Visualization Studio",
+      "license": "US Federal Government Public Domain (17 U.S.C. § 105)"
+    },
+    {
+      "asset_id": "A-07",
+      "kind": "photo",
+      "path_or_url": "https://www.nasa.gov/wp-content/uploads/2026/12/geology-utilization-terrain-type-3.png?w=150&h=150&crop=1",
+      "caption": "NASA Updates Exploration Architecture to Align with Space Policy",
+      "credit": "NASA Goddard Space Flight Center Scientific Visualization Studio",
+      "license": "US Federal Government Public Domain (17 U.S.C. § 105)"
+    },
+    {
+      "asset_id": "A-08",
+      "kind": "photo",
+      "path_or_url": "https://www.nasa.gov/wp-content/uploads/2026/12/jsc2026e427194.jpg?w=150&h=150&crop=1",
+      "caption": "Expedition 74 Crew Reflects on Mission, Honors Teams on Earth",
+      "credit": "NASA Goddard Space Flight Center Scientific Visualization Studio",
+      "license": "US Federal Government Public Domain (17 U.S.C. § 105)"
+    }
+  ],
+  "provenance": {
+    "source_path": "outputs/story_ingest_demo/nasa_svs_3827_perpetual_ocean.html",
+    "source_url": "https://svs.gsfc.nasa.gov/3827/",
+    "source_sha256": "d16f2188937bff71217d64fa5b57e44cc77d058a4e48b1d24a6addc4b236fbd9",
+    "source_bytes": 337734,
+    "source_license": "US Federal Government Public Domain (17 U.S.C. § 105)",
+    "attribution": "NASA Goddard Space Flight Center Scientific Visualization Studio",
+    "ingested_at": "2026-12-27T18:31:25Z",
+    "verified_claim_count": 8,
+    "total_claim_count": 8,
+    "all_claims_verified": true,
+    "failed_claim_ids": []
+  },
+  "schema_version": "1.0.0",
+  "metadata": {
+    "pub_date": "2011-08-15",
+    "byline": "Editorial Reporting",
+    "paragraph_count": 13
+  }
+}

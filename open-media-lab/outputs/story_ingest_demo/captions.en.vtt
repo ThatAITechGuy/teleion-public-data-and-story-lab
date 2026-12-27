@@ -1,0 +1,41 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:08.350
+This visualization shows ocean surface currents around the world
+during the period from June 2005 through December 2007.
+
+2
+00:00:08.700 --> 00:00:18.950
+The visualization does not include a narration or annotations; the goal
+was to use ocean flow data to create a simple, visceral experience.
+
+3
+00:00:19.300 --> 00:00:29.950
+This visualization was produced using model output from the joint MIT/JPL project:
+Estimating the Circulation and Climate of the Ocean, Phase II or ECCO2.
+
+4
+00:00:30.300 --> 00:00:37.650
+ECCO2 provides ocean flows at all depths, but
+only surface flows are used in this visualization.
+
+5
+00:00:38.000 --> 00:00:42.850
+The dark patterns under the ocean represent
+the undersea bathymetry.
+
+6
+00:00:43.200 --> 00:00:48.050
+Topographic land exaggeration is 20x and
+bathymetric exaggeration is 40x.
+
+7
+00:00:48.400 --> 00:00:54.150
+This visualization was shown at the SIGGRAPH
+Asia 2012 Computer Animation Festival.
+
+8
+00:00:54.500 --> 00:01:01.850
+This page was originally published on the NASA
+Scientific Visualization Studio website as visualization ID #3827.

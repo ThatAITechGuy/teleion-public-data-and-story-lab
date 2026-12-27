@@ -1,0 +1,16 @@
+{
+  "story_id": "article-perpetual-ocean",
+  "harness": "article-to-story",
+  "source_path": "outputs/story_ingest_demo/nasa_svs_3827_perpetual_ocean.html",
+  "source_url": "https://svs.gsfc.nasa.gov/3827/",
+  "source_sha256": "d16f2188937bff71217d64fa5b57e44cc77d058a4e48b1d24a6addc4b236fbd9",
+  "source_bytes": 337734,
+  "source_license": "US Federal Government Public Domain (17 U.S.C. § 105)",
+  "attribution": "NASA Goddard Space Flight Center Scientific Visualization Studio",
+  "ingested_at": "2026-12-27T18:31:25Z",
+  "total_claims": 8,
+  "verified_claims": 8,
+  "failed_claim_ids": [],
+  "coverage_ratio": 1.0,
+  "all_passed": true
+}

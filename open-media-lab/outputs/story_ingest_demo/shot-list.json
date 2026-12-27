@@ -1,0 +1,232 @@
+[
+  {
+    "shot_number": 1,
+    "beat_id": "B-01",
+    "label": "Opening Hook",
+    "in_s": 0.0,
+    "out_s": 8.5,
+    "duration_s": 8.5,
+    "camera_move": "Slow aerial push-in",
+    "visual_treatment": "Full-bleed opening visual with crisp headline counter",
+    "action": "Split-screen comparison with animated data counter locking onto the headline figure.",
+    "narration": "This visualization shows ocean surface currents around the world during the period from June 2005 through December 2007.",
+    "sound_cues": [
+      "Music: low documentary pulse enters (-18 dB)",
+      "SFX: soft data-lock click"
+    ],
+    "lower_third": {
+      "line1": "Perpetual Ocean",
+      "line2": "Opening Hook · Paragraph 2",
+      "date_label": "June 2005",
+      "source_credit": "NASA Goddard Space Flight Center Scientific Visualization Studio",
+      "style": "documentary"
+    },
+    "asset_ref": "A-01",
+    "frame_svg": "frames/shot-01.svg",
+    "claim_ids": [
+      "C-01"
+    ],
+    "metadata": {
+      "headline_metric": "2005"
+    }
+  },
+  {
+    "shot_number": 2,
+    "beat_id": "B-02",
+    "label": "Baseline Context",
+    "in_s": 8.5,
+    "out_s": 19.1,
+    "duration_s": 10.6,
+    "camera_move": "Pull-back reveal",
+    "visual_treatment": "Annotated map/context card anchoring geographic scale",
+    "action": "Establish primary context from Paragraph 2.",
+    "narration": "The visualization does not include a narration or annotations; the goal was to use ocean flow data to create a simple, visceral experience.",
+    "sound_cues": [
+      "Ambience: subtle wind / field tone (-26 dB)"
+    ],
+    "lower_third": {
+      "line1": "Perpetual Ocean",
+      "line2": "Baseline Context · Paragraph 2",
+      "date_label": "2011-08-15",
+      "source_credit": "NASA Goddard Space Flight Center Scientific Visualization Studio",
+      "style": "documentary"
+    },
+    "asset_ref": "A-02",
+    "frame_svg": "frames/shot-02.svg",
+    "claim_ids": [
+      "C-02"
+    ],
+    "metadata": {
+      "headline_metric": "FACT"
+    }
+  },
+  {
+    "shot_number": 3,
+    "beat_id": "B-03",
+    "label": "Historical Benchmark",
+    "in_s": 19.1,
+    "out_s": 30.1,
+    "duration_s": 11.0,
+    "camera_move": "Side-by-side comparison wipe",
+    "visual_treatment": "Before/after divider sweep marking verified baseline dates",
+    "action": "Wipe between earliest and latest observations cited in Paragraph 3.",
+    "narration": "This visualization was produced using model output from the joint MIT/JPL project: Estimating the Circulation and Climate of the Ocean, Phase II or ECCO2.",
+    "sound_cues": [
+      "SFX: clean vertical wipe whoosh",
+      "Music: rhythmic pulse tightens"
+    ],
+    "lower_third": {
+      "line1": "Perpetual Ocean",
+      "line2": "Historical Benchmark · Paragraph 3",
+      "date_label": "2011-08-15",
+      "source_credit": "NASA Goddard Space Flight Center Scientific Visualization Studio",
+      "style": "documentary"
+    },
+    "asset_ref": "A-03",
+    "frame_svg": "frames/shot-03.svg",
+    "claim_ids": [
+      "C-03"
+    ],
+    "metadata": {
+      "headline_metric": "FACT"
+    }
+  },
+  {
+    "shot_number": 4,
+    "beat_id": "B-03",
+    "label": "Quantified Shift",
+    "in_s": 30.1,
+    "out_s": 37.8,
+    "duration_s": 7.7,
+    "camera_move": "Macro chart zoom",
+    "visual_treatment": "Animated numeric callout locking onto measured figure",
+    "action": "Zoom onto primary measurement from Paragraph 3.",
+    "narration": "ECCO2 provides ocean flows at all depths, but only surface flows are used in this visualization.",
+    "sound_cues": [
+      "SFX: crisp telemetry tick on key number"
+    ],
+    "lower_third": null,
+    "asset_ref": "A-04",
+    "frame_svg": "frames/shot-04.svg",
+    "claim_ids": [
+      "C-04"
+    ],
+    "metadata": {
+      "headline_metric": "FACT"
+    }
+  },
+  {
+    "shot_number": 5,
+    "beat_id": "B-04",
+    "label": "Systemic Driver",
+    "in_s": 37.8,
+    "out_s": 43.0,
+    "duration_s": 5.2,
+    "camera_move": "Annotated overlay pan",
+    "visual_treatment": "Layered diagram linking cause to observed change",
+    "action": "Highlight underlying mechanism reported in Paragraph 3.",
+    "narration": "The dark patterns under the ocean represent the undersea bathymetry.",
+    "sound_cues": [
+      "Music: strings swell slowly beneath narration"
+    ],
+    "lower_third": {
+      "line1": "Perpetual Ocean",
+      "line2": "Systemic Driver · Paragraph 3",
+      "date_label": "2011-08-15",
+      "source_credit": "NASA Goddard Space Flight Center Scientific Visualization Studio",
+      "style": "documentary"
+    },
+    "asset_ref": "A-05",
+    "frame_svg": "frames/shot-05.svg",
+    "claim_ids": [
+      "C-05"
+    ],
+    "metadata": {
+      "headline_metric": "FACT"
+    }
+  },
+  {
+    "shot_number": 6,
+    "beat_id": "B-05",
+    "label": "Primary Evidence",
+    "in_s": 43.0,
+    "out_s": 48.2,
+    "duration_s": 5.2,
+    "camera_move": "Measured push-in",
+    "visual_treatment": "Direct excerpt callout anchored to original source span",
+    "action": "Present verified observation from Paragraph 3.",
+    "narration": "Topographic land exaggeration is 20x and bathymetric exaggeration is 40x.",
+    "sound_cues": [
+      "Voice: slow down slightly on key figures"
+    ],
+    "lower_third": null,
+    "asset_ref": "A-06",
+    "frame_svg": "frames/shot-06.svg",
+    "claim_ids": [
+      "C-06"
+    ],
+    "metadata": {
+      "headline_metric": "FACT"
+    }
+  },
+  {
+    "shot_number": 7,
+    "beat_id": "B-05",
+    "label": "Wider Consequence",
+    "in_s": 48.2,
+    "out_s": 54.3,
+    "duration_s": 6.1,
+    "camera_move": "Wide establishing hold",
+    "visual_treatment": "Contextual plate showing downstream impact",
+    "action": "Frame broader implications cited in Paragraph 4.",
+    "narration": "This visualization was shown at the SIGGRAPH Asia 2012 Computer Animation Festival.",
+    "sound_cues": [
+      "Music: strip percussion to open space for voice"
+    ],
+    "lower_third": {
+      "line1": "Perpetual Ocean",
+      "line2": "Wider Consequence · Paragraph 4",
+      "date_label": "2012",
+      "source_credit": "NASA Goddard Space Flight Center Scientific Visualization Studio",
+      "style": "documentary"
+    },
+    "asset_ref": "A-07",
+    "frame_svg": "frames/shot-07.svg",
+    "claim_ids": [
+      "C-07"
+    ],
+    "metadata": {
+      "headline_metric": "2012"
+    }
+  },
+  {
+    "shot_number": 8,
+    "beat_id": "B-06",
+    "label": "Closing Takeaway",
+    "in_s": 54.3,
+    "out_s": 62.0,
+    "duration_s": 7.7,
+    "camera_move": "Slow pull-out to slate",
+    "visual_treatment": "Clean end frame with full source attribution and date",
+    "action": "Hold final visual frame and fade in verifiable source provenance.",
+    "narration": "This page was originally published on the NASA Scientific Visualization Studio website as visualization ID #3827.",
+    "sound_cues": [
+      "Music: resolve chord and fade to silence (-inf)"
+    ],
+    "lower_third": {
+      "line1": "Perpetual Ocean",
+      "line2": "Closing Takeaway · Paragraph 8",
+      "date_label": "2011-08-15",
+      "source_credit": "NASA Goddard Space Flight Center Scientific Visualization Studio",
+      "style": "documentary"
+    },
+    "asset_ref": "A-08",
+    "frame_svg": "frames/shot-08.svg",
+    "claim_ids": [
+      "C-08"
+    ],
+    "metadata": {
+      "headline_metric": "3827"
+    }
+  }
+]

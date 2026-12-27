@@ -1,0 +1,334 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-27T18:40:48Z",
+  "guardrails": {
+    "max_clip_mb": 12.0,
+    "max_total_download_mb": 25.0,
+    "actual_total_download_mb": 15.171,
+    "actual_rendered_outputs_mb": 5.011,
+    "combined_media_mb": 20.182,
+    "within_65mb_total_budget": true
+  },
+  "variations": [
+    {
+      "key": "original",
+      "label": "ORIGINAL REFERENCE",
+      "description": "Calibrated unmodified public-domain source clip."
+    },
+    {
+      "key": "biolum_caustics",
+      "label": "BIOLUMINESCENT CAUSTICS",
+      "description": "Abyssal cyan-emerald shadow lift, caustic specular bloom, and micro-sharpening for Fernwater/underwater shaders."
+    },
+    {
+      "key": "kodak_35mm",
+      "label": "35MM KODAK CINEMA",
+      "description": "Warm amber highlights, teal shadow roll-off, S-curve film contrast, photochemical grain, and optical vignette."
+    },
+    {
+      "key": "thermal_emissive",
+      "label": "THERMAL + SOBEL EDGE",
+      "description": "Ironbow blackbody false-color luminance LUT blended with Sobel structural edge telemetry."
+    },
+    {
+      "key": "stereo_anaglyph",
+      "label": "STEREO ANAGLYPH PARALLAX",
+      "description": "Red-cyan horizontal stereo disparity split (+7px R / -7px GB) with local micro-contrast for DIBR VR depth proxy."
+    }
+  ],
+  "clips": [
+    {
+      "id": "nasa-iss-earth-views-2019",
+      "title": "Earth Views from the International Space Station",
+      "category": "earth_space_motion_optics",
+      "source_agency": "NASA",
+      "license": "US Federal Government Public Domain (17 U.S.C. § 105)",
+      "url": "https://images.nasa.gov/details/Earth%20Views%20from%20the%20International%20Space%20Station",
+      "direct_asset_url": "https://images-assets.nasa.gov/video/Earth%20Views%20from%20the%20International%20Space%20Station/Earth%20Views%20from%20the%20International%20Space%20Station~mobile.mp4",
+      "local_filename": "nasa-iss-earth-views-2019.mp4",
+      "recommended_labs": [
+        "geofilms",
+        "omnilayer",
+        "neural-scene-lab",
+        "phonk-studio"
+      ],
+      "learning_objectives": [
+        "orbital_parallax",
+        "atmospheric_limb_scattering",
+        "optical_flow_tracking",
+        "depth_dibr_vr"
+      ],
+      "probe": {
+        "codec": "h264",
+        "pix_fmt": "unknown",
+        "width": 320,
+        "height": 180,
+        "fps": 15.0,
+        "duration_s": 200.87,
+        "bitrate_kbps": 316.9,
+        "file_size_bytes": 7957833,
+        "file_size_mb": 7.589
+      },
+      "metrics": {
+        "sampled_frames": 18,
+        "analysis_resolution": "160x90",
+        "mean_luminance": 82.89,
+        "luminance_std": 51.47,
+        "sobel_edge_energy": 57.93,
+        "optical_motion_proxy": 33.56,
+        "rgb_color_entropy_bits": 3.289,
+        "hsv_color_entropy_bits": 2.14,
+        "dark_frame_ratio": 0.167,
+        "best_timestamp_s": 48.0,
+        "best_frame_metrics": {
+          "mean_luminance": 130.915,
+          "luminance_std": 92.132,
+          "sobel_edge_energy": 67.976,
+          "rgb_color_entropy_bits": 3.784,
+          "hsv_color_entropy_bits": 2.842,
+          "timestamp_s": 48.0,
+          "optical_motion_proxy": 67.369
+        },
+        "source_black_seconds": 19.667
+      },
+      "variation_frame_metrics": {
+        "original": {
+          "mean_luminance": 78.63,
+          "luminance_std": 75.987,
+          "sobel_edge_energy": 65.125,
+          "rgb_color_entropy_bits": 3.725,
+          "hsv_color_entropy_bits": 2.896
+        },
+        "biolum_caustics": {
+          "mean_luminance": 59.081,
+          "luminance_std": 63.796,
+          "sobel_edge_energy": 55.304,
+          "rgb_color_entropy_bits": 3.776,
+          "hsv_color_entropy_bits": 2.826
+        },
+        "kodak_35mm": {
+          "mean_luminance": 58.636,
+          "luminance_std": 66.09,
+          "sobel_edge_energy": 54.443,
+          "rgb_color_entropy_bits": 3.505,
+          "hsv_color_entropy_bits": 2.995
+        },
+        "thermal_emissive": {
+          "mean_luminance": 84.063,
+          "luminance_std": 82.355,
+          "sobel_edge_energy": 75.164,
+          "rgb_color_entropy_bits": 3.216,
+          "hsv_color_entropy_bits": 2.37
+        },
+        "stereo_anaglyph": {
+          "mean_luminance": 76.937,
+          "luminance_std": 79.581,
+          "sobel_edge_energy": 66.676,
+          "rgb_color_entropy_bits": 3.447,
+          "hsv_color_entropy_bits": 2.991
+        }
+      }
+    },
+    {
+      "id": "usgs-kilauea-lava-churning",
+      "title": "USGS Kīlauea Lava Churning (Hawaiian Volcano Observatory)",
+      "category": "lava_terrain_weather_volcanology",
+      "source_agency": "USGS",
+      "license": "US Federal Government Public Domain (17 U.S.C. § 105)",
+      "url": "https://archive.org/details/LavaChurning_16",
+      "direct_asset_url": "https://archive.org/download/LavaChurning_16/lava_churns_512kb.mp4",
+      "local_filename": "usgs-kilauea-lava-churning.mp4",
+      "recommended_labs": [
+        "geofilms",
+        "omnilayer",
+        "phonk-studio"
+      ],
+      "learning_objectives": [
+        "emissive_blackbody",
+        "viscous_magma_flow",
+        "thermal_crust_fracturing"
+      ],
+      "probe": {
+        "codec": "h264",
+        "pix_fmt": "unknown",
+        "width": 320,
+        "height": 240,
+        "fps": 29.97,
+        "duration_s": 72.5,
+        "bitrate_kbps": 562.6,
+        "file_size_bytes": 5098527,
+        "file_size_mb": 4.862
+      },
+      "metrics": {
+        "sampled_frames": 18,
+        "analysis_resolution": "160x120",
+        "mean_luminance": 44.06,
+        "luminance_std": 36.28,
+        "sobel_edge_energy": 29.25,
+        "optical_motion_proxy": 4.03,
+        "rgb_color_entropy_bits": 3.156,
+        "hsv_color_entropy_bits": 2.135,
+        "dark_frame_ratio": 0.0,
+        "best_timestamp_s": 4.0,
+        "best_frame_metrics": {
+          "mean_luminance": 45.824,
+          "luminance_std": 37.605,
+          "sobel_edge_energy": 30.379,
+          "rgb_color_entropy_bits": 3.228,
+          "hsv_color_entropy_bits": 2.126,
+          "timestamp_s": 4.0,
+          "optical_motion_proxy": 5.824
+        },
+        "source_black_seconds": 0
+      },
+      "variation_frame_metrics": {
+        "original": {
+          "mean_luminance": 62.552,
+          "luminance_std": 30.233,
+          "sobel_edge_energy": 29.025,
+          "rgb_color_entropy_bits": 3.154,
+          "hsv_color_entropy_bits": 1.94
+        },
+        "biolum_caustics": {
+          "mean_luminance": 37.237,
+          "luminance_std": 26.43,
+          "sobel_edge_energy": 25.493,
+          "rgb_color_entropy_bits": 3.222,
+          "hsv_color_entropy_bits": 2.814
+        },
+        "kodak_35mm": {
+          "mean_luminance": 40.538,
+          "luminance_std": 27.926,
+          "sobel_edge_energy": 24.597,
+          "rgb_color_entropy_bits": 3.223,
+          "hsv_color_entropy_bits": 2.435
+        },
+        "thermal_emissive": {
+          "mean_luminance": 56.622,
+          "luminance_std": 36.0,
+          "sobel_edge_energy": 40.975,
+          "rgb_color_entropy_bits": 3.798,
+          "hsv_color_entropy_bits": 2.763
+        },
+        "stereo_anaglyph": {
+          "mean_luminance": 54.173,
+          "luminance_std": 31.689,
+          "sobel_edge_energy": 29.644,
+          "rgb_color_entropy_bits": 3.167,
+          "hsv_color_entropy_bits": 1.993
+        }
+      }
+    },
+    {
+      "id": "xiph-derf-bus-qcif-15fps",
+      "title": "Xiph.org Derf Benchmark: Bus (QCIF 15fps Uncompressed Y4M)",
+      "category": "3d_ground_truth_codec_benchmarks",
+      "source_agency": "Xiph.org",
+      "license": "Xiph.org Open Research Test Media (BSD-like / Academic)",
+      "url": "https://media.xiph.org/video/derf/#bus",
+      "direct_asset_url": "https://media.xiph.org/video/derf/y4m/bus_qcif_15fps.y4m",
+      "local_filename": "xiph-derf-bus-qcif-15fps.y4m",
+      "recommended_labs": [
+        "omnilayer",
+        "neural-scene-lab"
+      ],
+      "learning_objectives": [
+        "optical_flow_tracking",
+        "codec_rate_distortion",
+        "camera_pan_motion_vectors"
+      ],
+      "probe": {
+        "codec": "rawvideo",
+        "pix_fmt": "unknown",
+        "width": 176,
+        "height": 144,
+        "fps": 15.0,
+        "duration_s": 5.0,
+        "bitrate_kbps": 4562.7,
+        "file_size_bytes": 2851688,
+        "file_size_mb": 2.72
+      },
+      "metrics": {
+        "sampled_frames": 15,
+        "analysis_resolution": "160x130",
+        "mean_luminance": 74.73,
+        "luminance_std": 54.48,
+        "sobel_edge_energy": 144.44,
+        "optical_motion_proxy": 39.63,
+        "rgb_color_entropy_bits": 4.292,
+        "hsv_color_entropy_bits": 3.441,
+        "dark_frame_ratio": 0.0,
+        "best_timestamp_s": 2.67,
+        "best_frame_metrics": {
+          "mean_luminance": 80.915,
+          "luminance_std": 56.282,
+          "sobel_edge_energy": 151.052,
+          "rgb_color_entropy_bits": 4.414,
+          "hsv_color_entropy_bits": 3.475,
+          "timestamp_s": 2.67,
+          "optical_motion_proxy": 39.454
+        },
+        "source_black_seconds": 0
+      },
+      "variation_frame_metrics": {
+        "original": {
+          "mean_luminance": 80.695,
+          "luminance_std": 57.948,
+          "sobel_edge_energy": 167.064,
+          "rgb_color_entropy_bits": 4.45,
+          "hsv_color_entropy_bits": 3.497
+        },
+        "biolum_caustics": {
+          "mean_luminance": 48.477,
+          "luminance_std": 56.286,
+          "sobel_edge_energy": 160.71,
+          "rgb_color_entropy_bits": 3.595,
+          "hsv_color_entropy_bits": 2.977
+        },
+        "kodak_35mm": {
+          "mean_luminance": 53.863,
+          "luminance_std": 53.654,
+          "sobel_edge_energy": 149.237,
+          "rgb_color_entropy_bits": 4.043,
+          "hsv_color_entropy_bits": 3.709
+        },
+        "thermal_emissive": {
+          "mean_luminance": 89.062,
+          "luminance_std": 69.919,
+          "sobel_edge_energy": 186.038,
+          "rgb_color_entropy_bits": 4.484,
+          "hsv_color_entropy_bits": 3.214
+        },
+        "stereo_anaglyph": {
+          "mean_luminance": 74.214,
+          "luminance_std": 62.731,
+          "sobel_edge_energy": 181.934,
+          "rgb_color_entropy_bits": 4.475,
+          "hsv_color_entropy_bits": 3.788
+        }
+      }
+    }
+  ],
+  "outputs": {
+    "contact_sheet": {
+      "filename": "gov_media_variations_contact_sheet.png",
+      "file_size_mb": 2.088
+    },
+    "showcase_video": {
+      "path": "Gov-Open-Media-Variations-Showcase.mp4",
+      "probe": {
+        "codec": "h264",
+        "pix_fmt": "unknown",
+        "width": 1280,
+        "height": 720,
+        "fps": 24.0,
+        "duration_s": 13.5,
+        "bitrate_kbps": 1816.2,
+        "file_size_bytes": 3064803,
+        "file_size_mb": 2.923
+      },
+      "black_seconds": 0,
+      "within_8mb_cap": true
+    }
+  }
+}

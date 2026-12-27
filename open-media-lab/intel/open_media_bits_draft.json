@@ -1,0 +1,729 @@
+{
+  "schema_version": "1.0.0",
+  "staged_only": true,
+  "submission_policy": "Validated strictly against non-saving POST https://intel.teleionlabs.com/bits/check. Never submitted live by subagent.",
+  "generated_at": "2026-12-27T18:38:00Z",
+  "bits": [
+    {
+      "title": "NASA Images and Video Library REST API (images-api.nasa.gov) Unauthenticated Video Discovery",
+      "text": "Verified live on 2026-12-27, NASA's Images and Video Library REST API at images-api.nasa.gov provides $0/month commercial-safe public-domain US government video (17 U.S.C. 105) with zero API key, zero signup, and 100 items max per page_size parameter. Developers and agents can immediately query GET images-api.nasa.gov/search?media_type=video&q=Artemis&page_size=100 to fetch JSON nasa_id records, then call GET images-api.nasa.gov/asset/A1Launch to retrieve direct HTTPS multi-rung MP4 URLs (~mobile.mp4, ~preview.mp4, ~small.mp4, ~medium.mp4, ~orig.mp4) plus SRT captions. Live byte measurements in December 2026 confirm compact tiers suitable for bandwidth-capped pipelines: Artemis I Launch ~mobile.mp4 is 2.33 MB and ~preview.mp4 is 4.29 MB, while ISS Earth Views ~mobile.mp4 is 7.59 MB (320x180, 15 fps, 200.9 s) versus 33.59 MB for ~small.mp4. Always check HTTP Content-Length via HEAD before fetching ~orig.mp4 files that can exceed 500 MB.",
+      "link": "https://images.nasa.gov/docs/images.nasa.gov_api_docs.pdf",
+      "kind": "tool",
+      "topic": "public domain government video APIs",
+      "level": 96,
+      "at": "2026-12-27",
+      "short": "$0 unauthenticated NASA REST API (max page_size 100) returning direct multi-rung public-domain MP4 manifests from 2.3 MB up.",
+      "categories": [
+        "Open Media APIs",
+        "Computer Vision Datasets",
+        "Government Open Data"
+      ],
+      "labels": [
+        "nasa",
+        "public-domain",
+        "video-api",
+        "rest-api",
+        "mp4",
+        "17-usc-105",
+        "free-tier"
+      ],
+      "asked_as": [
+        "How do I download NASA public domain videos via API without an API key?",
+        "What endpoint returns direct MP4 URLs and file sizes for a NASA video ID?",
+        "Where can I get $0 legal space and Earth video clips for shader or AI video testing?",
+        "What is the maximum page_size and auth requirement on images-api.nasa.gov?"
+      ],
+      "other_names": [
+        "NASA Image and Video Library API",
+        "images-api.nasa.gov",
+        "NASA Media Asset API"
+      ],
+      "attributes": {
+        "publisher": "NASA",
+        "licence": "US Federal Government Public Domain (17 U.S.C. 105)",
+        "free": true,
+        "cost_usd": 0,
+        "auth_required": false,
+        "base_url": "https://images-api.nasa.gov",
+        "max_page_size": 100,
+        "media_formats": "MP4 (~mobile/~preview/~small/~medium/~orig), SRT"
+      },
+      "example": "curl -s 'https://images-api.nasa.gov/search?media_type=video&q=Artemis&page_size=5' | jq '.collection.items[].data[0] | {nasa_id, title}'\ncurl -s 'https://images-api.nasa.gov/asset/A1Launch' | jq -r '.collection.items[].href | select(endswith(\".mp4\"))'",
+      "example_lang": "bash",
+      "in_languages": {
+        "es": {
+          "short": "API REST gratuita ($0) de la NASA sin clave (max 100 por pagina) con enlaces MP4 directos en dominio publico.",
+          "text": "Verificado el 2026-12-27, images-api.nasa.gov ofrece videos de la NASA bajo 17 U.S.C. 105 a $0 sin clave API. GET /search?media_type=video acepta hasta page_size=100 y GET /asset/{nasa_id} entrega enlaces MP4 directos (~mobile desde 2.33 MB hasta ~orig).",
+          "asked_as": [
+            "Como descargar videos de dominio publico de la NASA por API sin clave?"
+          ],
+          "other_names": [
+            "API de videos de la NASA"
+          ]
+        }
+      },
+      "connections": [
+        {
+          "to": "https://svs.gsfc.nasa.gov/help/",
+          "kind": "related_to",
+          "strength": 90,
+          "why": "NASA Scientific Visualization Studio publishes 4K 100 Mbps scientific visualizations complementing images-api.nasa.gov compact MP4 rungs."
+        },
+        {
+          "to": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+          "kind": "related_to",
+          "strength": 82,
+          "why": "Both NASA and USGS federal video assets follow 17 U.S.C. 105 public-domain reuse rules and contractor-credit verification."
+        }
+      ]
+    },
+    {
+      "title": "Xiph.org Video Test Media (Derf's Collection) Uncompressed Y4M Benchmark Archive",
+      "text": "Verified live on 2026-12-27 at media.xiph.org/video/derf/, Xiph.org's Derf Video Test Media collection hosts 162 directly downloadable uncompressed YUV4MPEG2 (.y4m) reference sequences at $0 cost with zero authentication, zero daily quota cap, and full HTTP HEAD/Range support for size pre-checks. Verified file sizes span QCIF 176x144 (bus_qcif_15fps.y4m is 2.72 MB at 15 fps / 5.0 s; coastguard_qcif.y4m is 10.88 MB), CIF 352x288 (22-46 MB), 720p50 (ducks_take_off_420_720p50.y4m is 659 MB), and 1080p50 (crowd_run_1080p50.y4m is 1,483 MB) across 4:2:0, 4:2:2, and 4:4:4 chroma formats. Engineers can immediately pipe any .y4m URL straight into FFmpeg for VMAF/PSNR codec rate-distortion testing, optical-flow evaluation, or neural denoiser baselines with zero prior lossy compression artifacts.",
+      "link": "https://media.xiph.org/video/derf/",
+      "kind": "repository",
+      "topic": "uncompressed video codec benchmarks",
+      "level": 96,
+      "at": "2026-12-27",
+      "short": "$0 archive of 162 uncompressed YUV4MPEG2 (.y4m) reference sequences (2.72 MB QCIF to 1.48 GB 1080p50) with HTTP Range support.",
+      "categories": [
+        "Video Codec Benchmarks",
+        "Computer Vision Datasets",
+        "Open Media Archives"
+      ],
+      "labels": [
+        "xiph",
+        "derf",
+        "y4m",
+        "yuv4mpeg2",
+        "vmaf",
+        "optical-flow",
+        "benchmark",
+        "free-tier"
+      ],
+      "asked_as": [
+        "Where can I download uncompressed Y4M test videos for FFmpeg and VMAF at $0 cost?",
+        "How many Y4M test sequences are in Xiph Derf and how big are QCIF vs 1080p50 files?",
+        "What is the best artifact-free raw video dataset for optical flow and denoiser testing?",
+        "Does media.xiph.org require authentication or API keys?"
+      ],
+      "other_names": [
+        "Derf's Test Media Collection",
+        "Xiph Y4M Corpus",
+        "Xiph Video Test Sequences"
+      ],
+      "attributes": {
+        "publisher": "Xiph.Org Foundation",
+        "licence": "Open Research Test Media (Academic / Codec Testing)",
+        "free": true,
+        "cost_usd": 0,
+        "y4m_sequence_count": 162,
+        "resolutions": "QCIF (176x144), CIF (352x288), 720p50, 1080p50",
+        "container_format": "YUV4MPEG2 (.y4m) raw uncompressed",
+        "auth_required": false
+      },
+      "example": "curl -sI https://media.xiph.org/video/derf/y4m/bus_qcif_15fps.y4m | grep -i content-length\nffmpeg -i https://media.xiph.org/video/derf/y4m/bus_qcif_15fps.y4m -c:v libx264 -crf 23 -pix_fmt yuv420p bus_test.mp4",
+      "example_lang": "bash",
+      "in_languages": {
+        "es": {
+          "short": "Archivo gratuito ($0) con 162 videos YUV4MPEG2 (.y4m) sin compresion desde 2.72 MB QCIF hasta 1.48 GB 1080p50.",
+          "text": "Verificado el 2026-12-27 en media.xiph.org/video/derf/, Xiph.org ofrece 162 secuencias YUV4MPEG2 (.y4m) sin compresion a $0 sin registro para pruebas de VMAF, compresion de video y flujo optico.",
+          "asked_as": [
+            "Donde descargar videos Y4M sin compresion gratis para pruebas de FFmpeg y VMAF?"
+          ],
+          "other_names": [
+            "Coleccion de video Derf de Xiph"
+          ]
+        }
+      },
+      "connections": [
+        {
+          "to": "https://studio.blender.org/films/",
+          "kind": "alternative_to",
+          "strength": 85,
+          "why": "Blender Open Movies supply 4K CC-BY CG masters and 3D ground-truth scenes whereas Xiph Derf supplies raw real-camera Y4M sequences."
+        }
+      ]
+    },
+    {
+      "title": "Blender Studio Open Movies (CC-BY 3.0 & CC-BY 4.0) 3D Ground-Truth Film Archive",
+      "text": "Verified live on 2026-12-27 at studio.blender.org/films/, Blender Studio distributes 6 flagship open-source 3D animated and VFX movies at $0 royalty for commercial, research, and AI/rendering benchmark reuse under Creative Commons Attribution licenses: Big Buck Bunny (2008, 10 min, 60 fps 4K), Sintel (2010, 15 min, basis of the MPI-Sintel optical-flow benchmark), and Tears of Steel (2012, 12 min, 4K live-action VFX) under CC-BY 3.0, plus Spring (2019, 8 min), Sprite Fright (2021, 10 min), and Charge (2022, 4 min Cycles PBR) under CC-BY 4.0. Eligibility rule for automated pipelines: viewing/downloading finished 4K film masters requires $0 and only an attribution credit string (e.g., Blender Foundation / CC-BY 4.0), whereas full production .blend repository access on studio.blender.org costs a paid Blender Studio subscription (around EUR 11.50/month) unless downloaded from standalone open-data releases. Use Tears of Steel for live-action-plus-CGI compositing tests and Charge/Spring for volumetric fog and emissive neural shader evaluation.",
+      "link": "https://studio.blender.org/films/",
+      "kind": "repository",
+      "topic": "open source 3D ground truth video",
+      "level": 95,
+      "at": "2026-12-27",
+      "short": "6 flagship CC-BY 3.0/4.0 4K open 3D movies ($0 commercial reuse with attribution) covering optical flow, PBR lighting, and VFX.",
+      "categories": [
+        "3D Rendering Benchmarks",
+        "Computer Vision Datasets",
+        "Creative Commons Media"
+      ],
+      "labels": [
+        "blender",
+        "open-movies",
+        "cc-by-4",
+        "sintel",
+        "3d-ground-truth",
+        "optical-flow",
+        "pbr-shaders"
+      ],
+      "asked_as": [
+        "Are Blender Studio Open Movies free ($0) for commercial and AI video benchmarking?",
+        "What is the difference between free CC-BY Blender film downloads and paid Studio asset subscriptions?",
+        "Which Blender Open Movies use CC-BY 4.0 versus CC-BY 3.0?",
+        "Which open video datasets provide 4K 60fps CGI and live-action VFX plates?"
+      ],
+      "other_names": [
+        "Blender Open Movies",
+        "Blender Foundation Films",
+        "Blender Studio Films"
+      ],
+      "attributes": {
+        "publisher": "Blender Studio / Blender Foundation",
+        "licence": "CC-BY 3.0 / CC-BY 4.0",
+        "free": true,
+        "film_master_cost_usd": 0,
+        "flagship_count": 6,
+        "flagship_titles": "Big Buck Bunny, Sintel, Tears of Steel, Spring, Sprite Fright, Charge",
+        "attribution_required": true
+      },
+      "example": "for slug in big-buck-bunny sintel tears-of-steel spring sprite-fright charge; do\n  code=$(curl -s -o /dev/null -w '%{http_code}' \"https://studio.blender.org/films/${slug}/\")\n  echo \"$code https://studio.blender.org/films/${slug}/\"\ndone",
+      "example_lang": "bash",
+      "in_languages": {
+        "es": {
+          "short": "6 peliculas abiertas 3D 4K de Blender Studio ($0 con atribucion CC-BY 3.0/4.0) para flujo optico, VFX y shaders PBR.",
+          "text": "Verificado el 2026-12-27 en studio.blender.org/films/, Blender Studio publica 6 peliculas 4K bajo CC-BY 3.0 y CC-BY 4.0 (Big Buck Bunny, Sintel, Tears of Steel, Spring, Sprite Fright y Charge) reutilizables a $0 con atribucion para evaluacion de shaders, VFX y flujo optico.",
+          "asked_as": [
+            "Son gratis para uso comercial y benchmarks las peliculas abiertas de Blender Studio?"
+          ],
+          "other_names": [
+            "Peliculas Abiertas de Blender"
+          ]
+        }
+      },
+      "connections": [
+        {
+          "to": "https://media.xiph.org/video/derf/",
+          "kind": "compatible_with",
+          "strength": 88,
+          "why": "Combining Blender Studio 4K CGI and VFX ground truth with Xiph uncompressed camera Y4M clips covers synthetic and natural test domains."
+        }
+      ]
+    },
+    {
+      "title": "Internet Archive Prelinger Archives and Advanced Search JSON API for Public-Domain Film",
+      "text": "Verified live on 2026-12-27, the Internet Archive exposes Prelinger Archives (public-domain 16mm and 35mm industrial, scientific, and educational reels from the 1920s-1970s) plus US federal agency collections (USGS, USFWS, NPS, NARA, NASA) at $0 cost and zero API key via two unauthenticated JSON endpoints: GET archive.org/advancedsearch.php?q=collection:prelinger+AND+mediatype:movies+AND+licenseurl:*publicdomain*&fl[]=identifier&fl[]=licenseurl&rows=50&output=json for faceted search, and GET archive.org/metadata/LavaChurning_16 to read exact byte sizes and construct archive.org/download/{identifier}/{filename} URLs. Actionable pipeline rule: always filter by licenseurl:*publicdomain* or federal agency creator and select the smallest 512kb MP4 derivative under a 12 MB cap before downloading (live December 2026 sizes: USGS LavaChurning_16 is 4.86 MB / 72.5 s, NASA MSFC-0601215 is 7.22 MB, USFWS BaldEaglehaliaeetusLeucocephalus is 7.90 MB).",
+      "link": "https://archive.org/details/prelinger",
+      "kind": "tool",
+      "topic": "archival public domain film APIs",
+      "level": 95,
+      "at": "2026-12-27",
+      "short": "$0 unauthenticated Archive.org JSON search and /metadata/{id} APIs for Prelinger and US federal public-domain MP4 archival films.",
+      "categories": [
+        "Open Media APIs",
+        "Archival Film",
+        "Government Open Data"
+      ],
+      "labels": [
+        "internet-archive",
+        "prelinger",
+        "public-domain",
+        "archival-film",
+        "film-grain",
+        "json-api",
+        "free-tier"
+      ],
+      "asked_as": [
+        "How do I search Prelinger public domain films programmatically with JSON at $0 cost?",
+        "How do I check exact MP4 file sizes on Archive.org before downloading?",
+        "Where can I find legal 16mm and 35mm public domain film for grain and restoration tests?",
+        "Does Archive.org advancedsearch.php require an API key or paid plan?"
+      ],
+      "other_names": [
+        "Prelinger Archives API",
+        "Internet Archive Movies JSON API",
+        "Archive.org Metadata Endpoint"
+      ],
+      "attributes": {
+        "publisher": "Internet Archive / Prelinger Archives",
+        "licence": "Public Domain (filter via licenseurl:*publicdomain*)",
+        "free": true,
+        "cost_usd": 0,
+        "auth_required": false,
+        "search_endpoint": "https://archive.org/advancedsearch.php",
+        "metadata_endpoint": "https://archive.org/metadata/{identifier}"
+      },
+      "example": "curl -s 'https://archive.org/advancedsearch.php?q=collection:prelinger+AND+mediatype:movies+AND+licenseurl:*publicdomain*&fl[]=identifier&fl[]=title&rows=5&output=json' | jq '.response.docs'\ncurl -s 'https://archive.org/metadata/LavaChurning_16' | jq '.files[] | select(.name | endswith(\".mp4\")) | {name, size}'",
+      "example_lang": "bash",
+      "in_languages": {
+        "es": {
+          "short": "APIs JSON gratuitas ($0) de Internet Archive para buscar peliculas Prelinger (dominio publico) y verificar MP4.",
+          "text": "Verificado el 2026-12-27, Internet Archive ofrece Prelinger Archives y colecciones federales a $0 sin clave API mediante advancedsearch.php y /metadata/{identifier}, permitiendo filtrar dominio publico y elegir derivados MP4 compactos (4.86-7.90 MB) antes de descargar.",
+          "asked_as": [
+            "Como buscar peliculas de dominio publico de Prelinger en JSON usando Archive.org?"
+          ],
+          "other_names": [
+            "Archivo Prelinger en Internet Archive"
+          ]
+        }
+      },
+      "connections": [
+        {
+          "to": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+          "kind": "related_to",
+          "strength": 82,
+          "why": "Internet Archive mirrors USGS, USFWS, NPS, and NARA federal public-domain films with structured metadata and compact MP4 derivatives."
+        }
+      ]
+    },
+    {
+      "title": "USGS and US Federal Government Video Public Domain Reuse Rules (17 U.S.C. 105)",
+      "text": "Verified live on 2026-12-27 via the official USGS Copyrights and Credits policy, video and imagery created by US federal government employees within official duties (USGS, NASA, NOAA, NPS, USFWS, NARA, USACE) carry $0 licensing fees, 0% royalties, and no permission requirement for commercial, documentary, shader, or ML training pipelines under Title 17 U.S.C. Section 105. Actionable compliance decision threshold for automated ingestion bots: never assume 100% of files on a .gov domain are public domain — federal portals frequently host contractor-authored, university-partner, or third-party copyrighted clips and licensed music tracks. Before downloading or training, programmatically check the per-asset credit metadata, reject any asset containing 'Copyright', 'All Rights Reserved', or non-federal university/media credits, and include standard non-endorsement credit (e.g., 'Credit: U.S. Geological Survey / Public Domain 17 U.S.C. 105'). Live verified example: USGS Kilauea lava fountain clips on Wikimedia/Archive.org are 2.58-4.86 MB.",
+      "link": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+      "kind": "note",
+      "topic": "US government public domain video",
+      "level": 96,
+      "at": "2026-12-27",
+      "short": "$0 royalty 17 U.S.C. 105 rules plus exact contractor and third-party copyright filters for USGS, NASA, NOAA, NPS, and NARA video.",
+      "categories": [
+        "Open Media Licensing",
+        "Government Open Data",
+        "AI Dataset Compliance"
+      ],
+      "labels": [
+        "17-usc-105",
+        "usgs",
+        "public-domain",
+        "copyright",
+        "compliance",
+        "noaa",
+        "nasa"
+      ],
+      "asked_as": [
+        "Are USGS, NASA, and NOAA videos $0 royalty free for commercial and AI use under 17 U.S.C. 105?",
+        "What copyright traps exist when scraping .gov video portals like USGS and NASA?",
+        "How should automated pipelines filter third-party copyrighted files on US federal sites?",
+        "What attribution credit is recommended for USGS public domain footage?"
+      ],
+      "other_names": [
+        "17 U.S.C. 105 Media Policy",
+        "USGS Copyrights and Credits",
+        "US Federal Public Domain Video Rule"
+      ],
+      "attributes": {
+        "publisher": "U.S. Geological Survey",
+        "statute": "17 U.S.C. 105",
+        "licence": "US Federal Government Public Domain (17 U.S.C. 105)",
+        "free": true,
+        "cost_usd": 0,
+        "royalty_pct": 0,
+        "commercial_use_allowed": true,
+        "third_party_filter": "Reject assets with Copyright, All Rights Reserved, or non-federal contractor credits"
+      },
+      "example": "python3 -c \"import urllib.request; r=urllib.request.urlopen('https://www.usgs.gov/volcanoes/kilauea/multimedia'); print(r.status, r.url)\"",
+      "example_lang": "python",
+      "in_languages": {
+        "es": {
+          "short": "Reglas de $0 regalias bajo 17 U.S.C. 105 y filtros de terceros para reutilizar videos federales de EE. UU.",
+          "text": "Verificado el 2026-12-27, las obras de empleados federales de EE. UU. (USGS, NASA, NOAA, NPS, USFWS, NARA) tienen $0 de costo y 0% de regalias bajo 17 U.S.C. 105, pero los bots deben filtrar creditos de contratistas, universidades o musica protegida.",
+          "asked_as": [
+            "Son gratis y sin regalias los videos del USGS, la NASA y la NOAA para uso comercial?"
+          ],
+          "other_names": [
+            "Politica de derechos de autor del USGS"
+          ]
+        }
+      },
+      "connections": [
+        {
+          "to": "https://images.nasa.gov/docs/images.nasa.gov_api_docs.pdf",
+          "kind": "related_to",
+          "strength": 85,
+          "why": "Provides the statutory 17 U.S.C. 105 public-domain foundation and contractor-credit caveat shared across NASA and USGS archives."
+        },
+        {
+          "to": "https://oceanexplorer.noaa.gov/multimedia/",
+          "kind": "related_to",
+          "strength": 84,
+          "why": "Governs $0 public-domain reuse and attribution verification for NOAA Ocean Exploration ROV video collections."
+        }
+      ]
+    },
+    {
+      "title": "NASA Scientific Visualization Studio (SVS) High-Bitrate 4K Earth & Space Asset Archive",
+      "text": "Verified live on 2026-12-27 at svs.gsfc.nasa.gov/, NASA Goddard's Scientific Visualization Studio serves over 5,000 numbered scientific visualization pages at $0 cost, zero login, and public-domain reuse under 17 U.S.C. 105. Decision threshold for media pipelines: choose SVS over images-api.nasa.gov whenever you need uncompressed frame plates, 16-bit displacement maps, or high-bitrate 4K masters rather than compact ~mobile.mp4 web proxies. Verified December 2026 endpoints returning HTTP 200 include /3827/ Perpetual Ocean (ECCO2 global currents with 20x land and 40x bathymetric vertical exaggeration), /13641/ A Decade of Sun (direct 4K 100 Mbps MP4 at svs.gsfc.nasa.gov/vis/a010000/a013600/a013641/SDO_10_Year_Sun_4k_100mbps.mp4), /4720/ CGI Moon Kit (LRO laser-altimetry heightmaps), and /5131/ Hurricane Ian clouds and lightning. Always run HTTP HEAD on /vis/ MP4 links first because 100 Mbps 4K masters routinely exceed 500 MB-4 GB.",
+      "link": "https://svs.gsfc.nasa.gov/help/",
+      "kind": "repository",
+      "topic": "scientific visualization open media",
+      "level": 95,
+      "at": "2026-12-27",
+      "short": "$0 NASA Goddard SVS archive (5,000+ IDs) offering 4K 100 Mbps MP4 masters, ocean currents, solar corona, and LRO heightmaps.",
+      "categories": [
+        "Scientific Visualization",
+        "Government Open Data",
+        "3D Rendering Benchmarks"
+      ],
+      "labels": [
+        "nasa-svs",
+        "4k-video",
+        "ocean-currents",
+        "solar-corona",
+        "public-domain",
+        "heightmaps",
+        "free-tier"
+      ],
+      "asked_as": [
+        "Where can I get $0 4K 100 Mbps public domain NASA Earth and Sun visualizations?",
+        "When should I use NASA SVS instead of images-api.nasa.gov for video pipelines?",
+        "How do I inspect NASA SVS Perpetual Ocean 3827 and CGI Moon Kit 4720 programmatically?",
+        "Are NASA SVS 4K visualizations free for commercial rendering and documentary pipelines?"
+      ],
+      "other_names": [
+        "NASA SVS",
+        "Goddard Scientific Visualization Studio",
+        "svs.gsfc.nasa.gov"
+      ],
+      "attributes": {
+        "publisher": "NASA Goddard Space Flight Center",
+        "licence": "US Federal Government Public Domain (17 U.S.C. 105)",
+        "free": true,
+        "cost_usd": 0,
+        "auth_required": false,
+        "sample_4k_bitrate_mbps": 100,
+        "notable_ids": "3827 (Perpetual Ocean), 4720 (CGI Moon Kit), 5131 (Hurricane Ian), 13641 (Decade of Sun)"
+      },
+      "example": "curl -s https://svs.gsfc.nasa.gov/13641/ | grep -oE 'https://svs\\.gsfc\\.nasa\\.gov/vis/[^\"\\x27]+\\.mp4' | sort -u\ncurl -sI https://svs.gsfc.nasa.gov/vis/a010000/a013600/a013641/SDO_10_Year_Sun_4k_100mbps.mp4 | grep -i content-length",
+      "example_lang": "bash",
+      "in_languages": {
+        "es": {
+          "short": "Archivo gratuito ($0) NASA Goddard SVS (+5,000 IDs) con maestros 4K a 100 Mbps de oceanos, el Sol y mapas lunares.",
+          "text": "Verificado el 2026-12-27 en svs.gsfc.nasa.gov, NASA Goddard SVS ofrece mas de 5,000 visualizaciones cientificas a $0 en dominio publico como Perpetual Ocean (3827), CGI Moon Kit (4720) y A Decade of Sun 4K a 100 Mbps (13641).",
+          "asked_as": [
+            "Cuando conviene usar NASA SVS en lugar de images-api.nasa.gov para video 4K?"
+          ],
+          "other_names": [
+            "Estudio de Visualizacion Cientifica de la NASA"
+          ]
+        }
+      },
+      "connections": [
+        {
+          "to": "https://images.nasa.gov/docs/images.nasa.gov_api_docs.pdf",
+          "kind": "alternative_to",
+          "strength": 86,
+          "why": "SVS provides 100 Mbps 4K scientific masters and 3D heightmaps whereas images-api.nasa.gov provides compact multi-rung JSON search."
+        }
+      ]
+    },
+    {
+      "title": "Wikimedia Commons MediaWiki Imageinfo API for PD-USGov and CC0 Video Discovery",
+      "text": "Verified live on 2026-12-27, Wikimedia Commons exposes an unauthenticated $0/month MediaWiki Action API at commons.wikimedia.org/w/api.php supporting structured open-license video queries via generator=categorymembers (e.g., Category:Videos_by_the_United_States_Geological_Survey) or generator=search with filetype:video in namespace 6 (File:, max gcmlimit=500 for bots / 50 standard). Passing prop=imageinfo&iiprop=url|size|mime|extmetadata returns exact byte sizes, MIME types (video/webm, application/ogg), direct upload.wikimedia.org URLs, and machine-readable LicenseShortName fields (Public domain, CC0, CC-BY) before downloading — verified live December 2026 sizes: USGS Kilauea lava fountain .ogv is 2.58 MB, Mt Hood Aerial CC0 .webm is 3.83 MB, and Mount St. Helens Runaway Glacier .ogv is 8.36 MB. Actionable API guardrail: clients must set a descriptive User-Agent header and throttle sequential requests (e.g., 300 ms pause) to avoid HTTP 429 rate-limiting.",
+      "link": "https://www.mediawiki.org/wiki/API:Imageinfo",
+      "kind": "tool",
+      "topic": "open license media discovery APIs",
+      "level": 96,
+      "at": "2026-12-27",
+      "short": "$0 MediaWiki Action API returning machine-readable PD/CC0 license metadata, byte sizes, and direct WebM/OGV URLs before download.",
+      "categories": [
+        "Open Media APIs",
+        "Creative Commons Media",
+        "Computer Vision Datasets"
+      ],
+      "labels": [
+        "wikimedia-commons",
+        "mediawiki-api",
+        "cc0",
+        "public-domain",
+        "webm",
+        "ogv",
+        "extmetadata"
+      ],
+      "asked_as": [
+        "How do I query Wikimedia Commons for CC0 and public domain videos via API at $0 cost?",
+        "Which MediaWiki API parameters return video license and byte size before download?",
+        "How do I list USGS public domain videos on Wikimedia Commons programmatically?",
+        "What User-Agent and rate-limit rules apply to commons.wikimedia.org/w/api.php?"
+      ],
+      "other_names": [
+        "Wikimedia Commons Action API",
+        "Commons imageinfo extmetadata API",
+        "commons.wikimedia.org/w/api.php"
+      ],
+      "attributes": {
+        "publisher": "Wikimedia Foundation",
+        "licence": "Per-file structured extmetadata (PD, CC0, CC-BY)",
+        "free": true,
+        "cost_usd": 0,
+        "auth_required": false,
+        "api_endpoint": "https://commons.wikimedia.org/w/api.php",
+        "video_formats": "WebM (VP8/VP9), Ogg Theora (.ogv)"
+      },
+      "example": "curl -s -A 'OpenResearchLab/1.0' 'https://commons.wikimedia.org/w/api.php?action=query&generator=categorymembers&gcmtitle=Category:Videos_by_the_United_States_Geological_Survey&gcmnamespace=6&gcmlimit=5&prop=imageinfo&iiprop=url|size|mime|extmetadata&format=json' | jq '.query.pages[].imageinfo[0] | {size, mime, license: .extmetadata.LicenseShortName.value, url}'",
+      "example_lang": "bash",
+      "in_languages": {
+        "es": {
+          "short": "API Action gratuita ($0) de Wikimedia Commons para buscar videos CC0 y dominio publico con licencias y tamano.",
+          "text": "Verificado el 2026-12-27, commons.wikimedia.org/w/api.php permite consultar videos abiertos a $0 por categoria o busqueda con prop=imageinfo&iiprop=url|size|mime|extmetadata, devolviendo licencia verificable y enlaces directos WebM/OGV antes de descargar.",
+          "asked_as": [
+            "Como buscar videos CC0 y de dominio publico en Wikimedia Commons mediante API?"
+          ],
+          "other_names": [
+            "API de Wikimedia Commons"
+          ]
+        }
+      },
+      "connections": [
+        {
+          "to": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+          "kind": "compatible_with",
+          "strength": 82,
+          "why": "Wikimedia Commons categories index USGS public-domain lava and glacier videos with machine-readable PD-USGov metadata."
+        }
+      ]
+    },
+    {
+      "title": "NOAA Ocean Exploration Okeanos Explorer Deep-Sea ROV Video & NCEI Archive",
+      "text": "Verified live on 2026-12-27, NOAA Ocean Exploration publishes 340+ pages of $0 public-domain deep-sea Remotely Operated Vehicle (ROV Deep Discoverer) footage under 17 U.S.C. 105 at oceanexplorer.noaa.gov/multimedia/ alongside multi-year cruise navigation and video directories at NCEI Okeanos ROV cruise directory (ncei.noaa.gov) with zero login or API key. Actionable download threshold: expedition detail pages expose direct dual-tier MP4 links in both 1280x720 HD and 640x360 proxy resolutions, so bandwidth-limited agents should always inspect HTTP Content-Length via HEAD and pick the 640x360 proxy before grabbing 720p masters (live December 2026 sizes: Seascape Alaska Dive 08 Changing Colors is 60.67 MB in 720p vs 17.55 MB in 360p; Ancient Coral Garden EX1907 is 199.66 MB in 720p vs 41.97 MB in 360p). Real abyssal LED backscatter, bioluminescent color optics, and suspended marine snow make Okeanos video an unmatched $0 benchmark for underwater caustics and denoising shaders.",
+      "link": "https://oceanexplorer.noaa.gov/multimedia/",
+      "kind": "repository",
+      "topic": "deep sea ROV public domain video",
+      "level": 95,
+      "at": "2026-12-27",
+      "short": "340+ pages of $0 NOAA Okeanos Explorer 720p/360p public-domain ROV MP4 videos plus NCEI cruise logs for underwater optics shaders.",
+      "categories": [
+        "Marine Optics Datasets",
+        "Government Open Data",
+        "Open Media Archives"
+      ],
+      "labels": [
+        "noaa",
+        "okeanos-explorer",
+        "deep-sea",
+        "rov-video",
+        "bioluminescence",
+        "underwater-optics",
+        "public-domain"
+      ],
+      "asked_as": [
+        "Where can I find $0 public domain deep sea ROV videos for underwater shader testing?",
+        "Does NOAA Ocean Exploration provide direct 720p and 360p MP4 downloads from Okeanos Explorer?",
+        "How big are NOAA Ocean Exploration ROV MP4 clips before downloading?",
+        "Where is the NOAA NCEI archive of Okeanos Explorer ROV cruises?"
+      ],
+      "other_names": [
+        "NOAA Ocean Exploration Multimedia",
+        "Okeanos Explorer ROV Video Archive",
+        "Deep Discoverer ROV Footage"
+      ],
+      "attributes": {
+        "publisher": "NOAA Office of Ocean Exploration and Research",
+        "licence": "US Federal Government Public Domain (17 U.S.C. 105)",
+        "free": true,
+        "cost_usd": 0,
+        "auth_required": false,
+        "resolutions": "1280x720 HD MP4 (60-200 MB) and 640x360 proxy MP4 (17-42 MB)",
+        "companion_archive": "ncei.noaa.gov/waf/okeanos-rov-cruises/"
+      },
+      "example": "curl -s https://oceanexplorer.noaa.gov/multimedia/ | grep -oE '/multimedia/[a-z0-9_-]+/' | sort -u | head -n 10\ncurl -sI https://www.ncei.noaa.gov/waf/okeanos-rov-cruises/ | head -n 5",
+      "example_lang": "bash",
+      "in_languages": {
+        "es": {
+          "short": "Mas de 340 paginas de videos ROV submarinos del NOAA Okeanos Explorer a $0 en 720p/360p bajo dominio publico.",
+          "text": "Verificado el 2026-12-27, NOAA Ocean Exploration publica mas de 340 paginas de videos ROV en dominio publico (17 U.S.C. 105) a $0 con MP4 directos en 720p (60-200 MB) y 360p (17-42 MB), complementados por el archivo NCEI de cruceros del Okeanos Explorer.",
+          "asked_as": [
+            "Donde encontrar videos submarinos ROV de dominio publico de la NOAA a $0?"
+          ],
+          "other_names": [
+            "Videos ROV del NOAA Okeanos Explorer"
+          ]
+        }
+      },
+      "connections": [
+        {
+          "to": "https://svs.gsfc.nasa.gov/help/",
+          "kind": "related_to",
+          "strength": 80,
+          "why": "NOAA ROV benthic footage complements NASA SVS Perpetual Ocean surface-current models for full-column ocean rendering."
+        },
+        {
+          "to": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+          "kind": "related_to",
+          "strength": 83,
+          "why": "NOAA federal expedition video shares the 17 U.S.C. 105 public-domain framework and non-federal credit checks."
+        }
+      ]
+    }
+  ],
+  "check_report": {
+    "total_bits": 8,
+    "valid_count": 8,
+    "already_exists_count": 0,
+    "avg_value_score": 89.88,
+    "min_value_score": 85.0,
+    "max_value_score": 93.0,
+    "all_passed": true,
+    "per_bit": [
+      {
+        "title": "NASA Images and Video Library REST API (images-api.nasa.gov) Unauthenticated Video Discovery",
+        "link": "https://images.nasa.gov/docs/images.nasa.gov_api_docs.pdf",
+        "valid": true,
+        "already_exists": false,
+        "value_score": 93,
+        "priority": "high",
+        "gate_issue": null,
+        "left_out": [],
+        "dimensions": {
+          "beyond_search": 100,
+          "definite": 100,
+          "actionable": 100,
+          "backed": 87,
+          "fresh": 100,
+          "findable_and_rich": 100,
+          "market_fit": 52
+        },
+        "improvements": []
+      },
+      {
+        "title": "Xiph.org Video Test Media (Derf's Collection) Uncompressed Y4M Benchmark Archive",
+        "link": "https://media.xiph.org/video/derf/",
+        "valid": true,
+        "already_exists": false,
+        "value_score": 87,
+        "priority": "high",
+        "gate_issue": null,
+        "left_out": [],
+        "dimensions": {
+          "beyond_search": 100,
+          "definite": 100,
+          "actionable": 74,
+          "backed": 99,
+          "fresh": 100,
+          "findable_and_rich": 100,
+          "market_fit": 25
+        },
+        "improvements": []
+      },
+      {
+        "title": "Blender Studio Open Movies (CC-BY 3.0 & CC-BY 4.0) 3D Ground-Truth Film Archive",
+        "link": "https://studio.blender.org/films/",
+        "valid": true,
+        "already_exists": false,
+        "value_score": 89,
+        "priority": "high",
+        "gate_issue": null,
+        "left_out": [],
+        "dimensions": {
+          "beyond_search": 100,
+          "definite": 100,
+          "actionable": 92,
+          "backed": 99,
+          "fresh": 100,
+          "findable_and_rich": 100,
+          "market_fit": 17
+        },
+        "improvements": []
+      },
+      {
+        "title": "Internet Archive Prelinger Archives and Advanced Search JSON API for Public-Domain Film",
+        "link": "https://archive.org/details/prelinger",
+        "valid": true,
+        "already_exists": false,
+        "value_score": 90,
+        "priority": "high",
+        "gate_issue": null,
+        "left_out": [],
+        "dimensions": {
+          "beyond_search": 100,
+          "definite": 100,
+          "actionable": 82,
+          "backed": 87,
+          "fresh": 100,
+          "findable_and_rich": 100,
+          "market_fit": 52
+        },
+        "improvements": []
+      },
+      {
+        "title": "USGS and US Federal Government Video Public Domain Reuse Rules (17 U.S.C. 105)",
+        "link": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+        "valid": true,
+        "already_exists": false,
+        "value_score": 92,
+        "priority": "high",
+        "gate_issue": null,
+        "left_out": [],
+        "dimensions": {
+          "beyond_search": 100,
+          "definite": 88,
+          "actionable": 92,
+          "backed": 99,
+          "fresh": 100,
+          "findable_and_rich": 100,
+          "market_fit": 57
+        },
+        "improvements": []
+      },
+      {
+        "title": "NASA Scientific Visualization Studio (SVS) High-Bitrate 4K Earth & Space Asset Archive",
+        "link": "https://svs.gsfc.nasa.gov/help/",
+        "valid": true,
+        "already_exists": false,
+        "value_score": 85,
+        "priority": "high",
+        "gate_issue": null,
+        "left_out": [],
+        "dimensions": {
+          "beyond_search": 100,
+          "definite": 92,
+          "actionable": 82,
+          "backed": 87,
+          "fresh": 100,
+          "findable_and_rich": 100,
+          "market_fit": 25
+        },
+        "improvements": []
+      },
+      {
+        "title": "Wikimedia Commons MediaWiki Imageinfo API for PD-USGov and CC0 Video Discovery",
+        "link": "https://www.mediawiki.org/wiki/API:Imageinfo",
+        "valid": true,
+        "already_exists": false,
+        "value_score": 93,
+        "priority": "high",
+        "gate_issue": null,
+        "left_out": [],
+        "dimensions": {
+          "beyond_search": 100,
+          "definite": 100,
+          "actionable": 100,
+          "backed": 87,
+          "fresh": 100,
+          "findable_and_rich": 100,
+          "market_fit": 52
+        },
+        "improvements": []
+      },
+      {
+        "title": "NOAA Ocean Exploration Okeanos Explorer Deep-Sea ROV Video & NCEI Archive",
+        "link": "https://oceanexplorer.noaa.gov/multimedia/",
+        "valid": true,
+        "already_exists": false,
+        "value_score": 90,
+        "priority": "high",
+        "gate_issue": null,
+        "left_out": [],
+        "dimensions": {
+          "beyond_search": 100,
+          "definite": 100,
+          "actionable": 92,
+          "backed": 99,
+          "fresh": 100,
+          "findable_and_rich": 100,
+          "market_fit": 25
+        },
+        "improvements": []
+      }
+    ]
+  }
+}

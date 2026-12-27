@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Perpetual Ocean · article-to-story Storyboard</title>
+<style>
+:root{--bg:#0d1017;--panel:#161b24;--panel2:#10141c;--rule:#2d3646;--ink:#faf5e9;--soft:#aab6c8;--cta:#ffbe73;--mint:#7ce8d5;--red:#f28482;--mono:Menlo,Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{width:min(1440px,95%);margin:auto;padding:22px 6px 54px}
+a{color:var(--cta);text-underline-offset:4px}a:hover{color:#fff}
+button,.btn{border:1px solid var(--rule);background:var(--panel);color:var(--ink);padding:8px 14px;border-radius:7px;font:13.5px/1.3 inherit;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+button:hover,.btn:hover{border-color:var(--cta)}
+button[aria-pressed=true],.btn.primary{background:var(--cta);color:#1f1308;border-color:var(--cta);font-weight:650}
+header,.row,.chips,.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.row{justify-content:space-between}
+header{border-top:2px solid var(--rule);padding:12px 0 18px;margin-bottom:8px}
+.brand{font:750 13px -apple-system,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.brand:before{content:'';display:inline-block;width:11px;height:11px;transform:rotate(45deg);background:var(--cta);margin-right:12px}
+.mono,.tag{font:11.5px/1.4 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--soft)}
+.badge{padding:3px 9px;border-radius:999px;font:11.5px var(--mono);border:1px solid var(--rule);background:var(--panel2)}
+.badge.ok{border-color:#2d6e5e;color:var(--mint);background:#102520}
+h1,h2,h3{margin:0;font-family:Georgia,serif;font-weight:400}
+h1{font-size:clamp(34px,4.6vw,64px);letter-spacing:-.04em;line-height:1.06;margin-bottom:8px}
+h2{font-size:clamp(24px,2.8vw,38px);letter-spacing:-.03em}
+.subtitle{color:var(--soft);font-size:17px;max-width:74ch;margin-bottom:18px}
+.hooks{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0 22px}
+.hook{text-align:left;padding:15px;border-radius:10px;background:var(--panel);border:1px solid var(--rule);display:block}
+.hook[aria-pressed=true]{background:#2b1f16;border-color:var(--cta);color:var(--ink)}
+.hook small{display:block;font:11px var(--mono);color:var(--mint);margin-bottom:6px;text-transform:uppercase}
+.hook strong{display:block;font:600 15px Georgia,serif;margin-bottom:6px}
+.hook p{margin:0;font-size:13.5px;color:#d6dde8}
+.stage{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(320px,1fr);gap:18px;align-items:start}
+.viewport{background:#080b11;border:1px solid var(--rule);border-radius:11px;overflow:hidden}
+.viewport img{display:block;width:100%;aspect-ratio:16/9;background:#0a0f17}
+.scrubber{display:flex;gap:5px;overflow-x:auto;padding:10px;background:#0f141e;border-top:1px solid var(--rule)}
+.scrubber button{flex:0 0 112px;display:block;padding:4px;text-align:left;font:11px var(--mono);border-radius:6px}
+.scrubber img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:4px;margin-bottom:4px}
+aside,.card{background:var(--panel);border:1px solid var(--rule);border-radius:11px;padding:18px}
+#shotTitle{font-size:28px;margin:8px 0 10px;line-height:1.15}
+#narrationBox{border-left:3px solid var(--cta);padding:2px 0 2px 14px;font:19px/1.45 Georgia,serif;color:var(--ink);margin:12px 0}
+.meta-list{display:grid;gap:8px;margin:12px 0;font-size:13.5px;color:#cfd8e6}
+.meta-list b{color:var(--mint);font:11px var(--mono);text-transform:uppercase;display:block}
+textarea{width:100%;min-height:76px;background:var(--panel2);color:var(--ink);border:1px solid var(--rule);border-radius:7px;padding:10px;font:14px/1.45 inherit;margin-top:6px}
+section.band{margin-top:28px;padding-top:24px;border-top:1px solid var(--rule)}
+.grid-shots{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+.shot-card{background:var(--panel);border:1px solid var(--rule);border-radius:10px;overflow:hidden;cursor:pointer}
+.shot-card.active{border-color:var(--cta)}
+.shot-card img{width:100%;display:block;aspect-ratio:16/9}
+.shot-card .body{padding:13px}
+.shot-card h3{font-size:18px;margin:4px 0 6px}
+.shot-card p{margin:0 0 7px;font-size:13.5px;color:#c3cddc}
+.claims-table{width:100%;border-collapse:collapse;margin-top:14px;font-size:13.5px}
+.claims-table th,.claims-table td{border-bottom:1px solid var(--rule);padding:10px 8px;text-align:left;vertical-align:top}
+.claims-table th{font:11.5px var(--mono);text-transform:uppercase;color:var(--soft)}
+.curve-wrap{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:14px;margin-top:14px}
+footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--rule);color:var(--soft);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media(max-width:960px){.stage,.hooks,.grid-shots{grid-template-columns:1fr}}
+@media print{body{background:#fff;color:#111}.hooks,.actions,.scrubber,textarea{display:none}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <span class="brand">Teleion Story Harnesses · article-to-story</span>
+  <div class="actions">
+    <a class="btn" href="story.json">story.json</a>
+    <a class="btn" href="shot-list.csv">shot-list.csv</a>
+    <a class="btn" href="narration.md">narration.md</a>
+    <a class="btn" href="captions.en.srt">captions.en.srt</a>
+    <a class="btn" href="provenance.json">provenance.json</a>
+    <button onclick="window.print()">Print Board</button>
+  </div>
+</header>
+
+<div class="row" style="align-items:flex-end">
+  <div>
+    <h1 id="storyTitle"></h1>
+    <p class="subtitle" id="storySub"></p>
+  </div>
+  <div class="chips" id="topBadges"></div>
+</div>
+
+<section>
+  <div class="row"><span class="tag">3 Hook Variants (Click to preview opening lead)</span><span class="mono" id="hookInfo"></span></div>
+  <div class="hooks" id="hookGrid"></div>
+</section>
+
+<section class="stage">
+  <div class="viewport">
+    <img id="mainFrame" alt="Storyboard shot frame">
+    <div class="scrubber" id="scrubber"></div>
+  </div>
+  <aside>
+    <div class="row"><span class="tag" id="shotCounter"></span><span class="mono" id="shotTime"></span></div>
+    <h2 id="shotTitle"></h2>
+    <div id="narrationBox"></div>
+    <div class="meta-list" id="shotMeta"></div>
+    <div class="row" style="margin-top:14px">
+      <button id="prevBtn">← Prev</button>
+      <button id="playBtn">▶ Auto-Step</button>
+      <button id="nextBtn">Next →</button>
+    </div>
+    <div style="margin-top:14px">
+      <label class="tag" for="shotNote">Director / Edit Note</label>
+      <textarea id="shotNote" placeholder="Timing, B-roll swap, or mix note..."></textarea>
+    </div>
+    <div class="actions" style="margin-top:8px">
+      <button id="exportNotes">Export Notes JSON</button>
+      <span class="mono" id="noteStatus" style="color:var(--mint)"></span>
+    </div>
+  </aside>
+</section>
+
+<section class="band">
+  <div class="row"><h2>Narrative Arc & Tension Curve</h2><span class="tag" id="arcStats"></span></div>
+  <div class="curve-wrap" id="curveWrap"></div>
+</section>
+
+<section class="band">
+  <div class="row"><h2>Complete Shot Board</h2><span class="tag">Click any plate to inspect</span></div>
+  <div class="grid-shots" id="shotGrid"></div>
+</section>
+
+<section class="band">
+  <div class="row"><h2>Verified Source Provenance & Claims</h2><span class="badge ok" id="provBadge"></span></div>
+  <p class="subtitle" id="provMeta" style="margin-top:8px;font-size:13.5px"></p>
+  <table class="claims-table">
+    <thead><tr><th>ID</th><th>Category</th><th>Verified Claim</th><th>Source Anchor & Offset</th><th>Status</th></tr></thead>
+    <tbody id="claimsBody"></tbody>
+  </table>
+</section>
+
+<footer>
+  <span id="footLeft"></span>
+  <span id="footRight" class="mono"></span>
+</footer>
+</main>
+<script>
+const STORY = {"harness": "article-to-story", "story_id": "article-perpetual-ocean", "title": "Perpetual Ocean", "subtitle": "Verified Documentary Storyboard · 8 Source-Anchored Claims", "logline": "Visualizations by: Greg Shirah View full credits", "source_title": "Perpetual Ocean", "generated_at": "2026-12-27T18:31:25Z", "total_duration_s": 62.0, "hooks": [{"variant_id": "H-01", "strategy": "contrarian_metric", "title": "Anchor With The Hard Figure", "spoken_line": "This visualization shows ocean surface currents around the world during the period from June 2005 through December 2007.", "visual_opener": "Split-screen comparison with animated data counter locking onto the headline figure.", "duration_s": 8.0, "claim_ids": ["C-01"]}, {"variant_id": "H-02", "strategy": "curiosity_gap", "title": "Withhold Then Reveal", "spoken_line": "Look closely at Perpetual Ocean. The visualization does not include a narration or annotations; the goal was to use ocean flow data to create a...", "visual_opener": "Hold on an unlabeled detail for two seconds before pulling back to reveal full scale.", "duration_s": 10.9, "claim_ids": ["C-01", "C-02"]}, {"variant_id": "H-03", "strategy": "visual_immersion", "title": "Drop Straight Into The Frame", "spoken_line": "Picture the scene from above before a single chart appears: This visualization was produced using model output from the joint MIT/JPL project: Estimating the Circulation and...", "visual_opener": "Slow, uninterrupted establishing push-in with ambient room tone before voice enters.", "duration_s": 11.4, "claim_ids": ["C-03"]}], "beats": [{"beat_id": "B-01", "phase": "hook", "title": "The Signal in the Data", "summary": "This visualization shows ocean surface currents around the world during the period from June 2005 through December 2007.", "target_duration_s": 6.0, "tension_score": 0.78, "claim_ids": ["C-01"]}, {"beat_id": "B-02", "phase": "setup", "title": "Scale & Geographic Context", "summary": "The visualization does not include a narration or annotations; the goal was to use ocean flow data to create a simple, visceral experie", "target_duration_s": 6.0, "tension_score": 0.45, "claim_ids": ["C-02"]}, {"beat_id": "B-03", "phase": "escalation", "title": "Measured Trajectory", "summary": "This visualization was produced using model output from the joint MIT/JPL project: Estimating the Circulation and Climate of the Ocean,", "target_duration_s": 6.0, "tension_score": 0.68, "claim_ids": ["C-03", "C-04"]}, {"beat_id": "B-04", "phase": "pivot", "title": "Drivers Beneath the Trend", "summary": "ECCO2 provides ocean flows at all depths, but only surface flows are used in this visualization.", "target_duration_s": 6.0, "tension_score": 0.84, "claim_ids": ["C-04"]}, {"beat_id": "B-05", "phase": "proof", "title": "Verified Record & Voices", "summary": "The dark patterns under the ocean represent the undersea bathymetry.", "target_duration_s": 6.0, "tension_score": 0.92, "claim_ids": ["C-05", "C-06"]}, {"beat_id": "B-06", "phase": "resolution", "title": "What the Evidence Means", "summary": "Topographic land exaggeration is 20x and bathymetric exaggeration is 40x.", "target_duration_s": 6.0, "tension_score": 0.62, "claim_ids": ["C-06"]}], "claims": [{"claim_id": "C-01", "text": "This visualization shows ocean surface currents around the world during the period from June 2005 through December 2007.", "category": "metric", "anchor": {"source_id": "perpetual-ocean", "locator": "Paragraph 2", "quote_excerpt": "This visualization shows ocean surface currents around the world during the period from June 2005 through December 2007.", "char_start": 50, "char_end": 170, "url": "https://svs.gsfc.nasa.gov/3827/"}, "numeric_values": ["2005", "2007"], "date_mentions": ["June 2005", "December 2007"], "verified": true}, {"claim_id": "C-02", "text": "The visualization does not include a narration or annotations; the goal was to use ocean flow data to create a simple, visceral experience.", "category": "fact", "anchor": {"source_id": "perpetual-ocean", "locator": "Paragraph 2", "quote_excerpt": "The visualization does not include a narration or annotations; the goal was to use ocean flow data to create a simple, visceral experience.", "char_start": 171, "char_end": 310, "url": "https://svs.gsfc.nasa.gov/3827/"}, "numeric_values": [], "date_mentions": [], "verified": true}, {"claim_id": "C-03", "text": "This visualization was produced using model output from the joint MIT/JPL project: Estimating the Circulation and Climate of the Ocean, Phase II or ECCO2.", "category": "fact", "anchor": {"source_id": "perpetual-ocean", "locator": "Paragraph 3", "quote_excerpt": "This visualization was produced using model output from the joint MIT/JPL project: Estimating the Circulation and Climate of the Ocean, Phase II or ECCO2.", "char_start": 312, "char_end": 466, "url": "https://svs.gsfc.nasa.gov/3827/"}, "numeric_values": [], "date_mentions": [], "verified": true}, {"claim_id": "C-04", "text": "ECCO2 provides ocean flows at all depths, but only surface flows are used in this visualization.", "category": "fact", "anchor": {"source_id": "perpetual-ocean", "locator": "Paragraph 3", "quote_excerpt": "ECCO2 provides ocean flows at all depths, but only surface flows are used in this visualization.", "char_start": 725, "char_end": 821, "url": "https://svs.gsfc.nasa.gov/3827/"}, "numeric_values": [], "date_mentions": [], "verified": true}, {"claim_id": "C-05", "text": "The dark patterns under the ocean represent the undersea bathymetry.", "category": "fact", "anchor": {"source_id": "perpetual-ocean", "locator": "Paragraph 3", "quote_excerpt": "The dark patterns under the ocean represent the undersea bathymetry.", "char_start": 822, "char_end": 890, "url": "https://svs.gsfc.nasa.gov/3827/"}, "numeric_values": [], "date_mentions": [], "verified": true}, {"claim_id": "C-06", "text": "Topographic land exaggeration is 20x and bathymetric exaggeration is 40x.", "category": "fact", "anchor": {"source_id": "perpetual-ocean", "locator": "Paragraph 3", "quote_excerpt": "Topographic land exaggeration is 20x and bathymetric exaggeration is 40x.", "char_start": 891, "char_end": 964, "url": "https://svs.gsfc.nasa.gov/3827/"}, "numeric_values": [], "date_mentions": [], "verified": true}, {"claim_id": "C-07", "text": "This visualization was shown at the SIGGRAPH Asia 2012 Computer Animation Festival.", "category": "metric", "anchor": {"source_id": "perpetual-ocean", "locator": "Paragraph 4", "quote_excerpt": "This visualization was shown at the SIGGRAPH Asia 2012 Computer Animation Festival.", "char_start": 966, "char_end": 1049, "url": "https://svs.gsfc.nasa.gov/3827/"}, "numeric_values": ["2012"], "date_mentions": ["2012"], "verified": true}, {"claim_id": "C-08", "text": "This page was originally published on the NASA Scientific Visualization Studio website as visualization ID #3827.", "category": "metric", "anchor": {"source_id": "perpetual-ocean", "locator": "Paragraph 8", "quote_excerpt": "This page was originally published on the NASA Scientific Visualization Studio website as visualization ID #3827.", "char_start": 1229, "char_end": 1342, "url": "https://svs.gsfc.nasa.gov/3827/"}, "numeric_values": ["3827"], "date_mentions": [], "verified": true}], "shots": [{"shot_number": 1, "beat_id": "B-01", "label": "Opening Hook", "in_s": 0.0, "out_s": 8.5, "duration_s": 8.5, "camera_move": "Slow aerial push-in", "visual_treatment": "Full-bleed opening visual with crisp headline counter", "action": "Split-screen comparison with animated data counter locking onto the headline figure.", "narration": "This visualization shows ocean surface currents around the world during the period from June 2005 through December 2007.", "sound_cues": ["Music: low documentary pulse enters (-18 dB)", "SFX: soft data-lock click"], "lower_third": {"line1": "Perpetual Ocean", "line2": "Opening Hook · Paragraph 2", "date_label": "June 2005", "source_credit": "NASA Goddard Space Flight Center Scientific Visualization Studio", "style": "documentary"}, "asset_ref": "A-01", "frame_svg": "frames/shot-01.svg", "claim_ids": ["C-01"], "metadata": {"headline_metric": "2005"}}, {"shot_number": 2, "beat_id": "B-02", "label": "Baseline Context", "in_s": 8.5, "out_s": 19.1, "duration_s": 10.6, "camera_move": "Pull-back reveal", "visual_treatment": "Annotated map/context card anchoring geographic scale", "action": "Establish primary context from Paragraph 2.", "narration": "The visualization does not include a narration or annotations; the goal was to use ocean flow data to create a simple, visceral experience.", "sound_cues": ["Ambience: subtle wind / field tone (-26 dB)"], "lower_third": {"line1": "Perpetual Ocean", "line2": "Baseline Context · Paragraph 2", "date_label": "2011-08-15", "source_credit": "NASA Goddard Space Flight Center Scientific Visualization Studio", "style": "documentary"}, "asset_ref": "A-02", "frame_svg": "frames/shot-02.svg", "claim_ids": ["C-02"], "metadata": {"headline_metric": "FACT"}}, {"shot_number": 3, "beat_id": "B-03", "label": "Historical Benchmark", "in_s": 19.1, "out_s": 30.1, "duration_s": 11.0, "camera_move": "Side-by-side comparison wipe", "visual_treatment": "Before/after divider sweep marking verified baseline dates", "action": "Wipe between earliest and latest observations cited in Paragraph 3.", "narration": "This visualization was produced using model output from the joint MIT/JPL project: Estimating the Circulation and Climate of the Ocean, Phase II or ECCO2.", "sound_cues": ["SFX: clean vertical wipe whoosh", "Music: rhythmic pulse tightens"], "lower_third": {"line1": "Perpetual Ocean", "line2": "Historical Benchmark · Paragraph 3", "date_label": "2011-08-15", "source_credit": "NASA Goddard Space Flight Center Scientific Visualization Studio", "style": "documentary"}, "asset_ref": "A-03", "frame_svg": "frames/shot-03.svg", "claim_ids": ["C-03"], "metadata": {"headline_metric": "FACT"}}, {"shot_number": 4, "beat_id": "B-03", "label": "Quantified Shift", "in_s": 30.1, "out_s": 37.8, "duration_s": 7.7, "camera_move": "Macro chart zoom", "visual_treatment": "Animated numeric callout locking onto measured figure", "action": "Zoom onto primary measurement from Paragraph 3.", "narration": "ECCO2 provides ocean flows at all depths, but only surface flows are used in this visualization.", "sound_cues": ["SFX: crisp telemetry tick on key number"], "lower_third": null, "asset_ref": "A-04", "frame_svg": "frames/shot-04.svg", "claim_ids": ["C-04"], "metadata": {"headline_metric": "FACT"}}, {"shot_number": 5, "beat_id": "B-04", "label": "Systemic Driver", "in_s": 37.8, "out_s": 43.0, "duration_s": 5.2, "camera_move": "Annotated overlay pan", "visual_treatment": "Layered diagram linking cause to observed change", "action": "Highlight underlying mechanism reported in Paragraph 3.", "narration": "The dark patterns under the ocean represent the undersea bathymetry.", "sound_cues": ["Music: strings swell slowly beneath narration"], "lower_third": {"line1": "Perpetual Ocean", "line2": "Systemic Driver · Paragraph 3", "date_label": "2011-08-15", "source_credit": "NASA Goddard Space Flight Center Scientific Visualization Studio", "style": "documentary"}, "asset_ref": "A-05", "frame_svg": "frames/shot-05.svg", "claim_ids": ["C-05"], "metadata": {"headline_metric": "FACT"}}, {"shot_number": 6, "beat_id": "B-05", "label": "Primary Evidence", "in_s": 43.0, "out_s": 48.2, "duration_s": 5.2, "camera_move": "Measured push-in", "visual_treatment": "Direct excerpt callout anchored to original source span", "action": "Present verified observation from Paragraph 3.", "narration": "Topographic land exaggeration is 20x and bathymetric exaggeration is 40x.", "sound_cues": ["Voice: slow down slightly on key figures"], "lower_third": null, "asset_ref": "A-06", "frame_svg": "frames/shot-06.svg", "claim_ids": ["C-06"], "metadata": {"headline_metric": "FACT"}}, {"shot_number": 7, "beat_id": "B-05", "label": "Wider Consequence", "in_s": 48.2, "out_s": 54.3, "duration_s": 6.1, "camera_move": "Wide establishing hold", "visual_treatment": "Contextual plate showing downstream impact", "action": "Frame broader implications cited in Paragraph 4.", "narration": "This visualization was shown at the SIGGRAPH Asia 2012 Computer Animation Festival.", "sound_cues": ["Music: strip percussion to open space for voice"], "lower_third": {"line1": "Perpetual Ocean", "line2": "Wider Consequence · Paragraph 4", "date_label": "2012", "source_credit": "NASA Goddard Space Flight Center Scientific Visualization Studio", "style": "documentary"}, "asset_ref": "A-07", "frame_svg": "frames/shot-07.svg", "claim_ids": ["C-07"], "metadata": {"headline_metric": "2012"}}, {"shot_number": 8, "beat_id": "B-06", "label": "Closing Takeaway", "in_s": 54.3, "out_s": 62.0, "duration_s": 7.7, "camera_move": "Slow pull-out to slate", "visual_treatment": "Clean end frame with full source attribution and date", "action": "Hold final visual frame and fade in verifiable source provenance.", "narration": "This page was originally published on the NASA Scientific Visualization Studio website as visualization ID #3827.", "sound_cues": ["Music: resolve chord and fade to silence (-inf)"], "lower_third": {"line1": "Perpetual Ocean", "line2": "Closing Takeaway · Paragraph 8", "date_label": "2011-08-15", "source_credit": "NASA Goddard Space Flight Center Scientific Visualization Studio", "style": "documentary"}, "asset_ref": "A-08", "frame_svg": "frames/shot-08.svg", "claim_ids": ["C-08"], "metadata": {"headline_metric": "3827"}}], "audio_map": [{"cue_type": "music", "timestamp_s": 0.0, "duration_s": 62.0, "description": "Minimal documentary pulse (piano + warm low synth bed)", "level_db": -19.0}, {"cue_type": "sfx", "timestamp_s": 19.1, "duration_s": 1.2, "description": "Clean comparison divider sweep", "level_db": -15.0}, {"cue_type": "ambience", "timestamp_s": 8.5, "duration_s": 50.5, "description": "Subtle natural exterior tone matching setting", "level_db": -26.0}, {"cue_type": "music", "timestamp_s": 58.0, "duration_s": 4.0, "description": "Final chord sustain and clean tail fade", "level_db": -16.0}], "assets": [{"asset_id": "A-01", "kind": "photo", "path_or_url": "https://science.nasa.gov/wp-content/themes/nasa-child/assets/images/nasa-logo@2x.png", "caption": "NASA Logo", "credit": "NASA Goddard Space Flight Center Scientific Visualization Studio", "license": "US Federal Government Public Domain (17 U.S.C. § 105)"}, {"asset_id": "A-02", "kind": "photo", "path_or_url": "https://www.nasa.gov/wp-content/uploads/2026/12/hrk01034.jpg?w=150&h=150&crop=1", "caption": "NASA Launches First Balloon of 2026-2027 Antarctic Season", "credit": "NASA Goddard Space Flight Center Scientific Visualization Studio", "license": "US Federal Government Public Domain (17 U.S.C. § 105)"}, {"asset_id": "A-03", "kind": "photo", "path_or_url": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/dragonfly/DraGNS_Install.jpg?w=1024", "caption": "NASA’s Dragonfly Gears Up to Probe Titan, Element by Element", "credit": "NASA Goddard Space Flight Center Scientific Visualization Studio", "license": "US Federal Government Public Domain (17 U.S.C. § 105)"}, {"asset_id": "A-04", "kind": "photo", "path_or_url": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/webb/science/2026/12/STScI-01M4RGRNK1RM91ZMJHWVPRT7C6.jpg?w=1024", "caption": "Evidence Stacks Up: NASA’s Webb Details Some of First Stars to Form", "credit": "NASA Goddard Space Flight Center Scientific Visualization Studio", "license": "US Federal Government Public Domain (17 U.S.C. § 105)"}, {"asset_id": "A-05", "kind": "photo", "path_or_url": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/muse/MUSE%20Spectrograph.jpg?w=1024", "caption": "NASA’s MUSE Targets Late 2027 Launch, Assembles Key Instruments", "credit": "NASA Goddard Space Flight Center Scientific Visualization Studio", "license": "US Federal Government Public Domain (17 U.S.C. § 105)"}, {"asset_id": "A-06", "kind": "photo", "path_or_url": "https://www.nasa.gov/wp-content/uploads/2026/09/starliner.jpg?w=150&h=150&crop=1", "caption": "NASA’s Boeing Starliner-1", "credit": "NASA Goddard Space Flight Center Scientific Visualization Studio", "license": "US Federal Government Public Domain (17 U.S.C. § 105)"}, {"asset_id": "A-07", "kind": "photo", "path_or_url": "https://www.nasa.gov/wp-content/uploads/2026/12/geology-utilization-terrain-type-3.png?w=150&h=150&crop=1", "caption": "NASA Updates Exploration Architecture to Align with Space Policy", "credit": "NASA Goddard Space Flight Center Scientific Visualization Studio", "license": "US Federal Government Public Domain (17 U.S.C. § 105)"}, {"asset_id": "A-08", "kind": "photo", "path_or_url": "https://www.nasa.gov/wp-content/uploads/2026/12/jsc2026e427194.jpg?w=150&h=150&crop=1", "caption": "Expedition 74 Crew Reflects on Mission, Honors Teams on Earth", "credit": "NASA Goddard Space Flight Center Scientific Visualization Studio", "license": "US Federal Government Public Domain (17 U.S.C. § 105)"}], "provenance": {"source_path": "outputs/story_ingest_demo/nasa_svs_3827_perpetual_ocean.html", "source_url": "https://svs.gsfc.nasa.gov/3827/", "source_sha256": "d16f2188937bff71217d64fa5b57e44cc77d058a4e48b1d24a6addc4b236fbd9", "source_bytes": 337734, "source_license": "US Federal Government Public Domain (17 U.S.C. § 105)", "attribution": "NASA Goddard Space Flight Center Scientific Visualization Studio", "ingested_at": "2026-12-27T18:31:25Z", "verified_claim_count": 8, "total_claim_count": 8, "all_claims_verified": true, "failed_claim_ids": []}, "schema_version": "1.0.0", "metadata": {"pub_date": "2011-08-15", "byline": "Editorial Reporting", "paragraph_count": 13}};
+const $ = id => document.getElementById(id);
+let curShot = 0, curHook = 0, timer = null, notes = {};
+
+function fmtTc(s) {
+  const m = Math.floor(s / 60), r = (s - m * 60).toFixed(1).padStart(4, '0');
+  return String(m).padStart(2, '0') + ':' + r;
+}
+
+function renderHeader() {
+  $('storyTitle').textContent = STORY.title;
+  $('storySub').textContent = STORY.logline || STORY.subtitle;
+  const p = STORY.provenance;
+  $('topBadges').innerHTML = [
+    `<span class="badge ok">✓ ${p.verified_claim_count}/${p.total_claim_count} Claims Verified</span>`,
+    `<span class="badge">${STORY.shots.length} Shots · ${STORY.total_duration_s.toFixed(1)}s</span>`,
+    `<span class="badge">${STORY.hooks.length} Hooks</span>`,
+    `<span class="badge">${p.source_license}</span>`,
+  ].join('');
+  $('provBadge').textContent = p.all_claims_verified ? 'ALL CLAIMS SOURCE-ANCHORED' : 'REVIEW REQUIRED';
+  $('provMeta').textContent = `${p.attribution} · SHA-256: ${p.source_sha256} · Source: ${p.source_url || p.source_path}`;
+  $('footLeft').textContent = `Source: ${STORY.source_title} (${p.source_license})`;
+  $('footRight').textContent = `Schema v${STORY.schema_version} · Generated ${STORY.generated_at}`;
+}
+
+function renderHooks() {
+  const grid = $('hookGrid');
+  grid.innerHTML = '';
+  STORY.hooks.forEach((h, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'hook';
+    btn.setAttribute('aria-pressed', String(i === curHook));
+    btn.innerHTML = `<small>${h.variant_id} · ${h.strategy} · ${h.duration_s}s</small><strong>${h.title}</strong><p>“${h.spoken_line}”</p>`;
+    btn.onclick = () => { curHook = i; renderHooks(); if (curShot === 0) selectShot(0); };
+    grid.appendChild(btn);
+  });
+  const active = STORY.hooks[curHook];
+  $('hookInfo').textContent = `Active Opener: ${active.variant_id} (${active.visual_opener.slice(0, 72)})`;
+}
+
+function selectShot(i) {
+  curShot = Math.max(0, Math.min(STORY.shots.length - 1, i));
+  const s = STORY.shots[curShot];
+  $('mainFrame').src = s.frame_svg;
+  $('shotCounter').textContent = `Shot ${s.shot_number} / ${STORY.shots.length} · Beat ${s.beat_id}`;
+  $('shotTime').textContent = `${fmtTc(s.in_s)} – ${fmtTc(s.out_s)} (${s.duration_s}s)`;
+  $('shotTitle').textContent = s.label;
+  const spoken = (curShot === 0 && STORY.hooks[curHook]) ? STORY.hooks[curHook].spoken_line : s.narration;
+  $('narrationBox').textContent = spoken ? `“${spoken}”` : '(Visual hold)';
+  const lt = s.lower_third ? `${s.lower_third.line1} — ${s.lower_third.line2}${s.lower_third.date_label ? ' (' + s.lower_third.date_label + ')' : ''}` : 'None';
+  $('shotMeta').innerHTML = `
+    <div><b>Camera & Treatment</b>${s.camera_move} · ${s.visual_treatment}</div>
+    <div><b>Visual Action</b>${s.action}</div>
+    <div><b>Lower Third</b>${lt}</div>
+    <div><b>Audio / SFX Cues</b>${(s.sound_cues || []).join(' · ') || 'Room tone'}</div>
+    <div><b>Grounded Claims</b>${(s.claim_ids || []).join(', ') || 'Establishing'}</div>
+  `;
+  $('shotNote').value = notes[s.shot_number] || '';
+  Array.from($('scrubber').children).forEach((el, idx) => el.setAttribute('aria-pressed', String(idx === curShot)));
+  Array.from($('shotGrid').children).forEach((el, idx) => el.classList.toggle('active', idx === curShot));
+}
+
+function renderTimeline() {
+  const sc = $('scrubber'), gr = $('shotGrid');
+  sc.innerHTML = ''; gr.innerHTML = '';
+  STORY.shots.forEach((s, idx) => {
+    const sb = document.createElement('button');
+    sb.innerHTML = `<img src="${s.frame_svg}" alt="Shot ${s.shot_number}">#${String(s.shot_number).padStart(2,'0')} ${s.label.slice(0,12)}`;
+    sb.onclick = () => selectShot(idx);
+    sc.appendChild(sb);
+
+    const card = document.createElement('article');
+    card.className = 'shot-card';
+    card.innerHTML = `<img src="${s.frame_svg}" alt="Shot ${s.shot_number}"><div class="body"><div class="row"><span class="tag">Shot ${String(s.shot_number).padStart(2,'0')}</span><span class="mono">${fmtTc(s.in_s)}–${fmtTc(s.out_s)}</span></div><h3>${s.label}</h3><p>${s.action}</p><p style="color:var(--mint);font-size:12.5px">${(s.sound_cues || []).slice(0,2).join(' · ')}</p></div>`;
+    card.onclick = () => { selectShot(idx); window.scrollTo({top: 220, behavior: 'smooth'}); };
+    gr.appendChild(card);
+  });
+}
+
+function renderCurve() {
+  const beats = STORY.beats;
+  $('arcStats').textContent = `${beats.length} narrative beats · Peak tension ${Math.round(Math.max(...beats.map(b => b.tension_score)) * 100)}%`;
+  const W = 900, H = 170, pad = 42;
+  const pts = beats.map((b, i) => {
+    const x = pad + (beats.length === 1 ? (W - 2*pad)/2 : i * (W - 2*pad) / (beats.length - 1));
+    const y = H - 36 - b.tension_score * (H - 66);
+    return {x, y, b};
+  });
+  const poly = pts.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+  const dots = pts.map(p => `
+    <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="5.5" fill="#ffbe73" stroke="#0d1017" stroke-width="2"/>
+    <text x="${p.x.toFixed(1)}" y="${H - 12}" text-anchor="middle" fill="#aab6c8" font-size="11" font-family="Menlo,monospace">${p.b.phase.toUpperCase()}</text>
+    <text x="${p.x.toFixed(1)}" y="${(p.y - 12).toFixed(1)}" text-anchor="middle" fill="#7ce8d5" font-size="11" font-family="Menlo,monospace">${Math.round(p.b.tension_score*100)}%</text>
+  `).join('');
+  $('curveWrap').innerHTML = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block">
+    <line x1="${pad}" y1="${H-36}" x2="${W-pad}" y2="${H-36}" stroke="#2d3646"/>
+    <polyline fill="none" stroke="#7ce8d5" stroke-width="2.5" points="${poly}"/>
+    ${dots}
+  </svg>`;
+}
+
+function renderClaims() {
+  const tb = $('claimsBody');
+  tb.innerHTML = '';
+  STORY.claims.forEach(c => {
+    const tr = document.createElement('tr');
+    const offs = c.anchor.char_start >= 0 ? `chars ${c.anchor.char_start}–${c.anchor.char_end}` : 'normalized match';
+    tr.innerHTML = `<td class="mono">${c.claim_id}</td><td class="mono">${c.category}</td><td>${c.text}</td><td><span class="mono" style="color:var(--cta)">${c.anchor.locator}</span> (${offs})<br><span style="color:var(--soft);font-size:12.5px">“${c.anchor.quote_excerpt.slice(0,140)}”</span></td><td><span class="badge ${c.verified ? 'ok' : ''}">${c.verified ? '✓ VERIFIED' : 'UNVERIFIED'}</span></td>`;
+    tb.appendChild(tr);
+  });
+}
+
+$('prevBtn').onclick = () => selectShot(curShot - 1);
+$('nextBtn').onclick = () => selectShot(curShot + 1);
+$('playBtn').onclick = () => {
+  if (timer) { clearInterval(timer); timer = null; $('playBtn').textContent = '▶ Auto-Step'; return; }
+  $('playBtn').textContent = '❚❚ Pause';
+  timer = setInterval(() => selectShot((curShot + 1) % STORY.shots.length), 2400);
+};
+$('shotNote').oninput = e => { notes[STORY.shots[curShot].shot_number] = e.target.value; };
+$('exportNotes').onclick = () => {
+  const blob = new Blob([JSON.stringify({story_id: STORY.story_id, notes}, null, 2)], {type:'application/json'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = STORY.story_id + '-notes.json'; a.click();
+  $('noteStatus').textContent = 'Exported notes JSON';
+};
+window.addEventListener('keydown', e => {
+  if (e.target.tagName === 'TEXTAREA') return;
+  if (e.key === 'ArrowRight') selectShot(curShot + 1);
+  if (e.key === 'ArrowLeft') selectShot(curShot - 1);
+});
+
+renderHeader(); renderHooks(); renderTimeline(); renderCurve(); renderClaims(); selectShot(0);
+</script>
+</body>
+</html>

@@ -1,0 +1,1330 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-27T18:28:13Z",
+  "license_policy": "US Federal Government Public Domain (17 U.S.C. § 105), CC0, CC-BY 3.0/4.0, Prelinger PD, and Xiph.org Open Benchmark Media only.",
+  "categories": {
+    "earth_space_motion_optics": "Earth & Space Motion / Optics",
+    "water_bioluminescence_fluids": "Water, Bioluminescence & Fluid Physics",
+    "lava_terrain_weather_volcanology": "Lava, Terrain, Weather & Volcanology",
+    "wildlife_organic_motion": "Wildlife & Organic Motion",
+    "3d_ground_truth_codec_benchmarks": "3D Ground-Truth & Video Codec Benchmarks",
+    "historical_archival_film": "Historical / Archival Film"
+  },
+  "summary": {
+    "total_sources": 47,
+    "verified_http_200_count": 47,
+    "verified_direct_assets_count": 34,
+    "dropped_non_200_count": 0,
+    "by_category": {
+      "earth_space_motion_optics": 7,
+      "water_bioluminescence_fluids": 7,
+      "lava_terrain_weather_volcanology": 8,
+      "wildlife_organic_motion": 7,
+      "3d_ground_truth_codec_benchmarks": 10,
+      "historical_archival_film": 8
+    },
+    "by_agency": {
+      "Blender Studio": 6,
+      "NARA": 4,
+      "NASA": 4,
+      "NASA / USGS Landsat": 1,
+      "NASA Goddard": 2,
+      "NASA JPL": 2,
+      "NASA Marshall": 1,
+      "NASA SVS": 4,
+      "NOAA NCEI": 1,
+      "NOAA Ocean Exploration": 3,
+      "NPS": 3,
+      "Prelinger Archives (Internet Archive)": 2,
+      "USACE": 1,
+      "USFWS": 3,
+      "USGS": 5,
+      "Wikimedia Commons (CC0)": 1,
+      "Xiph.org": 4
+    },
+    "by_license": {
+      "CC-BY 3.0": 3,
+      "CC-BY 4.0": 3,
+      "CC0 1.0 Universal": 1,
+      "Public Domain (Prelinger / Internet Archive)": 2,
+      "US Federal Government Public Domain (17 U.S.C. § 105)": 34,
+      "Xiph.org Open Research Test Media (BSD-like / Academic)": 4
+    }
+  },
+  "dropped": [],
+  "entries": [
+    {
+      "id": "nasa-iss-earth-views-2019",
+      "title": "Earth Views from the International Space Station",
+      "category": "earth_space_motion_optics",
+      "source_agency": "NASA",
+      "license": "US Federal Government Public Domain (17 U.S.C. § 105)",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "url": "https://images.nasa.gov/details/Earth%20Views%20from%20the%20International%20Space%20Station",
+      "discovery_endpoint": "https://images-api.nasa.gov/search?media_type=video&q=International+Space+Station+Earth",
+      "recommended_labs": [
+        "geofilms",
+        "omnilayer",
+        "neural-scene-lab",
+        "phonk-studio"
+      ],
+      "learning_objectives": [
+        "orbital_parallax",
+        "atmospheric_limb_scattering",
+        "optical_flow_tracking",
+        "depth_dibr_vr"
+      ],
+      "description": "High-definition ISS orbital flyover of Earth's curved limb, atmospheric Rayleigh glow, cloud tops, and surface relief.",
+      "http_status": 200,
+      "verified_at": "2026-12-27T18:27:53Z",
+      "direct_asset_url": "https://images-assets.nasa.gov/video/Earth%20Views%20from%20the%20International%20Space%20Station/Earth%20Views%20from%20the%20International%20Space%20Station~mobile.mp4",
+      "direct_asset_http_status": 200,
+      "direct_asset_content_type": "video/mp4",
+      "direct_asset_bytes": 7957833,
+      "direct_asset_mb": 7.59
+    },
+    {
+      "id": "nasa-artemis-i-launch-collage",
+      "title": "Artemis I Launch Collage",
+      "category": "earth_space_motion_optics",
+      "source_agency": "NASA",
+      "license": "US Federal Government Public Domain (17 U.S.C. § 105)",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "url": "https://images.nasa.gov/details/A1Launch",
+      "discovery_endpoint": "https://images-api.nasa.gov/search?media_type=video&q=Artemis+launch",
+      "recommended_labs": [
+        "omnilayer",
+        "phonk-studio",
+        "story-harnesses"
+      ],
+      "learning_objectives": [
+        "emissive_blackbody",
+        "volumetric_plume_smoke",
+        "high_dynamic_range_bloom",
+        "motion_blur_tracking"
+      ],
+      "description": "Multi-angle night launch montage of NASA's Space Launch System (SLS) rocket for Artemis I with intense exhaust illumination and shock plumes.",
+      "http_status": 200,
+      "verified_at": "2026-12-27T18:27:53Z",
+      "direct_asset_url": "https://images-assets.nasa.gov/video/A1Launch/A1Launch~preview.mp4",
+      "direct_asset_http_status": 200,
+      "direct_asset_content_type": "video/mp4",
+      "direct_asset_bytes": 4493927,
+      "direct_asset_mb": 4.29
+    },
+    {
+      "id": "nasa-aurora-steve-2018",
+      "title": "The Aurora Named STEVE (Strong Thermal Emission Velocity Enhancement)",
+      "category": "earth_space_motion_optics",
+      "source_agency": "NASA Goddard",
+      "license": "US Federal Government Public Domain (17 U.S.C. § 105)",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "url": "https://images.nasa.gov/details/GSFC_20180314_Aurora_m12865_Steve",
+      "discovery_endpoint": "https://images-api.nasa.gov/search?media_type=video&q=aurora",
+      "recommended_labs": [
+        "phonk-studio",
+        "omnilayer",
+        "geofilms"
+      ],
+      "learning_objectives": [
+        "bioluminescent_spectral_glow",
+        "low_light_denoising",
+        "volumetric_ribbons"
+      ],
+      "description": "NASA Goddard visualization and night-sky optical footage of purple/emerald STEVE sub-auroral atmospheric plasma emissions.",
+      "http_status": 200,
+      "verified_at": "2026-12-27T18:27:53Z",
+      "direct_asset_url": "https://images-assets.nasa.gov/video/GSFC_20180314_Aurora_m12865_Steve/GSFC_20180314_Aurora_m12865_Steve~mobile.mp4",
+      "direct_asset_http_status": 200,
+      "direct_asset_content_type": "video/mp4",
+      "direct_asset_bytes": 5577438,
+      "direct_asset_mb": 5.32
+    },
+    {
+      "id": "nasa-jpl-ingenuity-first-flight",
+      "title": "Ingenuity Mars Helicopter First Flight",
+      "category": "earth_space_motion_optics",
+      "source_agency": "NASA JPL",
+      "license": "US Federal Government Public Domain (17 U.S.C. § 105)",
+      "license_url": "https://www.jpl.nasa.gov/jpl-image-use-policy/",
+      "url": "https://images.nasa.gov/details/JPL-20210323-TECHf-0001-Helicopter%20First%20Flight%20VF",
+      "discovery_endpoint": "https://images-api.nasa.gov/search?media_type=video&q=Mars+Ingenuity+helicopter",
+      "recommended_labs": [
+        "story-harnesses",
+        "geofilms",
+        "neural-scene-lab"
+      ],
+      "learning_objectives": [
+        "dust_particle_optics",
+        "planetary_regolith_shading",
+        "optical_flow_tracking"
+      ],
+      "description": "JPL video documenting Ingenuity's powered aerodynamic flight in Jezero Crater's thin Martian atmosphere.",
+      "http_status": 200,
+      "verified_at": "2026-12-27T18:27:53Z",
+      "direct_asset_url": "https://images-assets.nasa.gov/video/JPL-20210323-TECHf-0001-Helicopter%20First%20Flight%20VF/JPL-20210323-TECHf-0001-Helicopter%20First%20Flight%20VF~mobile.mp4",
+      "direct_asset_http_status": 200,
+      "direct_asset_content_type": "video/mp4",
+      "direct_asset_bytes": 32666999,
+      "direct_asset_mb": 31.15
+    },
+    {
+      "id": "nasa-jpl-perseverance-drives-mars",
+      "title": "How Perseverance Drives on Mars",
+      "category": "earth_space_motion_optics",
+      "source_agency": "NASA JPL",
+      "license": "US Federal Government Public Domain (17 U.S.C. § 105)",
+      "license_url": "https://www.jpl.nasa.gov/jpl-image-use-policy/",
+      "url": "https://images.nasa.gov/details/JPL-20220405-M2020f-0001-How%20Perseverance%20Drives%20on%20Mars-1080cc",
+      "discovery_endpoint": "https://images-api.nasa.gov/search?media_type=video&q=Perseverance+Mars",
+      "recommended_labs": [
+        "neural-scene-lab",
+        "geofilms",
+        "story-harnesses"
+      ],
+      "learning_objectives": [
+        "stereo_navcam_depth",
+        "terrain_slam_reconstruction",
+        "depth_dibr_vr"
+      ],
+      "description": "Autonomous Martian navigation and stereo-camera hazard avoidance demonstration from NASA's Perseverance rover.",
+      "http_status": 200,
+      "verified_at": "2026-12-27T18:27:53Z",
+      "direct_asset_url": "https://images-assets.nasa.gov/video/JPL-20220405-M2020f-0001-How%20Perseverance%20Drives%20on%20Mars-1080cc/JPL-20220405-M2020f-0001-How%20Perseverance%20Drives%20on%20Mars-1080cc~mobile.mp4",
+      "direct_asset_http_status": 200,
+      "direct_asset_content_type": "video/mp4",
+      "direct_asset_bytes": 6850518,
+      "direct_asset_mb": 6.53
+    },
+    {
+      "id": "nasa-svs-sdo-decade-of-sun",
+      "title": "A Decade of Sun (Solar Dynamics Observatory 4K Corona)",
+      "category": "earth_space_motion_optics",
+      "source_agency": "NASA SVS",
+      "license": "US Federal Government Public Domain (17 U.S.C. § 105)",
+      "license_url": "https://svs.gsfc.nasa.gov/help/",
+      "url": "https://svs.gsfc.nasa.gov/13641/",
+      "direct_asset_url": "https://svs.gsfc.nasa.gov/vis/a010000/a013600/a013641/SDO_10_Year_Sun_4k_100mbps.mp4",
+      "discovery_endpoint": "https://svs.gsfc.nasa.gov/13641/",
+      "recommended_labs": [
+        "omnilayer",
+        "phonk-studio",
+        "geofilms"
+      ],
+      "learning_objectives": [
+        "emissive_blackbody",
+        "plasma_filament_turbulence",
+        "temporal_denoising"
+      ],
+      "description": "Extreme-ultraviolet (17.1 nm) time-lapse of solar corona loops, coronal mass ejections, and sunspot cycles captured by SDO.",
+      "http_status": 200,
+      "verified_at": "2026-12-27T18:27:53Z",
+      "direct_asset_http_status": 200,
+      "direct_asset_content_type": "video/mp4",
+      "direct_asset_bytes": 46088345625,
+      "direct_asset_mb": 43953.27
+    },
+    {
+      "id": "nasa-svs-cgi-moon-kit",
+      "title": "NASA SVS CGI Moon Kit (Lunar Libration & Optical Relief)",
+      "category": "earth_space_motion_optics",
+      "source_agency": "NASA SVS",
+      "license": "US Federal Government Public Domain (17 U.S.C. § 105)",
+      "license_url": "https://svs.gsfc.nasa.gov/help/",
+      "url": "https://svs.gsfc.nasa.gov/4720/",
+      "discovery_endpoint": "https://svs.gsfc.nasa.gov/4720/",
+      "recommended_labs": [
+        "neural-scene-lab",
+        "omnilayer",
+        "geofilms"
+      ],
+      "learning_objectives": [
+        "displacement_heightmaps",
+        "lunar_brdf_albedo",
+        "depth_dibr_vr"
+      ],
+      "description": "Lunar Reconnaissance Orbiter (LRO) color and laser-altimetry displacement assets for physically accurate lunar rendering.",
+      "http_status": 200,
+      "verified_at": "2026-12-27T18:27:53Z",
+      "direct_asset_url": null,
+      "direct_asset_http_status": null
+    },
+    {
+      "id": "noaa-okeanos-ancient-coral-garden",
+      "title": "Okeanos Explorer ROV: Ancient Coral Garden (EX1907)",
+      "category": "water_bioluminescence_fluids",
+      "source_agency": "NOAA Ocean Exploration",
+      "license": "US Federal Government Public Domain (17 U.S.C. § 105)",
+      "license_url": "https://oceanexplorer.noaa.gov/about/copyright.html",
+      "url": "https://oceanexplorer.noaa.gov/multimedia/okeanos-explorations-ex1907-dailyupdates-coral-garden-coral-garden/",
+      "direct_asset_url": "https://oceanexplorer.noaa.gov/wp-content/uploads/2019/11/coral-garden-640x360-1.mp4",
+      "discovery_endpoint": "https://oceanexplorer.noaa.gov/multimedia/",
+      "recommended_labs": [
+        "phonk-studio",
+        "neural-scene-lab",
+        "omnilayer"
+      ],
+      "learning_objectives": [
+        "underwater_light_attenuation",
+        "caustics_shader",
+        "marine_snow_denoising",
+        "depth_dibr_vr"
+      ],
+      "description": "Deep Discoverer ROV video illuminating dense abyssal coral gardens with ROV LED spotlights and suspended particulate backscatter.",
+      "http_status": 200,
+      "verified_at": "2026-12-27T18:27:52Z",
+      "direct_asset_http_status": 200,
+      "direct_asset_content_type": "video/mp4",
+      "direct_asset_bytes": 44008451,
+      "direct_asset_mb": 41.97
+    },
+    {
+      "id": "noaa-okeanos-alaska-changing-colors",
+      "title": "Okeanos Explorer Seascape Alaska Dive 08: Changing Colors",
+      "category": "water_bioluminescence_fluids",
+      "source_agency": "NOAA Ocean Exploration",
+      "license": "US Federal Government Public Domain (17 U.S.C. § 105)",
+      "license_url": "https://oceanexplorer.noaa.gov/about/copyright.html",
+      "url": "https://oceanexplorer.noaa.gov/multimedia/okeanos-explorations-seascape-alaska-ex2306-gallery-media-dive08-changingcolors/",
+      "direct_asset_url": "https://oceanexplorer.noaa.gov/wp-content/uploads/2023/10/dive08-changingColors-640x360-1.mp4",
+      "discovery_endpoint": "https://oceanexplorer.noaa.gov/multimedia/",
+      "recommended_labs": [
+        "phonk-studio",
+        "neural-scene-lab",
+        "omnilayer"
+      ],
+      "learning_objectives": [
+        "bioluminescence_iridescence",
+        "subsurface_scattering",
+        "caustics_shader",
+        "non_human_pose_elasticity"
+      ],
+      "description": "Deep-sea ROV observation from Seascape Alaska 2023 capturing dynamic benthic coloration, translucent tissue optics, and fluid suspension.",
+      "http_status": 200,
+      "verified_at": "2026-12-27T18:27:53Z",
+      "direct_asset_http_status": 200,
+      "direct_asset_content_type": "video/mp4",
+      "direct_asset_bytes": 18400497,
+      "direct_asset_mb": 17.55
+    },
+    {
+      "id": "noaa-ocean-bioluminescence-portal",
+      "title": "NOAA Ocean Exploration Bioluminescence Reference & Media",
+      "category": "water_bioluminescence_fluids",
+      "source_agency": "NOAA Ocean Exploration",
+      "license": "US Federal Government Public Domain (17 U.S.C. § 105)",
+      "license_url": "https://oceanexplorer.noaa.gov/about/copyright.html",
+      "url": "https://oceanexplorer.noaa.gov/facts/bioluminescence.html",
+      "discovery_endpoint": "https://oceanexplorer.noaa.gov/facts/bioluminescence.html",
+      "recommended_labs": [
+        "phonk-studio",
+        "story-harnesses",
+        "omnilayer"
+      ],
+      "learning_objectives": [
+        "bioluminescent_spectral_glow",
+        "caustics_shader",
+        "emissive_blue_green_palette"
+      ],
+      "description": "Authoritative NOAA marine optics reference explaining 440-490 nm deep-sea blue-green bioluminescence emission physics.",
+      "http_status": 200,
+      "verified_at": "2026-12-27T18:27:53Z",
+      "direct_asset_url": null,
+      "direct_asset_http_status": null
+    },
+    {
+      "id": "noaa-ncei-okeanos-rov-waf",
+      "title": "NOAA NCEI Okeanos Explorer ROV Cruises Archive (WAF)",
+      "category": "water_bioluminescence_fluids",
+      "source_agency": "NOAA NCEI",
+      "license": "US Federal Government Public Domain (17 U.S.C. § 105)",
+      "license_url": "https://www.ncei.noaa.gov/about/policies",
+      "url": "https://www.ncei.noaa.gov/waf/okeanos-rov-cruises/",
+      "discovery_endpoint": "https://www.ncei.noaa.gov/waf/okeanos-rov-cruises/",
+      "recommended_labs": [
+        "neural-scene-lab",
+        "geofilms",
+        "phonk-studio"
+      ],
+      "learning_objectives": [
+        "rov_camera_calibration",
+        "bathymetric_depth_fusion",
+        "underwater_optical_flow"
+      ],
+      "description": "Web Accessible Folder indexing multi-year NOAA Ship Okeanos Explorer ROV dive telemetry, navigation metadata, and video logs.",
+      "http_status": 200,
+      "verified_at": "2026-12-27T18:27:53Z",
+      "direct_asset_url": null,
+      "direct_asset_http_status": null
+    },
+    {
+      "id": "nasa-svs-perpetual-ocean",
+      "title": "NASA SVS Perpetual Ocean (ECCO2 Global Surface Currents)",
+      "category": "water_bioluminescence_fluids",
+      "source_agency": "NASA SVS",
+      "license": "US Federal Government Public Domain (17 U.S.C. § 105)",
+      "license_url": "https://svs.gsfc.nasa.gov/help/",
+      "url": "https://svs.gsfc.nasa.gov/3827/",
+      "discovery_endpoint": "https://svs.gsfc.nasa.gov/3827/",
+      "recommended_labs": [
+        "phonk-studio",
+        "geofilms",
+        "omnilayer"
+      ],
+      "learning_objectives": [
+        "fluid_turbulence",
+        "curl_noise_streamlines",
+        "caustics_shader",
+        "optical_flow_tracking"
+      ],
+      "description": "Iconic ECCO2 global ocean surface current streamline simulation showing Gulf Stream, Kuroshio, and Agulhas eddies.",
+      "http_status": 200,
+      "verified_at": "2026-12-27T18:27:54Z",
+      "direct_asset_url": null,
+      "direct_asset_http_status": null
+    },
+    {
+      "id": "nasa-goddard-el-nino-3d-ocean",
+      "title": "A 3D Look at the 2015 El Niño Ocean Currents",
+      "category": "water_bioluminescence_fluids",
+      "source_agency": "NASA Goddard",
+      "license": "US Federal Government Public Domain (17 U.S.C. § 105)",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "url": "https://images.nasa.gov/details/GSFC_20170526_ElNino_m12601_3D",
+      "discovery_endpoint": "https://images-api.nasa.gov/search?media_type=video&q=ocean+currents",
+      "recommended_labs": [
+        "geofilms",
+        "phonk-studio",
+        "omnilayer"
+      ],
+      "learning_objectives": [
+        "thermal_fluid_advection",
+        "volumetric_ocean_slices",
+        "caustics_shader"
+      ],
+      "description": "3D volumetric visualization of Pacific thermocline temperature anomalies and equatorial current dynamics.",
+      "http_status": 200,
+      "verified_at": "2026-12-27T18:27:54Z",
+      "direct_asset_url": "https://images-assets.nasa.gov/video/GSFC_20170526_ElNino_m12601_3D/GSFC_20170526_ElNino_m12601_3D~preview.mp4",
+      "direct_asset_http_status": 200,
+      "direct_asset_content_type": "video/mp4",
+      "direct_asset_bytes": 6416054,
+      "direct_asset_mb": 6.12
+    },
+    {
+      "id": "nasa-msfc-iss-laminar-flow",
+      "title": "Demonstration of Laminar Flow in a Liquid Onboard ISS (MSFC-0601215)",
+      "category": "water_bioluminescence_fluids",
+      "source_agency": "NASA Marshall",
+      "license": "US Federal Government Public Domain (17 U.S.C. § 105)",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "url": "https://archive.org/details/MSFC-0601215",
+      "discovery_endpoint": "https://archive.org/advancedsearch.php?q=collection:nasa+AND+mediatype:movies",
+      "recommended_labs": [
+        "phonk-studio",
+        "neural-scene-lab",
+        "omnilayer"
+      ],
+      "learning_objectives": [
+        "fluid_turbulence",
+        "refraction_caustics",
+        "microgravity_surface_tension"
+      ],
+      "description": "Microgravity fluid-mechanics experiment filmed aboard ISS demonstrating laminar dye-stream reversibility and liquid refraction.",
+      "http_status": 200,
+      "verified_at": "2026-12-27T18:27:55Z",
+      "direct_asset_url": "https://archive.org/download/MSFC-0601215/0601215_512kb.mp4",
+      "direct_asset_http_status": 200,
+      "direct_asset_content_type": "video/mp4",
+      "direct_asset_bytes": 7574781,
+      "direct_asset_mb": 7.22
+    },
+    {
+      "id": "usgs-kilauea-lava-churning",
+      "title": "USGS Kīlauea Lava Churning (Hawaiian Volcano Observatory)",
+      "category": "lava_terrain_weather_volcanology",
+      "source_agency": "USGS",
+      "license": "US Federal Government Public Domain (17 U.S.C. § 105)",
+      "license_url": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+      "url": "https://archive.org/details/LavaChurning_16",
+      "discovery_endpoint": "https://archive.org/advancedsearch.php?q=USGS+AND+lava+AND+mediatype:movies",
+      "recommended_labs": [
+        "geofilms",
+        "omnilayer",
+        "phonk-studio"
+      ],
+      "learning_objectives": [
+        "emissive_blackbody",
+        "viscous_magma_flow",
+        "thermal_crust_fracturing"
+      ],
+      "description": "Public-domain USGS Hawaiian Volcano Observatory footage of incandescent molten lava churning beneath cooling basaltic crust.",
+      "http_status": 200,
+      "verified_at": "2026-12-27T18:27:54Z",
+      "direct_asset_url": "https://archive.org/download/LavaChurning_16/lava_churns_512kb.mp4",
+      "direct_asset_http_status": 200,
+      "direct_asset_content_type": "video/mp4",
+      "direct_asset_bytes": 5098527,
+      "direct_asset_mb": 4.86
+    },
+    {
+      "id": "usgs-kilauea-puu-oo-lava-fountain",
+      "title": "USGS Kīlauea Puʻu ʻŌʻō MLK Lava Fountain (Feb 2005)",
+      "category": "lava_terrain_weather_volcanology",
+      "source_agency": "USGS",
+      "license": "US Federal Government Public Domain (17 U.S.C. § 105)",
+      "license_url": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+      "url": "https://commons.wikimedia.org/wiki/File:Kilauea_-_Pu%27u_O%27o_-_MLK_lava_fountain_video_-_9-10_February_2005.ogv",
+      "direct_asset_url": "https://upload.wikimedia.org/wikipedia/commons/9/97/Kilauea_-_Pu%27u_O%27o_-_MLK_lava_fountain_video_-_9-10_February_2005.ogv",
+      "discovery_endpoint": "https://commons.wikimedia.org/w/api.php?action=query&generator=categorymembers&gcmtitle=Category:Videos_by_the_United_States_Geological_Survey",
+      "recommended_labs": [
+        "geofilms",
+        "omnilayer",
+        "phonk-studio"
+      ],
+      "learning_objectives": [
+        "emissive_blackbody",
+        "ballistic_spatter_particles",
+        "night_hdr_bloom"
+      ],
+      "description": "Compact 2.7 MB USGS eruption clip capturing glowing orange-gold basalt lava fountains at Puʻu ʻŌʻō vent on Kīlauea.",
+      "http_status": 200,
+      "verified_at": "2026-12-27T18:27:54Z",
+      "direct_asset_http_status": 200,
+      "direct_asset_content_type": "application/ogg",
+      "direct_asset_bytes": 2702309,
+      "direct_asset_mb": 2.58
+    },
+    {
+      "id": "usgs-hawaiian-volcano-ash-event",
+      "title": "USGS Video of a Hawaiian Volcano Ash Event (GMM-10398)",
+      "category": "lava_terrain_weather_volcanology",
+      "source_agency": "USGS",
+      "license": "US Federal Government Public Domain (17 U.S.C. § 105)",
+      "license_url": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+      "url": "https://archive.org/details/GMM-10398",
+      "discovery_endpoint": "https://archive.org/advancedsearch.php?q=USGS+AND+volcano+AND+mediatype:movies",
+      "recommended_labs": [
+        "geofilms",
+        "story-harnesses",
+        "omnilayer"
+      ],
+      "learning_objectives": [
+        "volumetric_plume_smoke",
+        "pyroclastic_dispersion",
+        "optical_flow_tracking"
+      ],
+      "description": "USGS summit camera documentation of an August 2008 explosive ash plume at Halemaʻumaʻu crater.",
+      "http_status": 200,
+      "verified_at": "2026-12-27T18:27:56Z",
+      "direct_asset_url": "https://archive.org/download/GMM-10398/Aug202008ashevent_512kb.mp4",
+      "direct_asset_http_status": 200,
+      "direct_asset_content_type": "video/mp4",
+      "direct_asset_bytes": 2095918,
+      "direct_asset_mb": 2.0
+    },
+    {
+      "id": "usgs-kilauea-multimedia-portal",
+      "title": "USGS Kīlauea Volcano Multimedia Archive",
+      "category": "lava_terrain_weather_volcanology",
+      "source_agency": "USGS",
+      "license": "US Federal Government Public Domain (17 U.S.C. § 105)",
+      "license_url": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+      "url": "https://www.usgs.gov/volcanoes/kilauea/multimedia",
+      "discovery_endpoint": "https://www.usgs.gov/volcanoes/kilauea/multimedia",
+      "recommended_labs": [
+        "geofilms",
+        "story-harnesses",
+        "omnilayer"
+      ],
+      "learning_objectives": [
+        "emissive_blackbody",
+        "caldera_terrain_photogrammetry",
+        "thermal_ir_imagery"
+      ],
+      "description": "Official USGS Volcano Hazards multimedia hub hosting ongoing Kīlauea eruption videos, thermal imagery, and lava lake time-lapses.",
+      "http_status": 200,
+      "verified_at": "2026-12-27T18:27:54Z",
+      "direct_asset_url": null,
+      "direct_asset_http_status": null
+    },
+    {
+      "id": "usgs-mt-st-helens-runaway-glacier",
+      "title": "USGS Mount St. Helens Runaway Glacier Time-Lapse",
+      "category": "lava_terrain_weather_volcanology",
+      "source_agency": "USGS",
+      "license": "US Federal Government Public Domain (17 U.S.C. § 105)",
+      "license_url": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+      "url": "https://commons.wikimedia.org/wiki/File:Mount_St._Helens%27_Runaway_Glacier_-_A_time-lapse_video_of_Crater_Glacier_Quicktime.ogv",
+      "direct_asset_url": "https://upload.wikimedia.org/wikipedia/commons/2/24/Mount_St._Helens%27_Runaway_Glacier_-_A_time-lapse_video_of_Crater_Glacier_Quicktime.ogv",
+      "discovery_endpoint": "https://commons.wikimedia.org/w/api.php?action=query&generator=categorymembers&gcmtitle=Category:Videos_by_the_United_States_Geological_Survey",
+      "recommended_labs": [
+        "geofilms",
+        "neural-scene-lab",
+        "story-harnesses"
+      ],
+      "learning_objectives": [
+        "glacier_deformation_flow",
+        "temporal_timelapse_stabilization",
+        "terrain_depth_parallax"
+      ],
+      "description": "Multi-year USGS time-lapse capturing rapid Crater Glacier growth around the lava dome inside Mount St. Helens.",
+      "http_status": 200,
+      "verified_at": "2026-12-27T18:27:54Z",
+      "direct_asset_http_status": 200,
+      "direct_asset_content_type": "application/ogg",
+      "direct_asset_bytes": 8765288,
+      "direct_asset_mb": 8.36
+    },
+    {
+      "id": "nasa-landsat-columbia-glacier",
+      "title": "NASA Landsat: Columbia Glacier, Alaska (1986–2011 Time-Lapse)",
+      "category": "lava_terrain_weather_volcanology",
+      "source_agency": "NASA / USGS Landsat",
+      "license": "US Federal Government Public Domain (17 U.S.C. § 105)",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "url": "https://images.nasa.gov/details/GSFC_20120723_Landsat_m11030_Columbia_Timelapse",
+      "discovery_endpoint": "https://images-api.nasa.gov/search?media_type=video&q=glacier",
+      "recommended_labs": [
+        "geofilms",
+        "story-harnesses",
+        "omnilayer"
+      ],
+      "learning_objectives": [
+        "multispectral_satellite_grading",
+        "geomorphic_change_detection",
+        "temporal_denoising"
+      ],
+      "description": "25-year false-color Landsat satellite sequence visualizing the retreat of Alaska's tidewater Columbia Glacier.",
+      "http_status": 200,
+      "verified_at": "2026-12-27T18:27:54Z",
+      "direct_asset_url": "https://images-assets.nasa.gov/video/GSFC_20120723_Landsat_m11030_Columbia_Timelapse/GSFC_20120723_Landsat_m11030_Columbia_Timelapse~small.mp4",
+      "direct_asset_http_status": 200,
+      "direct_asset_content_type": "video/mp4",
+      "direct_asset_bytes": 5099850,
+      "direct_asset_mb": 4.86
+    },
+    {
+      "id": "nasa-svs-hurricane-ian-clouds",
+      "title": "NASA SVS: Hurricane Ian Clouds, Lightning, Humidity & Winds",
+      "category": "lava_terrain_weather_volcanology",
+      "source_agency": "NASA SVS",
+      "license": "US Federal Government Public Domain (17 U.S.C. § 105)",
+      "license_url": "https://svs.gsfc.nasa.gov/help/",
+      "url": "https://svs.gsfc.nasa.gov/5131/",
+      "discovery_endpoint": "https://svs.gsfc.nasa.gov/5131/",
+      "recommended_labs": [
+        "geofilms",
+        "omnilayer",
+        "phonk-studio"
+      ],
+      "learning_objectives": [
+        "volumetric_clouds",
+        "cyclone_vortex_motion",
+        "lightning_emissive_flash"
+      ],
+      "description": "Multi-instrument atmospheric visualization combining GOES cloud imagery, lightning flashes, moisture transport, and wind fields.",
+      "http_status": 200,
+      "verified_at": "2026-12-27T18:27:54Z",
+      "direct_asset_url": null,
+      "direct_asset_http_status": null
+    },
+    {
+      "id": "wikimedia-cc0-mt-hood-aerial",
+      "title": "Mount Hood Aerial Glacier & Alpine Terrain Flyover (CC0)",
+      "category": "lava_terrain_weather_volcanology",
+      "source_agency": "Wikimedia Commons (CC0)",
+      "license": "CC0 1.0 Universal",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Mt_Hood_Aerial_View.webm",
+      "direct_asset_url": "https://upload.wikimedia.org/wikipedia/commons/9/99/Mt_Hood_Aerial_View.webm",
+      "discovery_endpoint": "https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=glacier+filetype:video",
+      "recommended_labs": [
+        "geofilms",
+        "neural-scene-lab",
+        "omnilayer"
+      ],
+      "learning_objectives": [
+        "depth_dibr_vr",
+        "alpine_snow_specular",
+        "aerial_camera_parallax"
+      ],
+      "description": "4.0 MB CC0 aerial flyover of snow-covered Mount Hood stratovolcano ridges, ideal for depth-parallax and 35mm cinema grading.",
+      "http_status": 200,
+      "verified_at": "2026-12-27T18:27:55Z",
+      "direct_asset_http_status": 200,
+      "direct_asset_content_type": "video/webm",
+      "direct_asset_bytes": 4020061,
+      "direct_asset_mb": 3.83
+    },
+    {
+      "id": "usfws-bald-eagle-flight",
+      "title": "USFWS Bald Eagle (Haliaeetus leucocephalus) Wildlife Footage",
+      "category": "wildlife_organic_motion",
+      "source_agency": "USFWS",
+      "license": "US Federal Government Public Domain (17 U.S.C. § 105)",
+      "license_url": "https://www.fws.gov/guidance/policies-and-regulations",
+      "url": "https://archive.org/details/BaldEaglehaliaeetusLeucocephalus",
+      "discovery_endpoint": "https://archive.org/advancedsearch.php?q=creator:%22U.S.+Fish+and+Wildlife+Service%22+AND+mediatype:movies",
+      "recommended_labs": [
+        "neural-scene-lab",
+        "geofilms",
+        "story-harnesses"
+      ],
+      "learning_objectives": [
+        "non_human_pose_elasticity",
+        "avian_wing_optical_flow",
+        "feather_detail_denoising"
+      ],
+      "description": "Public-domain U.S. Fish and Wildlife Service natural-history video of Bald Eagle perched and airborne organic motion.",
+      "http_status": 200,
+      "verified_at": "2026-12-27T18:27:56Z",
+      "direct_asset_url": "https://archive.org/download/BaldEaglehaliaeetusLeucocephalus/Bald.wmvvideoX-ms-wmvObject_512kb.mp4",
+      "direct_asset_http_status": 200,
+      "direct_asset_content_type": "video/mp4",
+      "direct_asset_bytes": 8287715,
+      "direct_asset_mb": 7.9
+    },
+    {
+      "id": "usfws-cabeza-prieta-refuge",
+      "title": "USFWS Cabeza Prieta National Wildlife Refuge Desert Wilderness",
+      "category": "wildlife_organic_motion",
+      "source_agency": "USFWS",
+      "license": "US Federal Government Public Domain (17 U.S.C. § 105)",
+      "license_url": "https://www.fws.gov/guidance/policies-and-regulations",
+      "url": "https://archive.org/details/gov.fws.aws.3.6",
+      "discovery_endpoint": "https://archive.org/advancedsearch.php?q=creator:%22U.S.+Fish+and+Wildlife+Service%22+AND+mediatype:movies",
+      "recommended_labs": [
+        "geofilms",
+        "neural-scene-lab",
+        "story-harnesses"
+      ],
+      "learning_objectives": [
+        "desert_wildlife_tracking",
+        "heat_shimmer_optics",
+        "natural_lighting_grading"
+      ],
+      "description": "USFWS documentary showcasing Sonoran desert pronghorn, bighorn sheep, and arid canyon terrain.",
+      "http_status": 200,
+      "verified_at": "2026-12-27T18:27:56Z",
+      "direct_asset_url": "https://archive.org/download/gov.fws.aws.3.6/gov.fws.aws.3.6_512kb.mp4",
+      "direct_asset_http_status": 200,
+      "direct_asset_content_type": "video/mp4",
+      "direct_asset_bytes": 112926330,
+      "direct_asset_mb": 107.69
+    },
+    {
+      "id": "usfws-wildlife-refuge-system",
+      "title": "USFWS National Wildlife Refuge System Documentary",
+      "category": "wildlife_organic_motion",
+      "source_agency": "USFWS",
+      "license": "US Federal Government Public Domain (17 U.S.C. § 105)",
+      "license_url": "https://www.fws.gov/guidance/policies-and-regulations",
+      "url": "https://archive.org/details/gov.fws.aws.2.3",
+      "discovery_endpoint": "https://archive.org/advancedsearch.php?q=creator:%22U.S.+Fish+and+Wildlife+Service%22+AND+mediatype:movies",
+      "recommended_labs": [
+        "geofilms",
+        "story-harnesses",
+        "neural-scene-lab"
+      ],
+      "learning_objectives": [
+        "wetland_waterfowl_flocking",
+        "non_human_pose_elasticity",
+        "editorial_story_beats"
+      ],
+      "description": "Public-domain USFWS survey of wetlands, migratory waterfowl flocks, and coastal sanctuaries.",
+      "http_status": 200,
+      "verified_at": "2026-12-27T18:27:56Z",
+      "direct_asset_url": "https://archive.org/download/gov.fws.aws.2.3/gov.fws.aws.2.3_512kb.mp4",
+      "direct_asset_http_status": 200,
+      "direct_asset_content_type": "video/mp4",
+      "direct_asset_bytes": 51992312,
+      "direct_asset_mb": 49.58
+    },
+    {
+      "id": "nps-denali-wilderness",
+      "title": "NPS Denali Wilderness (Subarctic Wildlife & Alpine Motion)",
+      "category": "wildlife_organic_motion",
+      "source_agency": "NPS",
+      "license": "US Federal Government Public Domain (17 U.S.C. § 105)",
+      "license_url": "https://www.nps.gov/aboutus/disclaimer.htm",
+      "url": "https://archive.org/details/denaliwilderness",
+      "discovery_endpoint": "https://archive.org/advancedsearch.php?q=creator:%22National+Park+Service%22+AND+mediatype:movies",
+      "recommended_labs": [
+        "geofilms",
+        "neural-scene-lab",
+        "story-harnesses"
+      ],
+      "learning_objectives": [
+        "quadruped_gait_tracking",
+        "tundra_lighting_variation",
+        "depth_dibr_vr"
+      ],
+      "description": "National Park Service film featuring Alaskan wildlife movement across alpine tundra, braided glacial rivers, and mountains.",
+      "http_status": 200,
+      "verified_at": "2026-12-27T18:27:56Z",
+      "direct_asset_url": "https://archive.org/download/denaliwilderness/denaliwilderness.mp4",
+      "direct_asset_http_status": 200,
+      "direct_asset_content_type": "video/mp4",
+      "direct_asset_bytes": 169328763,
+      "direct_asset_mb": 161.48
+    },
+    {
+      "id": "nps-california-gray-whale",
+      "title": "NPS The California Gray Whale (Marine Migration & Fluid Motion)",
+      "category": "wildlife_organic_motion",
+      "source_agency": "NPS",
+      "license": "US Federal Government Public Domain (17 U.S.C. § 105)",
+      "license_url": "https://www.nps.gov/aboutus/disclaimer.htm",
+      "url": "https://archive.org/details/gov.ntis.ava01336vnb1",
+      "discovery_endpoint": "https://archive.org/advancedsearch.php?q=creator:%22National+Park+Service%22+AND+whale+AND+mediatype:movies",
+      "recommended_labs": [
+        "neural-scene-lab",
+        "phonk-studio",
+        "geofilms"
+      ],
+      "learning_objectives": [
+        "marine_mammal_fluid_interaction",
+        "non_human_pose_elasticity",
+        "ocean_surface_spray"
+      ],
+      "description": "National Park Service coastal marine documentary following gray whale surfacing, fluke hydrodynamics, and kelp ecosystems.",
+      "http_status": 200,
+      "verified_at": "2026-12-27T18:27:59Z",
+      "direct_asset_url": "https://archive.org/download/gov.ntis.ava01336vnb1/gov.ntis.ava01336vnb1_512kb.mp4",
+      "direct_asset_http_status": 200,
+      "direct_asset_content_type": "video/mp4",
+      "direct_asset_bytes": 97229573,
+      "direct_asset_mb": 92.73
+    },
+    {
+      "id": "nps-mount-rainier-fire-and-ice",
+      "title": "NPS Mount Rainier: Fire and Ice",
+      "category": "wildlife_organic_motion",
+      "source_agency": "NPS",
+      "license": "US Federal Government Public Domain (17 U.S.C. § 105)",
+      "license_url": "https://www.nps.gov/aboutus/disclaimer.htm",
+      "url": "https://archive.org/details/WaSeUMC8399FireandIceCorrected",
+      "discovery_endpoint": "https://archive.org/advancedsearch.php?q=creator:%22National+Park+Service%22+AND+glacier+AND+mediatype:movies",
+      "recommended_labs": [
+        "geofilms",
+        "story-harnesses",
+        "omnilayer"
+      ],
+      "learning_objectives": [
+        "subalpine_ecology_motion",
+        "glacier_meltwater_flow",
+        "cinema_color_grading"
+      ],
+      "description": "National Park Service film spanning volcanic geology, alpine meadows, glacial melt streams, and Pacific Northwest fauna.",
+      "http_status": 200,
+      "verified_at": "2026-12-27T18:27:57Z",
+      "direct_asset_url": "https://archive.org/download/WaSeUMC8399FireandIceCorrected/WaSeUMC_8-399_FireandIce_corrected.mp4",
+      "direct_asset_http_status": 200,
+      "direct_asset_content_type": "video/mp4",
+      "direct_asset_bytes": 580496715,
+      "direct_asset_mb": 553.6
+    },
+    {
+      "id": "nasa-iss-bird-migrations",
+      "title": "NASA: Space Station Images Trace Bird Migrations",
+      "category": "wildlife_organic_motion",
+      "source_agency": "NASA",
+      "license": "US Federal Government Public Domain (17 U.S.C. § 105)",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "url": "https://images.nasa.gov/details/jsc2021m000152_Space_Station_Images_Trace_Bird_Migrations-MP4",
+      "discovery_endpoint": "https://images-api.nasa.gov/search?media_type=video&q=Earth+from+Space+ISS",
+      "recommended_labs": [
+        "geofilms",
+        "story-harnesses",
+        "neural-scene-lab"
+      ],
+      "learning_objectives": [
+        "ecological_remote_sensing",
+        "avian_flocking_motion",
+        "multisource_compositing"
+      ],
+      "description": "NASA Johnson Space Center feature connecting ISS orbital Earth observations with seasonal bird migration corridors.",
+      "http_status": 200,
+      "verified_at": "2026-12-27T18:27:57Z",
+      "direct_asset_url": "https://images-assets.nasa.gov/video/jsc2021m000152_Space_Station_Images_Trace_Bird_Migrations-MP4/jsc2021m000152_Space_Station_Images_Trace_Bird_Migrations-MP4~mobile.mp4",
+      "direct_asset_http_status": 200,
+      "direct_asset_content_type": "video/mp4",
+      "direct_asset_bytes": 10283634,
+      "direct_asset_mb": 9.81
+    },
+    {
+      "id": "blender-studio-big-buck-bunny",
+      "title": "Blender Studio Open Movie: Big Buck Bunny",
+      "category": "3d_ground_truth_codec_benchmarks",
+      "source_agency": "Blender Studio",
+      "license": "CC-BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "url": "https://studio.blender.org/films/big-buck-bunny/",
+      "discovery_endpoint": "https://studio.blender.org/films/",
+      "recommended_labs": [
+        "neural-scene-lab",
+        "omnilayer",
+        "phonk-studio"
+      ],
+      "learning_objectives": [
+        "3d_fur_foliage_ground_truth",
+        "codec_rate_distortion",
+        "stereo_parallax"
+      ],
+      "description": "Canonical CC-BY 3.0 open-source 3D animated short with downloadable .blend assets, grass/fur geometry, and 60fps 4K masters.",
+      "http_status": 200,
+      "verified_at": "2026-12-27T18:27:58Z",
+      "direct_asset_url": null,
+      "direct_asset_http_status": null
+    },
+    {
+      "id": "blender-studio-sintel",
+      "title": "Blender Studio Open Movie: Sintel",
+      "category": "3d_ground_truth_codec_benchmarks",
+      "source_agency": "Blender Studio",
+      "license": "CC-BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "url": "https://studio.blender.org/films/sintel/",
+      "discovery_endpoint": "https://studio.blender.org/films/",
+      "recommended_labs": [
+        "neural-scene-lab",
+        "omnilayer",
+        "story-harnesses"
+      ],
+      "learning_objectives": [
+        "optical_flow_tracking",
+        "depth_dibr_vr",
+        "volumetric_snow_and_fire"
+      ],
+      "description": "Foundation dataset behind the MPI-Sintel optical flow and stereo depth benchmark; full 3D production scenes licensed CC-BY 3.0.",
+      "http_status": 200,
+      "verified_at": "2026-12-27T18:27:57Z",
+      "direct_asset_url": null,
+      "direct_asset_http_status": null
+    },
+    {
+      "id": "blender-studio-tears-of-steel",
+      "title": "Blender Studio Open Movie: Tears of Steel (Live-Action + 3D VFX)",
+      "category": "3d_ground_truth_codec_benchmarks",
+      "source_agency": "Blender Studio",
+      "license": "CC-BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "url": "https://studio.blender.org/films/tears-of-steel/",
+      "discovery_endpoint": "https://studio.blender.org/films/",
+      "recommended_labs": [
+        "omnilayer",
+        "neural-scene-lab",
+        "phonk-studio"
+      ],
+      "learning_objectives": [
+        "live_action_cg_compositing",
+        "camera_tracking_ground_truth",
+        "35mm_cinema_grading"
+      ],
+      "description": "4K live-action sci-fi short with open VFX plates, motion-tracking cameras, and Blender CGI overlays under CC-BY 3.0.",
+      "http_status": 200,
+      "verified_at": "2026-12-27T18:27:58Z",
+      "direct_asset_url": null,
+      "direct_asset_http_status": null
+    },
+    {
+      "id": "blender-studio-spring",
+      "title": "Blender Studio Open Movie: Spring",
+      "category": "3d_ground_truth_codec_benchmarks",
+      "source_agency": "Blender Studio",
+      "license": "CC-BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "url": "https://studio.blender.org/films/spring/",
+      "discovery_endpoint": "https://studio.blender.org/films/",
+      "recommended_labs": [
+        "neural-scene-lab",
+        "omnilayer",
+        "phonk-studio"
+      ],
+      "learning_objectives": [
+        "volumetric_fog_scattering",
+        "character_rig_deformations",
+        "depth_dibr_vr"
+      ],
+      "description": "CC-BY 4.0 Blender 2.8+ showcase featuring dense misty hills, stylized foliage wind dynamics, and clean expressive rigging.",
+      "http_status": 200,
+      "verified_at": "2026-12-27T18:27:59Z",
+      "direct_asset_url": null,
+      "direct_asset_http_status": null
+    },
+    {
+      "id": "blender-studio-charge",
+      "title": "Blender Studio Open Movie: Charge",
+      "category": "3d_ground_truth_codec_benchmarks",
+      "source_agency": "Blender Studio",
+      "license": "CC-BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "url": "https://studio.blender.org/films/charge/",
+      "discovery_endpoint": "https://studio.blender.org/films/",
+      "recommended_labs": [
+        "omnilayer",
+        "neural-scene-lab",
+        "phonk-studio"
+      ],
+      "learning_objectives": [
+        "emissive_pbr_lighting",
+        "cloth_and_spark_dynamics",
+        "hyper_real_shader_eval"
+      ],
+      "description": "Photorealistic dark-factory action short rendered in Cycles under CC-BY 4.0, ideal for hyper-real lighting & emissive neural shaders.",
+      "http_status": 200,
+      "verified_at": "2026-12-27T18:27:59Z",
+      "direct_asset_url": null,
+      "direct_asset_http_status": null
+    },
+    {
+      "id": "blender-studio-sprite-fright",
+      "title": "Blender Studio Open Movie: Sprite Fright",
+      "category": "3d_ground_truth_codec_benchmarks",
+      "source_agency": "Blender Studio",
+      "license": "CC-BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "url": "https://studio.blender.org/films/sprite-fright/",
+      "discovery_endpoint": "https://studio.blender.org/films/",
+      "recommended_labs": [
+        "neural-scene-lab",
+        "omnilayer",
+        "story-harnesses"
+      ],
+      "learning_objectives": [
+        "night_forest_bioluminescence",
+        "stylized_subsurface_skin",
+        "multi_character_motion"
+      ],
+      "description": "CC-BY 4.0 nocturnal woodland comedy-horror short with glowing sprites, dense foliage, and expressive multi-character animation.",
+      "http_status": 200,
+      "verified_at": "2026-12-27T18:27:59Z",
+      "direct_asset_url": null,
+      "direct_asset_http_status": null
+    },
+    {
+      "id": "xiph-derf-bus-qcif-15fps",
+      "title": "Xiph.org Derf Benchmark: Bus (QCIF 15fps Uncompressed Y4M)",
+      "category": "3d_ground_truth_codec_benchmarks",
+      "source_agency": "Xiph.org",
+      "license": "Xiph.org Open Research Test Media (BSD-like / Academic)",
+      "license_url": "https://media.xiph.org/video/derf/",
+      "url": "https://media.xiph.org/video/derf/#bus",
+      "direct_asset_url": "https://media.xiph.org/video/derf/y4m/bus_qcif_15fps.y4m",
+      "discovery_endpoint": "https://media.xiph.org/video/derf/",
+      "recommended_labs": [
+        "omnilayer",
+        "neural-scene-lab"
+      ],
+      "learning_objectives": [
+        "optical_flow_tracking",
+        "codec_rate_distortion",
+        "camera_pan_motion_vectors"
+      ],
+      "description": "Compact 2.85 MB uncompressed YUV4MPEG2 (.y4m) sequence tracking a fast-moving bus across high-frequency fence textures.",
+      "http_status": 200,
+      "verified_at": "2026-12-27T18:27:58Z",
+      "direct_asset_http_status": 200,
+      "direct_asset_bytes": 2851688,
+      "direct_asset_mb": 2.72
+    },
+    {
+      "id": "xiph-derf-coastguard-qcif",
+      "title": "Xiph.org Derf Benchmark: Coastguard (Uncompressed Y4M)",
+      "category": "3d_ground_truth_codec_benchmarks",
+      "source_agency": "Xiph.org",
+      "license": "Xiph.org Open Research Test Media (BSD-like / Academic)",
+      "license_url": "https://media.xiph.org/video/derf/",
+      "url": "https://media.xiph.org/video/derf/#coastguard",
+      "direct_asset_url": "https://media.xiph.org/video/derf/y4m/coastguard_qcif.y4m",
+      "discovery_endpoint": "https://media.xiph.org/video/derf/",
+      "recommended_labs": [
+        "omnilayer",
+        "phonk-studio",
+        "neural-scene-lab"
+      ],
+      "learning_objectives": [
+        "water_specular_ripples",
+        "optical_flow_tracking",
+        "codec_rate_distortion"
+      ],
+      "description": "Standard uncompressed Y4M water-surface and dual-vessel pan sequence widely used for PSNR/VMAF and temporal denoising benchmarks.",
+      "http_status": 200,
+      "verified_at": "2026-12-27T18:27:58Z",
+      "direct_asset_http_status": 200,
+      "direct_asset_bytes": 11406644,
+      "direct_asset_mb": 10.88
+    },
+    {
+      "id": "xiph-derf-ducks-take-off-720p50",
+      "title": "Xiph.org Derf Benchmark: Ducks Take Off (720p50 4:2:0 Y4M)",
+      "category": "3d_ground_truth_codec_benchmarks",
+      "source_agency": "Xiph.org",
+      "license": "Xiph.org Open Research Test Media (BSD-like / Academic)",
+      "license_url": "https://media.xiph.org/video/derf/",
+      "url": "https://media.xiph.org/video/derf/#ducks_take_off",
+      "direct_asset_url": "https://media.xiph.org/video/derf/y4m/ducks_take_off_420_720p50.y4m",
+      "discovery_endpoint": "https://media.xiph.org/video/derf/",
+      "recommended_labs": [
+        "phonk-studio",
+        "omnilayer",
+        "neural-scene-lab"
+      ],
+      "learning_objectives": [
+        "caustics_shader",
+        "high_entropy_water_splashes",
+        "codec_rate_distortion"
+      ],
+      "description": "Notoriously difficult 50 fps SVT/Xiph uncompressed water-ripple and wing-splash test sequence for encoder and neural denoiser stress testing.",
+      "http_status": 200,
+      "verified_at": "2026-12-27T18:27:58Z",
+      "direct_asset_http_status": 200,
+      "direct_asset_bytes": 691203035,
+      "direct_asset_mb": 659.18
+    },
+    {
+      "id": "xiph-derf-crowd-run-1080p50",
+      "title": "Xiph.org Derf Benchmark: Crowd Run (1080p50 Uncompressed Y4M)",
+      "category": "3d_ground_truth_codec_benchmarks",
+      "source_agency": "Xiph.org",
+      "license": "Xiph.org Open Research Test Media (BSD-like / Academic)",
+      "license_url": "https://media.xiph.org/video/derf/",
+      "url": "https://media.xiph.org/video/derf/#crowd_run",
+      "direct_asset_url": "https://media.xiph.org/video/derf/y4m/crowd_run_1080p50.y4m",
+      "discovery_endpoint": "https://media.xiph.org/video/derf/",
+      "recommended_labs": [
+        "neural-scene-lab",
+        "omnilayer"
+      ],
+      "learning_objectives": [
+        "multi_human_occlusion_tracking",
+        "optical_flow_tracking",
+        "codec_rate_distortion"
+      ],
+      "description": "1080p50 uncompressed crowd-motion reference sequence testing dense multi-person motion vectors, occlusions, and temporal stability.",
+      "http_status": 200,
+      "verified_at": "2026-12-27T18:27:59Z",
+      "direct_asset_http_status": 200,
+      "direct_asset_bytes": 1555203036,
+      "direct_asset_mb": 1483.16
+    },
+    {
+      "id": "nara-moonwalk-one-1970",
+      "title": "NARA: Moonwalk One (ca. 1970, 35mm Archival Apollo Film)",
+      "category": "historical_archival_film",
+      "source_agency": "NARA",
+      "license": "US Federal Government Public Domain (17 U.S.C. § 105)",
+      "license_url": "https://www.archives.gov/research/motion-pictures",
+      "url": "https://archive.org/details/gov.archives.arc.1257628",
+      "discovery_endpoint": "https://archive.org/advancedsearch.php?q=creator:%22National+Archives%22+AND+mediatype:movies",
+      "recommended_labs": [
+        "story-harnesses",
+        "omnilayer",
+        "geofilms"
+      ],
+      "learning_objectives": [
+        "film_grain_restoration",
+        "35mm_photochemical_color",
+        "archival_lower_thirds"
+      ],
+      "description": "National Archives 35mm NASA/USIA documentary of Apollo 11 featuring authentic celluloid halation, grain structure, and archival telemetry.",
+      "http_status": 200,
+      "verified_at": "2026-12-27T18:28:01Z",
+      "direct_asset_url": "https://archive.org/download/gov.archives.arc.1257628/gov.archives.arc.1257628_512kb.mp4",
+      "direct_asset_http_status": 200,
+      "direct_asset_content_type": "video/mp4",
+      "direct_asset_bytes": 412693112,
+      "direct_asset_mb": 393.57
+    },
+    {
+      "id": "nara-story-of-hoover-dam",
+      "title": "NARA: The Story of Hoover Dam (Archival Engineering Film)",
+      "category": "historical_archival_film",
+      "source_agency": "NARA",
+      "license": "US Federal Government Public Domain (17 U.S.C. § 105)",
+      "license_url": "https://www.archives.gov/research/motion-pictures",
+      "url": "https://archive.org/details/gov.archives.arc.37058",
+      "discovery_endpoint": "https://archive.org/advancedsearch.php?q=creator:%22National+Archives%22+AND+mediatype:movies",
+      "recommended_labs": [
+        "story-harnesses",
+        "geofilms",
+        "omnilayer"
+      ],
+      "learning_objectives": [
+        "film_grain_restoration",
+        "monochrome_contrast_grading",
+        "archival_lower_thirds"
+      ],
+      "description": "National Archives black-and-white civil engineering chronicle of Colorado River diversion tunnels and concrete dam construction.",
+      "http_status": 200,
+      "verified_at": "2026-12-27T18:27:59Z",
+      "direct_asset_url": "https://archive.org/download/gov.archives.arc.37058/gov.archives.arc.37058_512kb.mp4",
+      "direct_asset_http_status": 200,
+      "direct_asset_content_type": "video/mp4",
+      "direct_asset_bytes": 119538585,
+      "direct_asset_mb": 114.0
+    },
+    {
+      "id": "nara-battle-of-midway-1942",
+      "title": "NARA: The Battle of Midway (1942 Archival 16mm Kodachrome)",
+      "category": "historical_archival_film",
+      "source_agency": "NARA",
+      "license": "US Federal Government Public Domain (17 U.S.C. § 105)",
+      "license_url": "https://www.archives.gov/research/motion-pictures",
+      "url": "https://archive.org/details/gov.archives.arc.13196",
+      "discovery_endpoint": "https://archive.org/advancedsearch.php?q=creator:%22National+Archives%22+AND+mediatype:movies",
+      "recommended_labs": [
+        "story-harnesses",
+        "omnilayer"
+      ],
+      "learning_objectives": [
+        "kodachrome_color_restoration",
+        "film_grain_restoration",
+        "temporal_flicker_removal"
+      ],
+      "description": "U.S. Navy / NARA 1942 Kodachrome archival documentary exhibiting classic 16mm dye-coupler color response and optical weave.",
+      "http_status": 200,
+      "verified_at": "2026-12-27T18:28:00Z",
+      "direct_asset_url": "https://archive.org/download/gov.archives.arc.13196/gov.archives.arc.13196_512kb.mp4",
+      "direct_asset_http_status": 200,
+      "direct_asset_content_type": "video/mp4",
+      "direct_asset_bytes": 116500807,
+      "direct_asset_mb": 111.1
+    },
+    {
+      "id": "nasa-apollo11-16mm-onboard",
+      "title": "NASA Apollo 11 16mm Onboard DAC Flight Film",
+      "category": "historical_archival_film",
+      "source_agency": "NASA",
+      "license": "US Federal Government Public Domain (17 U.S.C. § 105)",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "url": "https://archive.org/details/Apollo1116mmOnboardFilm",
+      "discovery_endpoint": "https://archive.org/advancedsearch.php?q=collection:nasa+AND+mediatype:movies",
+      "recommended_labs": [
+        "story-harnesses",
+        "geofilms",
+        "omnilayer"
+      ],
+      "learning_objectives": [
+        "16mm_low_fps_interpolation",
+        "film_grain_restoration",
+        "lunar_descent_parallax"
+      ],
+      "description": "Raw 16mm Data Acquisition Camera footage shot through the Lunar Module window during Apollo 11 descent and docking.",
+      "http_status": 200,
+      "verified_at": "2026-12-27T18:28:01Z",
+      "direct_asset_url": "https://archive.org/download/Apollo1116mmOnboardFilm/apollo11_6_1_512kb.mp4",
+      "direct_asset_http_status": 200,
+      "direct_asset_content_type": "video/mp4",
+      "direct_asset_bytes": 350636310,
+      "direct_asset_mb": 334.39
+    },
+    {
+      "id": "prelinger-about-bananas-1935",
+      "title": "Prelinger Archives: About Bananas (1935 Public Domain Film)",
+      "category": "historical_archival_film",
+      "source_agency": "Prelinger Archives (Internet Archive)",
+      "license": "Public Domain (Prelinger / Internet Archive)",
+      "license_url": "https://creativecommons.org/licenses/publicdomain/",
+      "url": "https://archive.org/details/AboutBan1935",
+      "discovery_endpoint": "https://archive.org/advancedsearch.php?q=collection:prelinger+AND+mediatype:movies+AND+licenseurl:*publicdomain*",
+      "recommended_labs": [
+        "story-harnesses",
+        "omnilayer"
+      ],
+      "learning_objectives": [
+        "film_grain_restoration",
+        "archival_scratch_inpainting",
+        "archival_lower_thirds"
+      ],
+      "description": "1935 Castle Films public-domain educational reel from the Prelinger collection demonstrating early 16mm monochrome tone curves.",
+      "http_status": 200,
+      "verified_at": "2026-12-27T18:28:02Z",
+      "direct_asset_url": "https://archive.org/download/AboutBan1935/AboutBan1935_512kb.mp4",
+      "direct_asset_http_status": 200,
+      "direct_asset_content_type": "video/mp4",
+      "direct_asset_bytes": 45941165,
+      "direct_asset_mb": 43.81
+    },
+    {
+      "id": "prelinger-doctor-in-industry-1946",
+      "title": "Prelinger Archives: Doctor in Industry (1946 Public Domain Film)",
+      "category": "historical_archival_film",
+      "source_agency": "Prelinger Archives (Internet Archive)",
+      "license": "Public Domain (Prelinger / Internet Archive)",
+      "license_url": "https://creativecommons.org/licenses/publicdomain/",
+      "url": "https://archive.org/details/Doctorin1946",
+      "discovery_endpoint": "https://archive.org/advancedsearch.php?q=collection:prelinger+AND+mediatype:movies+AND+licenseurl:*publicdomain*",
+      "recommended_labs": [
+        "story-harnesses",
+        "omnilayer"
+      ],
+      "learning_objectives": [
+        "film_grain_restoration",
+        "studio_chiaroscuro_lighting",
+        "archival_lower_thirds"
+      ],
+      "description": "1946 Jam Handy industrial drama in the Prelinger public-domain archive with high-contrast monochrome tungsten lighting.",
+      "http_status": 200,
+      "verified_at": "2026-12-27T18:28:02Z",
+      "direct_asset_url": "https://archive.org/download/Doctorin1946/Doctorin1946_512kb.mp4",
+      "direct_asset_http_status": 200,
+      "direct_asset_content_type": "video/mp4",
+      "direct_asset_bytes": 79505515,
+      "direct_asset_mb": 75.82
+    },
+    {
+      "id": "usace-success-story-archival",
+      "title": "USACE: Success Story (U.S. Army Corps of Engineers Archival Film)",
+      "category": "historical_archival_film",
+      "source_agency": "USACE",
+      "license": "US Federal Government Public Domain (17 U.S.C. § 105)",
+      "license_url": "https://www.usace.army.mil/Media/",
+      "url": "https://archive.org/details/0859_Success_Story_10_33_22_18",
+      "discovery_endpoint": "https://archive.org/advancedsearch.php?q=creator:%22U.S.+Army+Corps+of+Engineers%22+AND+mediatype:movies",
+      "recommended_labs": [
+        "story-harnesses",
+        "geofilms"
+      ],
+      "learning_objectives": [
+        "archival_hydrology_footage",
+        "film_grain_restoration",
+        "archival_lower_thirds"
+      ],
+      "description": "Public-domain U.S. Army Corps of Engineers documentary chronicling civil infrastructure and river-basin engineering.",
+      "http_status": 200,
+      "verified_at": "2026-12-27T18:28:08Z",
+      "direct_asset_url": "https://archive.org/download/0859_Success_Story_10_33_22_18/0859_Success_Story_10_33_22_18_3mb.mp4",
+      "direct_asset_http_status": 200,
+      "direct_asset_content_type": "video/mp4",
+      "direct_asset_bytes": 697231952,
+      "direct_asset_mb": 664.93
+    },
+    {
+      "id": "nara-motion-pictures-portal",
+      "title": "NARA Moving Image and Sound Holdings Reference Portal",
+      "category": "historical_archival_film",
+      "source_agency": "NARA",
+      "license": "US Federal Government Public Domain (17 U.S.C. § 105)",
+      "license_url": "https://www.archives.gov/research/motion-pictures",
+      "url": "https://www.archives.gov/research/motion-pictures",
+      "discovery_endpoint": "https://www.archives.gov/research/motion-pictures",
+      "recommended_labs": [
+        "story-harnesses",
+        "geofilms",
+        "omnilayer"
+      ],
+      "learning_objectives": [
+        "archival_provenance_verification",
+        "film_grain_restoration",
+        "newspaper_documentary_broll"
+      ],
+      "description": "Official National Archives guide to public-domain US federal motion pictures, newsreels, and digitized archival film holdings.",
+      "http_status": 200,
+      "verified_at": "2026-12-27T18:28:00Z",
+      "direct_asset_url": null,
+      "direct_asset_http_status": null
+    }
+  ]
+}

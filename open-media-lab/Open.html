@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Teleion Open &amp; Government Media Lab — Interactive Catalog &amp; Variation Workbench</title>
+<style>
+  :root {
+    --bg: #070b14;
+    --panel: #0d1424;
+    --panel-2: #121c33;
+    --border: #233252;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --cyan: #38bdf8;
+    --emerald: #4ade80;
+    --amber: #fbbf24;
+    --orange: #f97316;
+    --rose: #f43f5e;
+    --violet: #c084fc;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    background: radial-gradient(circle at top right, #111d38 0%, var(--bg) 52%);
+    color: var(--text);
+    line-height: 1.5;
+  }
+  a { color: var(--cyan); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 1380px; margin: 0 auto; padding: 24px 20px 64px; }
+  header.hero {
+    background: linear-gradient(135deg, rgba(16,28,52,0.95), rgba(10,16,30,0.95));
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--cyan);
+    border-radius: 14px;
+    padding: 24px 26px;
+    margin-bottom: 22px;
+  }
+  .eyebrow {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--cyan);
+    font-weight: 700;
+  }
+  h1 { margin: 6px 0 10px; font-size: 28px; letter-spacing: -0.02em; }
+  .sub { margin: 0; color: var(--muted); max-width: 920px; font-size: 14.5px; }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+    gap: 12px;
+    margin-top: 18px;
+  }
+  .kpi {
+    background: rgba(8, 13, 25, 0.85);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .kpi .val { font-size: 22px; font-weight: 800; color: #f8fafc; }
+  .kpi .lbl { font-size: 11.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+  .kpi.ok .val { color: var(--emerald); }
+  .kpi.cyan .val { color: var(--cyan); }
+  .kpi.amber .val { color: var(--amber); }
+
+  nav.tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 18px 0 22px;
+  }
+  .tab-btn {
+    background: var(--panel);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 9px 16px;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .tab-btn:hover { border-color: var(--cyan); }
+  .tab-btn.active {
+    background: var(--cyan);
+    color: #06101f;
+    border-color: var(--cyan);
+  }
+  section.view { display: none; }
+  section.view.active { display: block; }
+
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin-bottom: 18px;
+  }
+  .card h2 { margin: 0 0 8px; font-size: 19px; }
+  .card h3 { margin: 0 0 8px; font-size: 15.5px; }
+  .muted { color: var(--muted); font-size: 13.5px; }
+
+  /* Filter Controls */
+  .controls {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  @media (max-width: 820px) { .controls { grid-template-columns: 1fr; } }
+  input[type="search"], select {
+    width: 100%;
+    background: #080e1c;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 13.5px;
+  }
+  .chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin: 8px 0;
+    align-items: center;
+  }
+  .chip-label {
+    font-size: 11.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    margin-right: 4px;
+    font-weight: 700;
+  }
+  .chip {
+    background: var(--panel-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 5px 11px;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .chip.active {
+    background: rgba(56, 189, 248, 0.2);
+    border-color: var(--cyan);
+    color: #e0f2fe;
+    font-weight: 700;
+  }
+  .toggle-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(35, 50, 82, 0.7);
+    font-size: 13px;
+  }
+  .toggle-row label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+
+  /* Catalog Grid */
+  .catalog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+    gap: 14px;
+  }
+  .item-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 15px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .item-card:hover { border-color: #38588f; }
+  .item-top { display: flex; justify-content: space-between; gap: 8px; align-items: flex-start; }
+  .item-title { font-weight: 700; font-size: 15px; color: #f8fafc; }
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    white-space: nowrap;
+  }
+  .badge.ok { background: rgba(74, 222, 128, 0.14); color: var(--emerald); border-color: rgba(74, 222, 128, 0.35); }
+  .badge.pd { background: rgba(56, 189, 248, 0.14); color: #7dd3fc; border-color: rgba(56, 189, 248, 0.35); }
+  .badge.cc { background: rgba(251, 191, 36, 0.14); color: var(--amber); border-color: rgba(251, 191, 36, 0.35); }
+  .badge.lab { background: rgba(192, 132, 252, 0.13); color: #d8b4fe; border-color: rgba(192, 132, 252, 0.3); }
+  .badge.obj { background: #0a1020; color: var(--muted); font-weight: 500; }
+  .tags { display: flex; flex-wrap: wrap; gap: 5px; }
+  .item-actions {
+    margin-top: auto;
+    padding-top: 8px;
+    border-top: 1px solid rgba(35, 50, 82, 0.55);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    font-size: 12.5px;
+  }
+  .btn-link {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    color: var(--cyan);
+    font-weight: 600;
+    font-size: 12px;
+  }
+  .btn-link.direct { border-color: rgba(74, 222, 128, 0.4); color: var(--emerald); }
+
+  /* Lab Media Preview */
+  .media-img {
+    width: 100%;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    display: block;
+    cursor: zoom-in;
+    background: #050811;
+  }
+  .media-video {
+    width: 100%;
+    max-width: 960px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    display: block;
+    background: #050811;
+  }
+  .telemetry-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+    gap: 14px;
+    margin-top: 14px;
+  }
+  table.data {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+    margin-top: 10px;
+  }
+  table.data th, table.data td {
+    padding: 7px 8px;
+    border-bottom: 1px solid rgba(35, 50, 82, 0.65);
+    text-align: left;
+  }
+  table.data th { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; }
+  .code-pill {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11.5px;
+    background: #080e1c;
+    padding: 2px 6px;
+    border-radius: 5px;
+    border: 1px solid var(--border);
+  }
+  .lightbox {
+    position: fixed; inset: 0; background: rgba(3, 6, 14, 0.92);
+    display: none; align-items: center; justify-content: center;
+    padding: 20px; z-index: 999; cursor: zoom-out;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-width: 96vw; max-height: 94vh; border-radius: 8px; border: 1px solid var(--cyan); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="eyebrow">Teleion Open Media Lab &middot; Public-Domain &amp; Open Benchmark Research Workbench</div>
+    <h1>US Federal Public-Domain &amp; Open Video Catalog + Multi-Variation Render Lab</h1>
+    <p class="sub">
+      Offline-ready explorer of <strong>47 live HTTP-200 verified</strong> US Federal Government
+      (<span class="code-pill">17 U.S.C. &sect; 105</span>: NASA, NASA SVS, NOAA, USGS, USFWS, NPS, NARA, USACE) and open-license
+      (CC0, CC-BY 3.0/4.0, Prelinger PD, Xiph.org Derf) video assets, paired with real FFmpeg multi-variation renders,
+      visual telemetry, cross-lab story provenance, and validated Teleion Intel drafts.
+    </p>
+    <div class="kpi-grid">
+      <div class="kpi ok"><div class="val">47 / 47</div><div class="lbl">Live HTTP-200 Sources</div></div>
+      <div class="kpi cyan"><div class="val">34</div><div class="lbl">Verified Direct Assets</div></div>
+      <div class="kpi"><div class="val">15.17 MB</div><div class="lbl">3 Real Clips Downloaded (&le;25 MB)</div></div>
+      <div class="kpi ok"><div class="val">0s Black</div><div class="lbl">Showcase MP4 (2.92 MB)</div></div>
+      <div class="kpi amber"><div class="val">89.88 avg</div><div class="lbl">Intel Bits (8/8 Valid, 0 Exists)</div></div>
+      <div class="kpi ok"><div class="val">8 / 8</div><div class="lbl">NASA Story Claims Verified</div></div>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="catalog">1. Public-Domain Video Catalog (47)</button>
+    <button class="tab-btn" data-tab="lab">2. Real Multi-Variation Render Lab (3 Clips &times; 5 Looks)</button>
+    <button class="tab-btn" data-tab="crosslab">3. Cross-Lab Story Ingest &amp; Staged Intel Bits (8)</button>
+  </nav>
+
+  <!-- TAB 1: CATALOG -->
+  <section id="tab-catalog" class="view active">
+    <div class="card">
+      <div class="controls">
+        <input id="q" type="search" placeholder="Search titles, NASA/NOAA/USGS/Blender/Xiph, learning objectives (e.g. caustics, blackbody, optical_flow)..." />
+        <select id="agencyFilter"><option value="">All Agencies / Sources</option></select>
+        <select id="licenseFilter"><option value="">All Open / Public-Domain Licenses</option></select>
+      </div>
+      <div class="chip-row" id="catChips"><span class="chip-label">Category:</span></div>
+      <div class="chip-row" id="labChips"><span class="chip-label">Teleion Lab:</span></div>
+      <div class="toggle-row">
+        <div>
+          <label><input type="checkbox" id="directOnly" /> Direct downloadable media URL only</label>
+          &nbsp;&nbsp;
+          <label><input type="checkbox" id="under12mb" /> Cap-ready (&le; 12 MB direct download)</label>
+        </div>
+        <div class="muted" id="resultCount">Showing 0 sources</div>
+      </div>
+    </div>
+    <div class="catalog-grid" id="catalogGrid"></div>
+  </section>
+
+  <!-- TAB 2: MULTI-VARIATION LAB -->
+  <section id="tab-lab" class="view">
+    <div class="card">
+      <h2>Master 3&times;5 Multi-Variation Contact Sheet (Click to Zoom)</h2>
+      <p class="muted">
+        Rendered live from 3 downloaded public-domain clips (NASA ISS Earth Views, USGS K&#299;lauea Lava Churning, Xiph.org Derf Uncompressed Y4M Bus)
+        comparing <strong>Original Reference</strong> against 4 shader/look passes: <em>Bioluminescent Night Caustics</em>,
+        <em>35mm Kodak Cinema Grade</em>, <em>Thermal + Sobel Edge Telemetry</em>, and <em>Pseudo-Stereo Red-Cyan Anaglyph Parallax</em>.
+      </p>
+      <img id="contactImg" class="media-img" src="outputs/gov_media_variations_contact_sheet.png" alt="Teleion Open Media Lab Multi-Variation Contact Sheet" />
+    </div>
+
+    <div class="card">
+      <h2>Animated 2&times;3 H.264 Multi-Variation Showcase (13.5s &middot; 1280&times;720 &middot; 2.92 MB &middot; 0s Black)</h2>
+      <p class="muted">
+        Five synchronized animated shader variations + real-time Source Telemetry &amp; License Card playing continuously with 0 black frames verified via FFmpeg <span class="code-pill">blackdetect</span>.
+      </p>
+      <video class="media-video" controls playsinline preload="metadata" poster="outputs/gov_media_variations_contact_sheet.png">
+        <source src="outputs/Gov-Open-Media-Variations-Showcase.mp4" type="video/mp4" />
+        Your browser does not support embedded MP4 playback. Open <a href="outputs/Gov-Open-Media-Variations-Showcase.mp4">Gov-Open-Media-Variations-Showcase.mp4</a> directly.
+      </video>
+    </div>
+
+    <div class="telemetry-grid" id="telemetryGrid"></div>
+  </section>
+
+  <!-- TAB 3: CROSS-LAB & INTEL -->
+  <section id="tab-crosslab" class="view">
+    <div class="card">
+      <h2>Cross-Lab Story Ingestion Verification (<span class="code-pill">article-to-story</span>)</h2>
+      <p class="muted">
+        Live NASA SVS #3827 (<em>Perpetual Ocean</em>) public-domain scientific documentation ingested end-to-end through Teleion's
+        <span class="code-pill">story-harnesses</span> pipeline with zero hallucinated figures and 100% SHA-256 character-offset claim anchoring.
+      </p>
+      <div class="tags" style="margin:10px 0 14px;">
+        <span class="badge ok">all_passed: true</span>
+        <span class="badge pd">Claims Verified: 8/8</span>
+        <span class="badge cc">License: US Federal Government Public Domain (17 U.S.C. § 105)</span>
+        <span class="badge obj">SHA-256: d16f2188937bff71...</span>
+      </div>
+      <div class="item-actions" style="border-top:none;padding-top:0;">
+        <a class="btn-link direct" href="outputs/story_ingest_demo/storyboard.html" target="_blank" rel="noopener">Open Interactive Storyboard Viewer &rarr;</a>
+        <a class="btn-link" href="outputs/story_ingest_demo/provenance.json" target="_blank" rel="noopener">View provenance.json</a>
+        <a class="btn-link" href="outputs/story_ingest_demo/shot-list.csv" target="_blank" rel="noopener">View shot-list.csv</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Staged Teleion Intel Bits — Non-Saving <span class="code-pill">POST /bits/check</span> Scorecard</h2>
+      <p class="muted">
+        Staged locally in <span class="code-pill">intel/open_media_bits_draft.json</span> (zero live writes performed).
+        Verified against non-saving <span class="code-pill">POST https://intel.teleionlabs.com/bits/check</span>:
+        <strong>8/8 valid</strong>,
+        <strong>0 already_exists</strong>,
+        <strong>avg value_score 89.88</strong> (range 85&ndash;93).
+      </p>
+      <table class="data" id="intelTable">
+        <thead>
+          <tr><th>Score</th><th>Status</th><th>Title &amp; Topic</th><th>Kind</th><th>Primary Source</th><th>ES Bridge</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+</div>
+
+<div class="lightbox" id="lightbox"><img id="lightboxImg" alt="Zoomed contact sheet" /></div>
+
+<script>
+const CATALOG = {"schema_version": "1.0.0", "generated_at": "2026-12-27T18:28:13Z", "license_policy": "US Federal Government Public Domain (17 U.S.C. § 105), CC0, CC-BY 3.0/4.0, Prelinger PD, and Xiph.org Open Benchmark Media only.", "categories": {"earth_space_motion_optics": "Earth & Space Motion / Optics", "water_bioluminescence_fluids": "Water, Bioluminescence & Fluid Physics", "lava_terrain_weather_volcanology": "Lava, Terrain, Weather & Volcanology", "wildlife_organic_motion": "Wildlife & Organic Motion", "3d_ground_truth_codec_benchmarks": "3D Ground-Truth & Video Codec Benchmarks", "historical_archival_film": "Historical / Archival Film"}, "summary": {"total_sources": 47, "verified_http_200_count": 47, "verified_direct_assets_count": 34, "dropped_non_200_count": 0, "by_category": {"earth_space_motion_optics": 7, "water_bioluminescence_fluids": 7, "lava_terrain_weather_volcanology": 8, "wildlife_organic_motion": 7, "3d_ground_truth_codec_benchmarks": 10, "historical_archival_film": 8}, "by_agency": {"Blender Studio": 6, "NARA": 4, "NASA": 4, "NASA / USGS Landsat": 1, "NASA Goddard": 2, "NASA JPL": 2, "NASA Marshall": 1, "NASA SVS": 4, "NOAA NCEI": 1, "NOAA Ocean Exploration": 3, "NPS": 3, "Prelinger Archives (Internet Archive)": 2, "USACE": 1, "USFWS": 3, "USGS": 5, "Wikimedia Commons (CC0)": 1, "Xiph.org": 4}, "by_license": {"CC-BY 3.0": 3, "CC-BY 4.0": 3, "CC0 1.0 Universal": 1, "Public Domain (Prelinger / Internet Archive)": 2, "US Federal Government Public Domain (17 U.S.C. § 105)": 34, "Xiph.org Open Research Test Media (BSD-like / Academic)": 4}}, "dropped": [], "entries": [{"id": "nasa-iss-earth-views-2019", "title": "Earth Views from the International Space Station", "category": "earth_space_motion_optics", "source_agency": "NASA", "license": "US Federal Government Public Domain (17 U.S.C. § 105)", "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/", "url": "https://images.nasa.gov/details/Earth%20Views%20from%20the%20International%20Space%20Station", "discovery_endpoint": "https://images-api.nasa.gov/search?media_type=video&q=International+Space+Station+Earth", "recommended_labs": ["geofilms", "omnilayer", "neural-scene-lab", "phonk-studio"], "learning_objectives": ["orbital_parallax", "atmospheric_limb_scattering", "optical_flow_tracking", "depth_dibr_vr"], "description": "High-definition ISS orbital flyover of Earth's curved limb, atmospheric Rayleigh glow, cloud tops, and surface relief.", "http_status": 200, "verified_at": "2026-12-27T18:27:53Z", "direct_asset_url": "https://images-assets.nasa.gov/video/Earth%20Views%20from%20the%20International%20Space%20Station/Earth%20Views%20from%20the%20International%20Space%20Station~mobile.mp4", "direct_asset_http_status": 200, "direct_asset_content_type": "video/mp4", "direct_asset_bytes": 7957833, "direct_asset_mb": 7.59}, {"id": "nasa-artemis-i-launch-collage", "title": "Artemis I Launch Collage", "category": "earth_space_motion_optics", "source_agency": "NASA", "license": "US Federal Government Public Domain (17 U.S.C. § 105)", "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/", "url": "https://images.nasa.gov/details/A1Launch", "discovery_endpoint": "https://images-api.nasa.gov/search?media_type=video&q=Artemis+launch", "recommended_labs": ["omnilayer", "phonk-studio", "story-harnesses"], "learning_objectives": ["emissive_blackbody", "volumetric_plume_smoke", "high_dynamic_range_bloom", "motion_blur_tracking"], "description": "Multi-angle night launch montage of NASA's Space Launch System (SLS) rocket for Artemis I with intense exhaust illumination and shock plumes.", "http_status": 200, "verified_at": "2026-12-27T18:27:53Z", "direct_asset_url": "https://images-assets.nasa.gov/video/A1Launch/A1Launch~preview.mp4", "direct_asset_http_status": 200, "direct_asset_content_type": "video/mp4", "direct_asset_bytes": 4493927, "direct_asset_mb": 4.29}, {"id": "nasa-aurora-steve-2018", "title": "The Aurora Named STEVE (Strong Thermal Emission Velocity Enhancement)", "category": "earth_space_motion_optics", "source_agency": "NASA Goddard", "license": "US Federal Government Public Domain (17 U.S.C. § 105)", "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/", "url": "https://images.nasa.gov/details/GSFC_20180314_Aurora_m12865_Steve", "discovery_endpoint": "https://images-api.nasa.gov/search?media_type=video&q=aurora", "recommended_labs": ["phonk-studio", "omnilayer", "geofilms"], "learning_objectives": ["bioluminescent_spectral_glow", "low_light_denoising", "volumetric_ribbons"], "description": "NASA Goddard visualization and night-sky optical footage of purple/emerald STEVE sub-auroral atmospheric plasma emissions.", "http_status": 200, "verified_at": "2026-12-27T18:27:53Z", "direct_asset_url": "https://images-assets.nasa.gov/video/GSFC_20180314_Aurora_m12865_Steve/GSFC_20180314_Aurora_m12865_Steve~mobile.mp4", "direct_asset_http_status": 200, "direct_asset_content_type": "video/mp4", "direct_asset_bytes": 5577438, "direct_asset_mb": 5.32}, {"id": "nasa-jpl-ingenuity-first-flight", "title": "Ingenuity Mars Helicopter First Flight", "category": "earth_space_motion_optics", "source_agency": "NASA JPL", "license": "US Federal Government Public Domain (17 U.S.C. § 105)", "license_url": "https://www.jpl.nasa.gov/jpl-image-use-policy/", "url": "https://images.nasa.gov/details/JPL-20210323-TECHf-0001-Helicopter%20First%20Flight%20VF", "discovery_endpoint": "https://images-api.nasa.gov/search?media_type=video&q=Mars+Ingenuity+helicopter", "recommended_labs": ["story-harnesses", "geofilms", "neural-scene-lab"], "learning_objectives": ["dust_particle_optics", "planetary_regolith_shading", "optical_flow_tracking"], "description": "JPL video documenting Ingenuity's powered aerodynamic flight in Jezero Crater's thin Martian atmosphere.", "http_status": 200, "verified_at": "2026-12-27T18:27:53Z", "direct_asset_url": "https://images-assets.nasa.gov/video/JPL-20210323-TECHf-0001-Helicopter%20First%20Flight%20VF/JPL-20210323-TECHf-0001-Helicopter%20First%20Flight%20VF~mobile.mp4", "direct_asset_http_status": 200, "direct_asset_content_type": "video/mp4", "direct_asset_bytes": 32666999, "direct_asset_mb": 31.15}, {"id": "nasa-jpl-perseverance-drives-mars", "title": "How Perseverance Drives on Mars", "category": "earth_space_motion_optics", "source_agency": "NASA JPL", "license": "US Federal Government Public Domain (17 U.S.C. § 105)", "license_url": "https://www.jpl.nasa.gov/jpl-image-use-policy/", "url": "https://images.nasa.gov/details/JPL-20220405-M2020f-0001-How%20Perseverance%20Drives%20on%20Mars-1080cc", "discovery_endpoint": "https://images-api.nasa.gov/search?media_type=video&q=Perseverance+Mars", "recommended_labs": ["neural-scene-lab", "geofilms", "story-harnesses"], "learning_objectives": ["stereo_navcam_depth", "terrain_slam_reconstruction", "depth_dibr_vr"], "description": "Autonomous Martian navigation and stereo-camera hazard avoidance demonstration from NASA's Perseverance rover.", "http_status": 200, "verified_at": "2026-12-27T18:27:53Z", "direct_asset_url": "https://images-assets.nasa.gov/video/JPL-20220405-M2020f-0001-How%20Perseverance%20Drives%20on%20Mars-1080cc/JPL-20220405-M2020f-0001-How%20Perseverance%20Drives%20on%20Mars-1080cc~mobile.mp4", "direct_asset_http_status": 200, "direct_asset_content_type": "video/mp4", "direct_asset_bytes": 6850518, "direct_asset_mb": 6.53}, {"id": "nasa-svs-sdo-decade-of-sun", "title": "A Decade of Sun (Solar Dynamics Observatory 4K Corona)", "category": "earth_space_motion_optics", "source_agency": "NASA SVS", "license": "US Federal Government Public Domain (17 U.S.C. § 105)", "license_url": "https://svs.gsfc.nasa.gov/help/", "url": "https://svs.gsfc.nasa.gov/13641/", "direct_asset_url": "https://svs.gsfc.nasa.gov/vis/a010000/a013600/a013641/SDO_10_Year_Sun_4k_100mbps.mp4", "discovery_endpoint": "https://svs.gsfc.nasa.gov/13641/", "recommended_labs": ["omnilayer", "phonk-studio", "geofilms"], "learning_objectives": ["emissive_blackbody", "plasma_filament_turbulence", "temporal_denoising"], "description": "Extreme-ultraviolet (17.1 nm) time-lapse of solar corona loops, coronal mass ejections, and sunspot cycles captured by SDO.", "http_status": 200, "verified_at": "2026-12-27T18:27:53Z", "direct_asset_http_status": 200, "direct_asset_content_type": "video/mp4", "direct_asset_bytes": 46088345625, "direct_asset_mb": 43953.27}, {"id": "nasa-svs-cgi-moon-kit", "title": "NASA SVS CGI Moon Kit (Lunar Libration & Optical Relief)", "category": "earth_space_motion_optics", "source_agency": "NASA SVS", "license": "US Federal Government Public Domain (17 U.S.C. § 105)", "license_url": "https://svs.gsfc.nasa.gov/help/", "url": "https://svs.gsfc.nasa.gov/4720/", "discovery_endpoint": "https://svs.gsfc.nasa.gov/4720/", "recommended_labs": ["neural-scene-lab", "omnilayer", "geofilms"], "learning_objectives": ["displacement_heightmaps", "lunar_brdf_albedo", "depth_dibr_vr"], "description": "Lunar Reconnaissance Orbiter (LRO) color and laser-altimetry displacement assets for physically accurate lunar rendering.", "http_status": 200, "verified_at": "2026-12-27T18:27:53Z", "direct_asset_url": null, "direct_asset_http_status": null}, {"id": "noaa-okeanos-ancient-coral-garden", "title": "Okeanos Explorer ROV: Ancient Coral Garden (EX1907)", "category": "water_bioluminescence_fluids", "source_agency": "NOAA Ocean Exploration", "license": "US Federal Government Public Domain (17 U.S.C. § 105)", "license_url": "https://oceanexplorer.noaa.gov/about/copyright.html", "url": "https://oceanexplorer.noaa.gov/multimedia/okeanos-explorations-ex1907-dailyupdates-coral-garden-coral-garden/", "direct_asset_url": "https://oceanexplorer.noaa.gov/wp-content/uploads/2019/11/coral-garden-640x360-1.mp4", "discovery_endpoint": "https://oceanexplorer.noaa.gov/multimedia/", "recommended_labs": ["phonk-studio", "neural-scene-lab", "omnilayer"], "learning_objectives": ["underwater_light_attenuation", "caustics_shader", "marine_snow_denoising", "depth_dibr_vr"], "description": "Deep Discoverer ROV video illuminating dense abyssal coral gardens with ROV LED spotlights and suspended particulate backscatter.", "http_status": 200, "verified_at": "2026-12-27T18:27:52Z", "direct_asset_http_status": 200, "direct_asset_content_type": "video/mp4", "direct_asset_bytes": 44008451, "direct_asset_mb": 41.97}, {"id": "noaa-okeanos-alaska-changing-colors", "title": "Okeanos Explorer Seascape Alaska Dive 08: Changing Colors", "category": "water_bioluminescence_fluids", "source_agency": "NOAA Ocean Exploration", "license": "US Federal Government Public Domain (17 U.S.C. § 105)", "license_url": "https://oceanexplorer.noaa.gov/about/copyright.html", "url": "https://oceanexplorer.noaa.gov/multimedia/okeanos-explorations-seascape-alaska-ex2306-gallery-media-dive08-changingcolors/", "direct_asset_url": "https://oceanexplorer.noaa.gov/wp-content/uploads/2023/10/dive08-changingColors-640x360-1.mp4", "discovery_endpoint": "https://oceanexplorer.noaa.gov/multimedia/", "recommended_labs": ["phonk-studio", "neural-scene-lab", "omnilayer"], "learning_objectives": ["bioluminescence_iridescence", "subsurface_scattering", "caustics_shader", "non_human_pose_elasticity"], "description": "Deep-sea ROV observation from Seascape Alaska 2023 capturing dynamic benthic coloration, translucent tissue optics, and fluid suspension.", "http_status": 200, "verified_at": "2026-12-27T18:27:53Z", "direct_asset_http_status": 200, "direct_asset_content_type": "video/mp4", "direct_asset_bytes": 18400497, "direct_asset_mb": 17.55}, {"id": "noaa-ocean-bioluminescence-portal", "title": "NOAA Ocean Exploration Bioluminescence Reference & Media", "category": "water_bioluminescence_fluids", "source_agency": "NOAA Ocean Exploration", "license": "US Federal Government Public Domain (17 U.S.C. § 105)", "license_url": "https://oceanexplorer.noaa.gov/about/copyright.html", "url": "https://oceanexplorer.noaa.gov/facts/bioluminescence.html", "discovery_endpoint": "https://oceanexplorer.noaa.gov/facts/bioluminescence.html", "recommended_labs": ["phonk-studio", "story-harnesses", "omnilayer"], "learning_objectives": ["bioluminescent_spectral_glow", "caustics_shader", "emissive_blue_green_palette"], "description": "Authoritative NOAA marine optics reference explaining 440-490 nm deep-sea blue-green bioluminescence emission physics.", "http_status": 200, "verified_at": "2026-12-27T18:27:53Z", "direct_asset_url": null, "direct_asset_http_status": null}, {"id": "noaa-ncei-okeanos-rov-waf", "title": "NOAA NCEI Okeanos Explorer ROV Cruises Archive (WAF)", "category": "water_bioluminescence_fluids", "source_agency": "NOAA NCEI", "license": "US Federal Government Public Domain (17 U.S.C. § 105)", "license_url": "https://www.ncei.noaa.gov/about/policies", "url": "https://www.ncei.noaa.gov/waf/okeanos-rov-cruises/", "discovery_endpoint": "https://www.ncei.noaa.gov/waf/okeanos-rov-cruises/", "recommended_labs": ["neural-scene-lab", "geofilms", "phonk-studio"], "learning_objectives": ["rov_camera_calibration", "bathymetric_depth_fusion", "underwater_optical_flow"], "description": "Web Accessible Folder indexing multi-year NOAA Ship Okeanos Explorer ROV dive telemetry, navigation metadata, and video logs.", "http_status": 200, "verified_at": "2026-12-27T18:27:53Z", "direct_asset_url": null, "direct_asset_http_status": null}, {"id": "nasa-svs-perpetual-ocean", "title": "NASA SVS Perpetual Ocean (ECCO2 Global Surface Currents)", "category": "water_bioluminescence_fluids", "source_agency": "NASA SVS", "license": "US Federal Government Public Domain (17 U.S.C. § 105)", "license_url": "https://svs.gsfc.nasa.gov/help/", "url": "https://svs.gsfc.nasa.gov/3827/", "discovery_endpoint": "https://svs.gsfc.nasa.gov/3827/", "recommended_labs": ["phonk-studio", "geofilms", "omnilayer"], "learning_objectives": ["fluid_turbulence", "curl_noise_streamlines", "caustics_shader", "optical_flow_tracking"], "description": "Iconic ECCO2 global ocean surface current streamline simulation showing Gulf Stream, Kuroshio, and Agulhas eddies.", "http_status": 200, "verified_at": "2026-12-27T18:27:54Z", "direct_asset_url": null, "direct_asset_http_status": null}, {"id": "nasa-goddard-el-nino-3d-ocean", "title": "A 3D Look at the 2015 El Niño Ocean Currents", "category": "water_bioluminescence_fluids", "source_agency": "NASA Goddard", "license": "US Federal Government Public Domain (17 U.S.C. § 105)", "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/", "url": "https://images.nasa.gov/details/GSFC_20170526_ElNino_m12601_3D", "discovery_endpoint": "https://images-api.nasa.gov/search?media_type=video&q=ocean+currents", "recommended_labs": ["geofilms", "phonk-studio", "omnilayer"], "learning_objectives": ["thermal_fluid_advection", "volumetric_ocean_slices", "caustics_shader"], "description": "3D volumetric visualization of Pacific thermocline temperature anomalies and equatorial current dynamics.", "http_status": 200, "verified_at": "2026-12-27T18:27:54Z", "direct_asset_url": "https://images-assets.nasa.gov/video/GSFC_20170526_ElNino_m12601_3D/GSFC_20170526_ElNino_m12601_3D~preview.mp4", "direct_asset_http_status": 200, "direct_asset_content_type": "video/mp4", "direct_asset_bytes": 6416054, "direct_asset_mb": 6.12}, {"id": "nasa-msfc-iss-laminar-flow", "title": "Demonstration of Laminar Flow in a Liquid Onboard ISS (MSFC-0601215)", "category": "water_bioluminescence_fluids", "source_agency": "NASA Marshall", "license": "US Federal Government Public Domain (17 U.S.C. § 105)", "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/", "url": "https://archive.org/details/MSFC-0601215", "discovery_endpoint": "https://archive.org/advancedsearch.php?q=collection:nasa+AND+mediatype:movies", "recommended_labs": ["phonk-studio", "neural-scene-lab", "omnilayer"], "learning_objectives": ["fluid_turbulence", "refraction_caustics", "microgravity_surface_tension"], "description": "Microgravity fluid-mechanics experiment filmed aboard ISS demonstrating laminar dye-stream reversibility and liquid refraction.", "http_status": 200, "verified_at": "2026-12-27T18:27:55Z", "direct_asset_url": "https://archive.org/download/MSFC-0601215/0601215_512kb.mp4", "direct_asset_http_status": 200, "direct_asset_content_type": "video/mp4", "direct_asset_bytes": 7574781, "direct_asset_mb": 7.22}, {"id": "usgs-kilauea-lava-churning", "title": "USGS Kīlauea Lava Churning (Hawaiian Volcano Observatory)", "category": "lava_terrain_weather_volcanology", "source_agency": "USGS", "license": "US Federal Government Public Domain (17 U.S.C. § 105)", "license_url": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits", "url": "https://archive.org/details/LavaChurning_16", "discovery_endpoint": "https://archive.org/advancedsearch.php?q=USGS+AND+lava+AND+mediatype:movies", "recommended_labs": ["geofilms", "omnilayer", "phonk-studio"], "learning_objectives": ["emissive_blackbody", "viscous_magma_flow", "thermal_crust_fracturing"], "description": "Public-domain USGS Hawaiian Volcano Observatory footage of incandescent molten lava churning beneath cooling basaltic crust.", "http_status": 200, "verified_at": "2026-12-27T18:27:54Z", "direct_asset_url": "https://archive.org/download/LavaChurning_16/lava_churns_512kb.mp4", "direct_asset_http_status": 200, "direct_asset_content_type": "video/mp4", "direct_asset_bytes": 5098527, "direct_asset_mb": 4.86}, {"id": "usgs-kilauea-puu-oo-lava-fountain", "title": "USGS Kīlauea Puʻu ʻŌʻō MLK Lava Fountain (Feb 2005)", "category": "lava_terrain_weather_volcanology", "source_agency": "USGS", "license": "US Federal Government Public Domain (17 U.S.C. § 105)", "license_url": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits", "url": "https://commons.wikimedia.org/wiki/File:Kilauea_-_Pu%27u_O%27o_-_MLK_lava_fountain_video_-_9-10_February_2005.ogv", "direct_asset_url": "https://upload.wikimedia.org/wikipedia/commons/9/97/Kilauea_-_Pu%27u_O%27o_-_MLK_lava_fountain_video_-_9-10_February_2005.ogv", "discovery_endpoint": "https://commons.wikimedia.org/w/api.php?action=query&generator=categorymembers&gcmtitle=Category:Videos_by_the_United_States_Geological_Survey", "recommended_labs": ["geofilms", "omnilayer", "phonk-studio"], "learning_objectives": ["emissive_blackbody", "ballistic_spatter_particles", "night_hdr_bloom"], "description": "Compact 2.7 MB USGS eruption clip capturing glowing orange-gold basalt lava fountains at Puʻu ʻŌʻō vent on Kīlauea.", "http_status": 200, "verified_at": "2026-12-27T18:27:54Z", "direct_asset_http_status": 200, "direct_asset_content_type": "application/ogg", "direct_asset_bytes": 2702309, "direct_asset_mb": 2.58}, {"id": "usgs-hawaiian-volcano-ash-event", "title": "USGS Video of a Hawaiian Volcano Ash Event (GMM-10398)", "category": "lava_terrain_weather_volcanology", "source_agency": "USGS", "license": "US Federal Government Public Domain (17 U.S.C. § 105)", "license_url": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits", "url": "https://archive.org/details/GMM-10398", "discovery_endpoint": "https://archive.org/advancedsearch.php?q=USGS+AND+volcano+AND+mediatype:movies", "recommended_labs": ["geofilms", "story-harnesses", "omnilayer"], "learning_objectives": ["volumetric_plume_smoke", "pyroclastic_dispersion", "optical_flow_tracking"], "description": "USGS summit camera documentation of an August 2008 explosive ash plume at Halemaʻumaʻu crater.", "http_status": 200, "verified_at": "2026-12-27T18:27:56Z", "direct_asset_url": "https://archive.org/download/GMM-10398/Aug202008ashevent_512kb.mp4", "direct_asset_http_status": 200, "direct_asset_content_type": "video/mp4", "direct_asset_bytes": 2095918, "direct_asset_mb": 2.0}, {"id": "usgs-kilauea-multimedia-portal", "title": "USGS Kīlauea Volcano Multimedia Archive", "category": "lava_terrain_weather_volcanology", "source_agency": "USGS", "license": "US Federal Government Public Domain (17 U.S.C. § 105)", "license_url": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits", "url": "https://www.usgs.gov/volcanoes/kilauea/multimedia", "discovery_endpoint": "https://www.usgs.gov/volcanoes/kilauea/multimedia", "recommended_labs": ["geofilms", "story-harnesses", "omnilayer"], "learning_objectives": ["emissive_blackbody", "caldera_terrain_photogrammetry", "thermal_ir_imagery"], "description": "Official USGS Volcano Hazards multimedia hub hosting ongoing Kīlauea eruption videos, thermal imagery, and lava lake time-lapses.", "http_status": 200, "verified_at": "2026-12-27T18:27:54Z", "direct_asset_url": null, "direct_asset_http_status": null}, {"id": "usgs-mt-st-helens-runaway-glacier", "title": "USGS Mount St. Helens Runaway Glacier Time-Lapse", "category": "lava_terrain_weather_volcanology", "source_agency": "USGS", "license": "US Federal Government Public Domain (17 U.S.C. § 105)", "license_url": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits", "url": "https://commons.wikimedia.org/wiki/File:Mount_St._Helens%27_Runaway_Glacier_-_A_time-lapse_video_of_Crater_Glacier_Quicktime.ogv", "direct_asset_url": "https://upload.wikimedia.org/wikipedia/commons/2/24/Mount_St._Helens%27_Runaway_Glacier_-_A_time-lapse_video_of_Crater_Glacier_Quicktime.ogv", "discovery_endpoint": "https://commons.wikimedia.org/w/api.php?action=query&generator=categorymembers&gcmtitle=Category:Videos_by_the_United_States_Geological_Survey", "recommended_labs": ["geofilms", "neural-scene-lab", "story-harnesses"], "learning_objectives": ["glacier_deformation_flow", "temporal_timelapse_stabilization", "terrain_depth_parallax"], "description": "Multi-year USGS time-lapse capturing rapid Crater Glacier growth around the lava dome inside Mount St. Helens.", "http_status": 200, "verified_at": "2026-12-27T18:27:54Z", "direct_asset_http_status": 200, "direct_asset_content_type": "application/ogg", "direct_asset_bytes": 8765288, "direct_asset_mb": 8.36}, {"id": "nasa-landsat-columbia-glacier", "title": "NASA Landsat: Columbia Glacier, Alaska (1986–2011 Time-Lapse)", "category": "lava_terrain_weather_volcanology", "source_agency": "NASA / USGS Landsat", "license": "US Federal Government Public Domain (17 U.S.C. § 105)", "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/", "url": "https://images.nasa.gov/details/GSFC_20120723_Landsat_m11030_Columbia_Timelapse", "discovery_endpoint": "https://images-api.nasa.gov/search?media_type=video&q=glacier", "recommended_labs": ["geofilms", "story-harnesses", "omnilayer"], "learning_objectives": ["multispectral_satellite_grading", "geomorphic_change_detection", "temporal_denoising"], "description": "25-year false-color Landsat satellite sequence visualizing the retreat of Alaska's tidewater Columbia Glacier.", "http_status": 200, "verified_at": "2026-12-27T18:27:54Z", "direct_asset_url": "https://images-assets.nasa.gov/video/GSFC_20120723_Landsat_m11030_Columbia_Timelapse/GSFC_20120723_Landsat_m11030_Columbia_Timelapse~small.mp4", "direct_asset_http_status": 200, "direct_asset_content_type": "video/mp4", "direct_asset_bytes": 5099850, "direct_asset_mb": 4.86}, {"id": "nasa-svs-hurricane-ian-clouds", "title": "NASA SVS: Hurricane Ian Clouds, Lightning, Humidity & Winds", "category": "lava_terrain_weather_volcanology", "source_agency": "NASA SVS", "license": "US Federal Government Public Domain (17 U.S.C. § 105)", "license_url": "https://svs.gsfc.nasa.gov/help/", "url": "https://svs.gsfc.nasa.gov/5131/", "discovery_endpoint": "https://svs.gsfc.nasa.gov/5131/", "recommended_labs": ["geofilms", "omnilayer", "phonk-studio"], "learning_objectives": ["volumetric_clouds", "cyclone_vortex_motion", "lightning_emissive_flash"], "description": "Multi-instrument atmospheric visualization combining GOES cloud imagery, lightning flashes, moisture transport, and wind fields.", "http_status": 200, "verified_at": "2026-12-27T18:27:54Z", "direct_asset_url": null, "direct_asset_http_status": null}, {"id": "wikimedia-cc0-mt-hood-aerial", "title": "Mount Hood Aerial Glacier & Alpine Terrain Flyover (CC0)", "category": "lava_terrain_weather_volcanology", "source_agency": "Wikimedia Commons (CC0)", "license": "CC0 1.0 Universal", "license_url": "https://creativecommons.org/publicdomain/zero/1.0/", "url": "https://commons.wikimedia.org/wiki/File:Mt_Hood_Aerial_View.webm", "direct_asset_url": "https://upload.wikimedia.org/wikipedia/commons/9/99/Mt_Hood_Aerial_View.webm", "discovery_endpoint": "https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=glacier+filetype:video", "recommended_labs": ["geofilms", "neural-scene-lab", "omnilayer"], "learning_objectives": ["depth_dibr_vr", "alpine_snow_specular", "aerial_camera_parallax"], "description": "4.0 MB CC0 aerial flyover of snow-covered Mount Hood stratovolcano ridges, ideal for depth-parallax and 35mm cinema grading.", "http_status": 200, "verified_at": "2026-12-27T18:27:55Z", "direct_asset_http_status": 200, "direct_asset_content_type": "video/webm", "direct_asset_bytes": 4020061, "direct_asset_mb": 3.83}, {"id": "usfws-bald-eagle-flight", "title": "USFWS Bald Eagle (Haliaeetus leucocephalus) Wildlife Footage", "category": "wildlife_organic_motion", "source_agency": "USFWS", "license": "US Federal Government Public Domain (17 U.S.C. § 105)", "license_url": "https://www.fws.gov/guidance/policies-and-regulations", "url": "https://archive.org/details/BaldEaglehaliaeetusLeucocephalus", "discovery_endpoint": "https://archive.org/advancedsearch.php?q=creator:%22U.S.+Fish+and+Wildlife+Service%22+AND+mediatype:movies", "recommended_labs": ["neural-scene-lab", "geofilms", "story-harnesses"], "learning_objectives": ["non_human_pose_elasticity", "avian_wing_optical_flow", "feather_detail_denoising"], "description": "Public-domain U.S. Fish and Wildlife Service natural-history video of Bald Eagle perched and airborne organic motion.", "http_status": 200, "verified_at": "2026-12-27T18:27:56Z", "direct_asset_url": "https://archive.org/download/BaldEaglehaliaeetusLeucocephalus/Bald.wmvvideoX-ms-wmvObject_512kb.mp4", "direct_asset_http_status": 200, "direct_asset_content_type": "video/mp4", "direct_asset_bytes": 8287715, "direct_asset_mb": 7.9}, {"id": "usfws-cabeza-prieta-refuge", "title": "USFWS Cabeza Prieta National Wildlife Refuge Desert Wilderness", "category": "wildlife_organic_motion", "source_agency": "USFWS", "license": "US Federal Government Public Domain (17 U.S.C. § 105)", "license_url": "https://www.fws.gov/guidance/policies-and-regulations", "url": "https://archive.org/details/gov.fws.aws.3.6", "discovery_endpoint": "https://archive.org/advancedsearch.php?q=creator:%22U.S.+Fish+and+Wildlife+Service%22+AND+mediatype:movies", "recommended_labs": ["geofilms", "neural-scene-lab", "story-harnesses"], "learning_objectives": ["desert_wildlife_tracking", "heat_shimmer_optics", "natural_lighting_grading"], "description": "USFWS documentary showcasing Sonoran desert pronghorn, bighorn sheep, and arid canyon terrain.", "http_status": 200, "verified_at": "2026-12-27T18:27:56Z", "direct_asset_url": "https://archive.org/download/gov.fws.aws.3.6/gov.fws.aws.3.6_512kb.mp4", "direct_asset_http_status": 200, "direct_asset_content_type": "video/mp4", "direct_asset_bytes": 112926330, "direct_asset_mb": 107.69}, {"id": "usfws-wildlife-refuge-system", "title": "USFWS National Wildlife Refuge System Documentary", "category": "wildlife_organic_motion", "source_agency": "USFWS", "license": "US Federal Government Public Domain (17 U.S.C. § 105)", "license_url": "https://www.fws.gov/guidance/policies-and-regulations", "url": "https://archive.org/details/gov.fws.aws.2.3", "discovery_endpoint": "https://archive.org/advancedsearch.php?q=creator:%22U.S.+Fish+and+Wildlife+Service%22+AND+mediatype:movies", "recommended_labs": ["geofilms", "story-harnesses", "neural-scene-lab"], "learning_objectives": ["wetland_waterfowl_flocking", "non_human_pose_elasticity", "editorial_story_beats"], "description": "Public-domain USFWS survey of wetlands, migratory waterfowl flocks, and coastal sanctuaries.", "http_status": 200, "verified_at": "2026-12-27T18:27:56Z", "direct_asset_url": "https://archive.org/download/gov.fws.aws.2.3/gov.fws.aws.2.3_512kb.mp4", "direct_asset_http_status": 200, "direct_asset_content_type": "video/mp4", "direct_asset_bytes": 51992312, "direct_asset_mb": 49.58}, {"id": "nps-denali-wilderness", "title": "NPS Denali Wilderness (Subarctic Wildlife & Alpine Motion)", "category": "wildlife_organic_motion", "source_agency": "NPS", "license": "US Federal Government Public Domain (17 U.S.C. § 105)", "license_url": "https://www.nps.gov/aboutus/disclaimer.htm", "url": "https://archive.org/details/denaliwilderness", "discovery_endpoint": "https://archive.org/advancedsearch.php?q=creator:%22National+Park+Service%22+AND+mediatype:movies", "recommended_labs": ["geofilms", "neural-scene-lab", "story-harnesses"], "learning_objectives": ["quadruped_gait_tracking", "tundra_lighting_variation", "depth_dibr_vr"], "description": "National Park Service film featuring Alaskan wildlife movement across alpine tundra, braided glacial rivers, and mountains.", "http_status": 200, "verified_at": "2026-12-27T18:27:56Z", "direct_asset_url": "https://archive.org/download/denaliwilderness/denaliwilderness.mp4", "direct_asset_http_status": 200, "direct_asset_content_type": "video/mp4", "direct_asset_bytes": 169328763, "direct_asset_mb": 161.48}, {"id": "nps-california-gray-whale", "title": "NPS The California Gray Whale (Marine Migration & Fluid Motion)", "category": "wildlife_organic_motion", "source_agency": "NPS", "license": "US Federal Government Public Domain (17 U.S.C. § 105)", "license_url": "https://www.nps.gov/aboutus/disclaimer.htm", "url": "https://archive.org/details/gov.ntis.ava01336vnb1", "discovery_endpoint": "https://archive.org/advancedsearch.php?q=creator:%22National+Park+Service%22+AND+whale+AND+mediatype:movies", "recommended_labs": ["neural-scene-lab", "phonk-studio", "geofilms"], "learning_objectives": ["marine_mammal_fluid_interaction", "non_human_pose_elasticity", "ocean_surface_spray"], "description": "National Park Service coastal marine documentary following gray whale surfacing, fluke hydrodynamics, and kelp ecosystems.", "http_status": 200, "verified_at": "2026-12-27T18:27:59Z", "direct_asset_url": "https://archive.org/download/gov.ntis.ava01336vnb1/gov.ntis.ava01336vnb1_512kb.mp4", "direct_asset_http_status": 200, "direct_asset_content_type": "video/mp4", "direct_asset_bytes": 97229573, "direct_asset_mb": 92.73}, {"id": "nps-mount-rainier-fire-and-ice", "title": "NPS Mount Rainier: Fire and Ice", "category": "wildlife_organic_motion", "source_agency": "NPS", "license": "US Federal Government Public Domain (17 U.S.C. § 105)", "license_url": "https://www.nps.gov/aboutus/disclaimer.htm", "url": "https://archive.org/details/WaSeUMC8399FireandIceCorrected", "discovery_endpoint": "https://archive.org/advancedsearch.php?q=creator:%22National+Park+Service%22+AND+glacier+AND+mediatype:movies", "recommended_labs": ["geofilms", "story-harnesses", "omnilayer"], "learning_objectives": ["subalpine_ecology_motion", "glacier_meltwater_flow", "cinema_color_grading"], "description": "National Park Service film spanning volcanic geology, alpine meadows, glacial melt streams, and Pacific Northwest fauna.", "http_status": 200, "verified_at": "2026-12-27T18:27:57Z", "direct_asset_url": "https://archive.org/download/WaSeUMC8399FireandIceCorrected/WaSeUMC_8-399_FireandIce_corrected.mp4", "direct_asset_http_status": 200, "direct_asset_content_type": "video/mp4", "direct_asset_bytes": 580496715, "direct_asset_mb": 553.6}, {"id": "nasa-iss-bird-migrations", "title": "NASA: Space Station Images Trace Bird Migrations", "category": "wildlife_organic_motion", "source_agency": "NASA", "license": "US Federal Government Public Domain (17 U.S.C. § 105)", "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/", "url": "https://images.nasa.gov/details/jsc2021m000152_Space_Station_Images_Trace_Bird_Migrations-MP4", "discovery_endpoint": "https://images-api.nasa.gov/search?media_type=video&q=Earth+from+Space+ISS", "recommended_labs": ["geofilms", "story-harnesses", "neural-scene-lab"], "learning_objectives": ["ecological_remote_sensing", "avian_flocking_motion", "multisource_compositing"], "description": "NASA Johnson Space Center feature connecting ISS orbital Earth observations with seasonal bird migration corridors.", "http_status": 200, "verified_at": "2026-12-27T18:27:57Z", "direct_asset_url": "https://images-assets.nasa.gov/video/jsc2021m000152_Space_Station_Images_Trace_Bird_Migrations-MP4/jsc2021m000152_Space_Station_Images_Trace_Bird_Migrations-MP4~mobile.mp4", "direct_asset_http_status": 200, "direct_asset_content_type": "video/mp4", "direct_asset_bytes": 10283634, "direct_asset_mb": 9.81}, {"id": "blender-studio-big-buck-bunny", "title": "Blender Studio Open Movie: Big Buck Bunny", "category": "3d_ground_truth_codec_benchmarks", "source_agency": "Blender Studio", "license": "CC-BY 3.0", "license_url": "https://creativecommons.org/licenses/by/3.0/", "url": "https://studio.blender.org/films/big-buck-bunny/", "discovery_endpoint": "https://studio.blender.org/films/", "recommended_labs": ["neural-scene-lab", "omnilayer", "phonk-studio"], "learning_objectives": ["3d_fur_foliage_ground_truth", "codec_rate_distortion", "stereo_parallax"], "description": "Canonical CC-BY 3.0 open-source 3D animated short with downloadable .blend assets, grass/fur geometry, and 60fps 4K masters.", "http_status": 200, "verified_at": "2026-12-27T18:27:58Z", "direct_asset_url": null, "direct_asset_http_status": null}, {"id": "blender-studio-sintel", "title": "Blender Studio Open Movie: Sintel", "category": "3d_ground_truth_codec_benchmarks", "source_agency": "Blender Studio", "license": "CC-BY 3.0", "license_url": "https://creativecommons.org/licenses/by/3.0/", "url": "https://studio.blender.org/films/sintel/", "discovery_endpoint": "https://studio.blender.org/films/", "recommended_labs": ["neural-scene-lab", "omnilayer", "story-harnesses"], "learning_objectives": ["optical_flow_tracking", "depth_dibr_vr", "volumetric_snow_and_fire"], "description": "Foundation dataset behind the MPI-Sintel optical flow and stereo depth benchmark; full 3D production scenes licensed CC-BY 3.0.", "http_status": 200, "verified_at": "2026-12-27T18:27:57Z", "direct_asset_url": null, "direct_asset_http_status": null}, {"id": "blender-studio-tears-of-steel", "title": "Blender Studio Open Movie: Tears of Steel (Live-Action + 3D VFX)", "category": "3d_ground_truth_codec_benchmarks", "source_agency": "Blender Studio", "license": "CC-BY 3.0", "license_url": "https://creativecommons.org/licenses/by/3.0/", "url": "https://studio.blender.org/films/tears-of-steel/", "discovery_endpoint": "https://studio.blender.org/films/", "recommended_labs": ["omnilayer", "neural-scene-lab", "phonk-studio"], "learning_objectives": ["live_action_cg_compositing", "camera_tracking_ground_truth", "35mm_cinema_grading"], "description": "4K live-action sci-fi short with open VFX plates, motion-tracking cameras, and Blender CGI overlays under CC-BY 3.0.", "http_status": 200, "verified_at": "2026-12-27T18:27:58Z", "direct_asset_url": null, "direct_asset_http_status": null}, {"id": "blender-studio-spring", "title": "Blender Studio Open Movie: Spring", "category": "3d_ground_truth_codec_benchmarks", "source_agency": "Blender Studio", "license": "CC-BY 4.0", "license_url": "https://creativecommons.org/licenses/by/4.0/", "url": "https://studio.blender.org/films/spring/", "discovery_endpoint": "https://studio.blender.org/films/", "recommended_labs": ["neural-scene-lab", "omnilayer", "phonk-studio"], "learning_objectives": ["volumetric_fog_scattering", "character_rig_deformations", "depth_dibr_vr"], "description": "CC-BY 4.0 Blender 2.8+ showcase featuring dense misty hills, stylized foliage wind dynamics, and clean expressive rigging.", "http_status": 200, "verified_at": "2026-12-27T18:27:59Z", "direct_asset_url": null, "direct_asset_http_status": null}, {"id": "blender-studio-charge", "title": "Blender Studio Open Movie: Charge", "category": "3d_ground_truth_codec_benchmarks", "source_agency": "Blender Studio", "license": "CC-BY 4.0", "license_url": "https://creativecommons.org/licenses/by/4.0/", "url": "https://studio.blender.org/films/charge/", "discovery_endpoint": "https://studio.blender.org/films/", "recommended_labs": ["omnilayer", "neural-scene-lab", "phonk-studio"], "learning_objectives": ["emissive_pbr_lighting", "cloth_and_spark_dynamics", "hyper_real_shader_eval"], "description": "Photorealistic dark-factory action short rendered in Cycles under CC-BY 4.0, ideal for hyper-real lighting & emissive neural shaders.", "http_status": 200, "verified_at": "2026-12-27T18:27:59Z", "direct_asset_url": null, "direct_asset_http_status": null}, {"id": "blender-studio-sprite-fright", "title": "Blender Studio Open Movie: Sprite Fright", "category": "3d_ground_truth_codec_benchmarks", "source_agency": "Blender Studio", "license": "CC-BY 4.0", "license_url": "https://creativecommons.org/licenses/by/4.0/", "url": "https://studio.blender.org/films/sprite-fright/", "discovery_endpoint": "https://studio.blender.org/films/", "recommended_labs": ["neural-scene-lab", "omnilayer", "story-harnesses"], "learning_objectives": ["night_forest_bioluminescence", "stylized_subsurface_skin", "multi_character_motion"], "description": "CC-BY 4.0 nocturnal woodland comedy-horror short with glowing sprites, dense foliage, and expressive multi-character animation.", "http_status": 200, "verified_at": "2026-12-27T18:27:59Z", "direct_asset_url": null, "direct_asset_http_status": null}, {"id": "xiph-derf-bus-qcif-15fps", "title": "Xiph.org Derf Benchmark: Bus (QCIF 15fps Uncompressed Y4M)", "category": "3d_ground_truth_codec_benchmarks", "source_agency": "Xiph.org", "license": "Xiph.org Open Research Test Media (BSD-like / Academic)", "license_url": "https://media.xiph.org/video/derf/", "url": "https://media.xiph.org/video/derf/#bus", "direct_asset_url": "https://media.xiph.org/video/derf/y4m/bus_qcif_15fps.y4m", "discovery_endpoint": "https://media.xiph.org/video/derf/", "recommended_labs": ["omnilayer", "neural-scene-lab"], "learning_objectives": ["optical_flow_tracking", "codec_rate_distortion", "camera_pan_motion_vectors"], "description": "Compact 2.85 MB uncompressed YUV4MPEG2 (.y4m) sequence tracking a fast-moving bus across high-frequency fence textures.", "http_status": 200, "verified_at": "2026-12-27T18:27:58Z", "direct_asset_http_status": 200, "direct_asset_bytes": 2851688, "direct_asset_mb": 2.72}, {"id": "xiph-derf-coastguard-qcif", "title": "Xiph.org Derf Benchmark: Coastguard (Uncompressed Y4M)", "category": "3d_ground_truth_codec_benchmarks", "source_agency": "Xiph.org", "license": "Xiph.org Open Research Test Media (BSD-like / Academic)", "license_url": "https://media.xiph.org/video/derf/", "url": "https://media.xiph.org/video/derf/#coastguard", "direct_asset_url": "https://media.xiph.org/video/derf/y4m/coastguard_qcif.y4m", "discovery_endpoint": "https://media.xiph.org/video/derf/", "recommended_labs": ["omnilayer", "phonk-studio", "neural-scene-lab"], "learning_objectives": ["water_specular_ripples", "optical_flow_tracking", "codec_rate_distortion"], "description": "Standard uncompressed Y4M water-surface and dual-vessel pan sequence widely used for PSNR/VMAF and temporal denoising benchmarks.", "http_status": 200, "verified_at": "2026-12-27T18:27:58Z", "direct_asset_http_status": 200, "direct_asset_bytes": 11406644, "direct_asset_mb": 10.88}, {"id": "xiph-derf-ducks-take-off-720p50", "title": "Xiph.org Derf Benchmark: Ducks Take Off (720p50 4:2:0 Y4M)", "category": "3d_ground_truth_codec_benchmarks", "source_agency": "Xiph.org", "license": "Xiph.org Open Research Test Media (BSD-like / Academic)", "license_url": "https://media.xiph.org/video/derf/", "url": "https://media.xiph.org/video/derf/#ducks_take_off", "direct_asset_url": "https://media.xiph.org/video/derf/y4m/ducks_take_off_420_720p50.y4m", "discovery_endpoint": "https://media.xiph.org/video/derf/", "recommended_labs": ["phonk-studio", "omnilayer", "neural-scene-lab"], "learning_objectives": ["caustics_shader", "high_entropy_water_splashes", "codec_rate_distortion"], "description": "Notoriously difficult 50 fps SVT/Xiph uncompressed water-ripple and wing-splash test sequence for encoder and neural denoiser stress testing.", "http_status": 200, "verified_at": "2026-12-27T18:27:58Z", "direct_asset_http_status": 200, "direct_asset_bytes": 691203035, "direct_asset_mb": 659.18}, {"id": "xiph-derf-crowd-run-1080p50", "title": "Xiph.org Derf Benchmark: Crowd Run (1080p50 Uncompressed Y4M)", "category": "3d_ground_truth_codec_benchmarks", "source_agency": "Xiph.org", "license": "Xiph.org Open Research Test Media (BSD-like / Academic)", "license_url": "https://media.xiph.org/video/derf/", "url": "https://media.xiph.org/video/derf/#crowd_run", "direct_asset_url": "https://media.xiph.org/video/derf/y4m/crowd_run_1080p50.y4m", "discovery_endpoint": "https://media.xiph.org/video/derf/", "recommended_labs": ["neural-scene-lab", "omnilayer"], "learning_objectives": ["multi_human_occlusion_tracking", "optical_flow_tracking", "codec_rate_distortion"], "description": "1080p50 uncompressed crowd-motion reference sequence testing dense multi-person motion vectors, occlusions, and temporal stability.", "http_status": 200, "verified_at": "2026-12-27T18:27:59Z", "direct_asset_http_status": 200, "direct_asset_bytes": 1555203036, "direct_asset_mb": 1483.16}, {"id": "nara-moonwalk-one-1970", "title": "NARA: Moonwalk One (ca. 1970, 35mm Archival Apollo Film)", "category": "historical_archival_film", "source_agency": "NARA", "license": "US Federal Government Public Domain (17 U.S.C. § 105)", "license_url": "https://www.archives.gov/research/motion-pictures", "url": "https://archive.org/details/gov.archives.arc.1257628", "discovery_endpoint": "https://archive.org/advancedsearch.php?q=creator:%22National+Archives%22+AND+mediatype:movies", "recommended_labs": ["story-harnesses", "omnilayer", "geofilms"], "learning_objectives": ["film_grain_restoration", "35mm_photochemical_color", "archival_lower_thirds"], "description": "National Archives 35mm NASA/USIA documentary of Apollo 11 featuring authentic celluloid halation, grain structure, and archival telemetry.", "http_status": 200, "verified_at": "2026-12-27T18:28:01Z", "direct_asset_url": "https://archive.org/download/gov.archives.arc.1257628/gov.archives.arc.1257628_512kb.mp4", "direct_asset_http_status": 200, "direct_asset_content_type": "video/mp4", "direct_asset_bytes": 412693112, "direct_asset_mb": 393.57}, {"id": "nara-story-of-hoover-dam", "title": "NARA: The Story of Hoover Dam (Archival Engineering Film)", "category": "historical_archival_film", "source_agency": "NARA", "license": "US Federal Government Public Domain (17 U.S.C. § 105)", "license_url": "https://www.archives.gov/research/motion-pictures", "url": "https://archive.org/details/gov.archives.arc.37058", "discovery_endpoint": "https://archive.org/advancedsearch.php?q=creator:%22National+Archives%22+AND+mediatype:movies", "recommended_labs": ["story-harnesses", "geofilms", "omnilayer"], "learning_objectives": ["film_grain_restoration", "monochrome_contrast_grading", "archival_lower_thirds"], "description": "National Archives black-and-white civil engineering chronicle of Colorado River diversion tunnels and concrete dam construction.", "http_status": 200, "verified_at": "2026-12-27T18:27:59Z", "direct_asset_url": "https://archive.org/download/gov.archives.arc.37058/gov.archives.arc.37058_512kb.mp4", "direct_asset_http_status": 200, "direct_asset_content_type": "video/mp4", "direct_asset_bytes": 119538585, "direct_asset_mb": 114.0}, {"id": "nara-battle-of-midway-1942", "title": "NARA: The Battle of Midway (1942 Archival 16mm Kodachrome)", "category": "historical_archival_film", "source_agency": "NARA", "license": "US Federal Government Public Domain (17 U.S.C. § 105)", "license_url": "https://www.archives.gov/research/motion-pictures", "url": "https://archive.org/details/gov.archives.arc.13196", "discovery_endpoint": "https://archive.org/advancedsearch.php?q=creator:%22National+Archives%22+AND+mediatype:movies", "recommended_labs": ["story-harnesses", "omnilayer"], "learning_objectives": ["kodachrome_color_restoration", "film_grain_restoration", "temporal_flicker_removal"], "description": "U.S. Navy / NARA 1942 Kodachrome archival documentary exhibiting classic 16mm dye-coupler color response and optical weave.", "http_status": 200, "verified_at": "2026-12-27T18:28:00Z", "direct_asset_url": "https://archive.org/download/gov.archives.arc.13196/gov.archives.arc.13196_512kb.mp4", "direct_asset_http_status": 200, "direct_asset_content_type": "video/mp4", "direct_asset_bytes": 116500807, "direct_asset_mb": 111.1}, {"id": "nasa-apollo11-16mm-onboard", "title": "NASA Apollo 11 16mm Onboard DAC Flight Film", "category": "historical_archival_film", "source_agency": "NASA", "license": "US Federal Government Public Domain (17 U.S.C. § 105)", "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/", "url": "https://archive.org/details/Apollo1116mmOnboardFilm", "discovery_endpoint": "https://archive.org/advancedsearch.php?q=collection:nasa+AND+mediatype:movies", "recommended_labs": ["story-harnesses", "geofilms", "omnilayer"], "learning_objectives": ["16mm_low_fps_interpolation", "film_grain_restoration", "lunar_descent_parallax"], "description": "Raw 16mm Data Acquisition Camera footage shot through the Lunar Module window during Apollo 11 descent and docking.", "http_status": 200, "verified_at": "2026-12-27T18:28:01Z", "direct_asset_url": "https://archive.org/download/Apollo1116mmOnboardFilm/apollo11_6_1_512kb.mp4", "direct_asset_http_status": 200, "direct_asset_content_type": "video/mp4", "direct_asset_bytes": 350636310, "direct_asset_mb": 334.39}, {"id": "prelinger-about-bananas-1935", "title": "Prelinger Archives: About Bananas (1935 Public Domain Film)", "category": "historical_archival_film", "source_agency": "Prelinger Archives (Internet Archive)", "license": "Public Domain (Prelinger / Internet Archive)", "license_url": "https://creativecommons.org/licenses/publicdomain/", "url": "https://archive.org/details/AboutBan1935", "discovery_endpoint": "https://archive.org/advancedsearch.php?q=collection:prelinger+AND+mediatype:movies+AND+licenseurl:*publicdomain*", "recommended_labs": ["story-harnesses", "omnilayer"], "learning_objectives": ["film_grain_restoration", "archival_scratch_inpainting", "archival_lower_thirds"], "description": "1935 Castle Films public-domain educational reel from the Prelinger collection demonstrating early 16mm monochrome tone curves.", "http_status": 200, "verified_at": "2026-12-27T18:28:02Z", "direct_asset_url": "https://archive.org/download/AboutBan1935/AboutBan1935_512kb.mp4", "direct_asset_http_status": 200, "direct_asset_content_type": "video/mp4", "direct_asset_bytes": 45941165, "direct_asset_mb": 43.81}, {"id": "prelinger-doctor-in-industry-1946", "title": "Prelinger Archives: Doctor in Industry (1946 Public Domain Film)", "category": "historical_archival_film", "source_agency": "Prelinger Archives (Internet Archive)", "license": "Public Domain (Prelinger / Internet Archive)", "license_url": "https://creativecommons.org/licenses/publicdomain/", "url": "https://archive.org/details/Doctorin1946", "discovery_endpoint": "https://archive.org/advancedsearch.php?q=collection:prelinger+AND+mediatype:movies+AND+licenseurl:*publicdomain*", "recommended_labs": ["story-harnesses", "omnilayer"], "learning_objectives": ["film_grain_restoration", "studio_chiaroscuro_lighting", "archival_lower_thirds"], "description": "1946 Jam Handy industrial drama in the Prelinger public-domain archive with high-contrast monochrome tungsten lighting.", "http_status": 200, "verified_at": "2026-12-27T18:28:02Z", "direct_asset_url": "https://archive.org/download/Doctorin1946/Doctorin1946_512kb.mp4", "direct_asset_http_status": 200, "direct_asset_content_type": "video/mp4", "direct_asset_bytes": 79505515, "direct_asset_mb": 75.82}, {"id": "usace-success-story-archival", "title": "USACE: Success Story (U.S. Army Corps of Engineers Archival Film)", "category": "historical_archival_film", "source_agency": "USACE", "license": "US Federal Government Public Domain (17 U.S.C. § 105)", "license_url": "https://www.usace.army.mil/Media/", "url": "https://archive.org/details/0859_Success_Story_10_33_22_18", "discovery_endpoint": "https://archive.org/advancedsearch.php?q=creator:%22U.S.+Army+Corps+of+Engineers%22+AND+mediatype:movies", "recommended_labs": ["story-harnesses", "geofilms"], "learning_objectives": ["archival_hydrology_footage", "film_grain_restoration", "archival_lower_thirds"], "description": "Public-domain U.S. Army Corps of Engineers documentary chronicling civil infrastructure and river-basin engineering.", "http_status": 200, "verified_at": "2026-12-27T18:28:08Z", "direct_asset_url": "https://archive.org/download/0859_Success_Story_10_33_22_18/0859_Success_Story_10_33_22_18_3mb.mp4", "direct_asset_http_status": 200, "direct_asset_content_type": "video/mp4", "direct_asset_bytes": 697231952, "direct_asset_mb": 664.93}, {"id": "nara-motion-pictures-portal", "title": "NARA Moving Image and Sound Holdings Reference Portal", "category": "historical_archival_film", "source_agency": "NARA", "license": "US Federal Government Public Domain (17 U.S.C. § 105)", "license_url": "https://www.archives.gov/research/motion-pictures", "url": "https://www.archives.gov/research/motion-pictures", "discovery_endpoint": "https://www.archives.gov/research/motion-pictures", "recommended_labs": ["story-harnesses", "geofilms", "omnilayer"], "learning_objectives": ["archival_provenance_verification", "film_grain_restoration", "newspaper_documentary_broll"], "description": "Official National Archives guide to public-domain US federal motion pictures, newsreels, and digitized archival film holdings.", "http_status": 200, "verified_at": "2026-12-27T18:28:00Z", "direct_asset_url": null, "direct_asset_http_status": null}]};
+const TELEMETRY = {"schema_version": "1.0.0", "generated_at": "2026-12-27T18:40:48Z", "guardrails": {"max_clip_mb": 12.0, "max_total_download_mb": 25.0, "actual_total_download_mb": 15.171, "actual_rendered_outputs_mb": 5.011, "combined_media_mb": 20.182, "within_65mb_total_budget": true}, "variations": [{"key": "original", "label": "ORIGINAL REFERENCE", "description": "Calibrated unmodified public-domain source clip."}, {"key": "biolum_caustics", "label": "BIOLUMINESCENT CAUSTICS", "description": "Abyssal cyan-emerald shadow lift, caustic specular bloom, and micro-sharpening for Fernwater/underwater shaders."}, {"key": "kodak_35mm", "label": "35MM KODAK CINEMA", "description": "Warm amber highlights, teal shadow roll-off, S-curve film contrast, photochemical grain, and optical vignette."}, {"key": "thermal_emissive", "label": "THERMAL + SOBEL EDGE", "description": "Ironbow blackbody false-color luminance LUT blended with Sobel structural edge telemetry."}, {"key": "stereo_anaglyph", "label": "STEREO ANAGLYPH PARALLAX", "description": "Red-cyan horizontal stereo disparity split (+7px R / -7px GB) with local micro-contrast for DIBR VR depth proxy."}], "clips": [{"id": "nasa-iss-earth-views-2019", "title": "Earth Views from the International Space Station", "category": "earth_space_motion_optics", "source_agency": "NASA", "license": "US Federal Government Public Domain (17 U.S.C. § 105)", "url": "https://images.nasa.gov/details/Earth%20Views%20from%20the%20International%20Space%20Station", "direct_asset_url": "https://images-assets.nasa.gov/video/Earth%20Views%20from%20the%20International%20Space%20Station/Earth%20Views%20from%20the%20International%20Space%20Station~mobile.mp4", "local_filename": "nasa-iss-earth-views-2019.mp4", "recommended_labs": ["geofilms", "omnilayer", "neural-scene-lab", "phonk-studio"], "learning_objectives": ["orbital_parallax", "atmospheric_limb_scattering", "optical_flow_tracking", "depth_dibr_vr"], "probe": {"codec": "h264", "pix_fmt": "unknown", "width": 320, "height": 180, "fps": 15.0, "duration_s": 200.87, "bitrate_kbps": 316.9, "file_size_bytes": 7957833, "file_size_mb": 7.589}, "metrics": {"sampled_frames": 18, "analysis_resolution": "160x90", "mean_luminance": 82.89, "luminance_std": 51.47, "sobel_edge_energy": 57.93, "optical_motion_proxy": 33.56, "rgb_color_entropy_bits": 3.289, "hsv_color_entropy_bits": 2.14, "dark_frame_ratio": 0.167, "best_timestamp_s": 48.0, "best_frame_metrics": {"mean_luminance": 130.915, "luminance_std": 92.132, "sobel_edge_energy": 67.976, "rgb_color_entropy_bits": 3.784, "hsv_color_entropy_bits": 2.842, "timestamp_s": 48.0, "optical_motion_proxy": 67.369}, "source_black_seconds": 19.667}, "variation_frame_metrics": {"original": {"mean_luminance": 78.63, "luminance_std": 75.987, "sobel_edge_energy": 65.125, "rgb_color_entropy_bits": 3.725, "hsv_color_entropy_bits": 2.896}, "biolum_caustics": {"mean_luminance": 59.081, "luminance_std": 63.796, "sobel_edge_energy": 55.304, "rgb_color_entropy_bits": 3.776, "hsv_color_entropy_bits": 2.826}, "kodak_35mm": {"mean_luminance": 58.636, "luminance_std": 66.09, "sobel_edge_energy": 54.443, "rgb_color_entropy_bits": 3.505, "hsv_color_entropy_bits": 2.995}, "thermal_emissive": {"mean_luminance": 84.063, "luminance_std": 82.355, "sobel_edge_energy": 75.164, "rgb_color_entropy_bits": 3.216, "hsv_color_entropy_bits": 2.37}, "stereo_anaglyph": {"mean_luminance": 76.937, "luminance_std": 79.581, "sobel_edge_energy": 66.676, "rgb_color_entropy_bits": 3.447, "hsv_color_entropy_bits": 2.991}}}, {"id": "usgs-kilauea-lava-churning", "title": "USGS Kīlauea Lava Churning (Hawaiian Volcano Observatory)", "category": "lava_terrain_weather_volcanology", "source_agency": "USGS", "license": "US Federal Government Public Domain (17 U.S.C. § 105)", "url": "https://archive.org/details/LavaChurning_16", "direct_asset_url": "https://archive.org/download/LavaChurning_16/lava_churns_512kb.mp4", "local_filename": "usgs-kilauea-lava-churning.mp4", "recommended_labs": ["geofilms", "omnilayer", "phonk-studio"], "learning_objectives": ["emissive_blackbody", "viscous_magma_flow", "thermal_crust_fracturing"], "probe": {"codec": "h264", "pix_fmt": "unknown", "width": 320, "height": 240, "fps": 29.97, "duration_s": 72.5, "bitrate_kbps": 562.6, "file_size_bytes": 5098527, "file_size_mb": 4.862}, "metrics": {"sampled_frames": 18, "analysis_resolution": "160x120", "mean_luminance": 44.06, "luminance_std": 36.28, "sobel_edge_energy": 29.25, "optical_motion_proxy": 4.03, "rgb_color_entropy_bits": 3.156, "hsv_color_entropy_bits": 2.135, "dark_frame_ratio": 0.0, "best_timestamp_s": 4.0, "best_frame_metrics": {"mean_luminance": 45.824, "luminance_std": 37.605, "sobel_edge_energy": 30.379, "rgb_color_entropy_bits": 3.228, "hsv_color_entropy_bits": 2.126, "timestamp_s": 4.0, "optical_motion_proxy": 5.824}, "source_black_seconds": 0}, "variation_frame_metrics": {"original": {"mean_luminance": 62.552, "luminance_std": 30.233, "sobel_edge_energy": 29.025, "rgb_color_entropy_bits": 3.154, "hsv_color_entropy_bits": 1.94}, "biolum_caustics": {"mean_luminance": 37.237, "luminance_std": 26.43, "sobel_edge_energy": 25.493, "rgb_color_entropy_bits": 3.222, "hsv_color_entropy_bits": 2.814}, "kodak_35mm": {"mean_luminance": 40.538, "luminance_std": 27.926, "sobel_edge_energy": 24.597, "rgb_color_entropy_bits": 3.223, "hsv_color_entropy_bits": 2.435}, "thermal_emissive": {"mean_luminance": 56.622, "luminance_std": 36.0, "sobel_edge_energy": 40.975, "rgb_color_entropy_bits": 3.798, "hsv_color_entropy_bits": 2.763}, "stereo_anaglyph": {"mean_luminance": 54.173, "luminance_std": 31.689, "sobel_edge_energy": 29.644, "rgb_color_entropy_bits": 3.167, "hsv_color_entropy_bits": 1.993}}}, {"id": "xiph-derf-bus-qcif-15fps", "title": "Xiph.org Derf Benchmark: Bus (QCIF 15fps Uncompressed Y4M)", "category": "3d_ground_truth_codec_benchmarks", "source_agency": "Xiph.org", "license": "Xiph.org Open Research Test Media (BSD-like / Academic)", "url": "https://media.xiph.org/video/derf/#bus", "direct_asset_url": "https://media.xiph.org/video/derf/y4m/bus_qcif_15fps.y4m", "local_filename": "xiph-derf-bus-qcif-15fps.y4m", "recommended_labs": ["omnilayer", "neural-scene-lab"], "learning_objectives": ["optical_flow_tracking", "codec_rate_distortion", "camera_pan_motion_vectors"], "probe": {"codec": "rawvideo", "pix_fmt": "unknown", "width": 176, "height": 144, "fps": 15.0, "duration_s": 5.0, "bitrate_kbps": 4562.7, "file_size_bytes": 2851688, "file_size_mb": 2.72}, "metrics": {"sampled_frames": 15, "analysis_resolution": "160x130", "mean_luminance": 74.73, "luminance_std": 54.48, "sobel_edge_energy": 144.44, "optical_motion_proxy": 39.63, "rgb_color_entropy_bits": 4.292, "hsv_color_entropy_bits": 3.441, "dark_frame_ratio": 0.0, "best_timestamp_s": 2.67, "best_frame_metrics": {"mean_luminance": 80.915, "luminance_std": 56.282, "sobel_edge_energy": 151.052, "rgb_color_entropy_bits": 4.414, "hsv_color_entropy_bits": 3.475, "timestamp_s": 2.67, "optical_motion_proxy": 39.454}, "source_black_seconds": 0}, "variation_frame_metrics": {"original": {"mean_luminance": 80.695, "luminance_std": 57.948, "sobel_edge_energy": 167.064, "rgb_color_entropy_bits": 4.45, "hsv_color_entropy_bits": 3.497}, "biolum_caustics": {"mean_luminance": 48.477, "luminance_std": 56.286, "sobel_edge_energy": 160.71, "rgb_color_entropy_bits": 3.595, "hsv_color_entropy_bits": 2.977}, "kodak_35mm": {"mean_luminance": 53.863, "luminance_std": 53.654, "sobel_edge_energy": 149.237, "rgb_color_entropy_bits": 4.043, "hsv_color_entropy_bits": 3.709}, "thermal_emissive": {"mean_luminance": 89.062, "luminance_std": 69.919, "sobel_edge_energy": 186.038, "rgb_color_entropy_bits": 4.484, "hsv_color_entropy_bits": 3.214}, "stereo_anaglyph": {"mean_luminance": 74.214, "luminance_std": 62.731, "sobel_edge_energy": 181.934, "rgb_color_entropy_bits": 4.475, "hsv_color_entropy_bits": 3.788}}}], "outputs": {"contact_sheet": {"filename": "gov_media_variations_contact_sheet.png", "file_size_mb": 2.088}, "showcase_video": {"path": "Gov-Open-Media-Variations-Showcase.mp4", "probe": {"codec": "h264", "pix_fmt": "unknown", "width": 1280, "height": 720, "fps": 24.0, "duration_s": 13.5, "bitrate_kbps": 1816.2, "file_size_bytes": 3064803, "file_size_mb": 2.923}, "black_seconds": 0, "within_8mb_cap": true}}};
+const INTEL = {"schema_version": "1.0.0", "staged_only": true, "submission_policy": "Validated strictly against non-saving POST https://intel.teleionlabs.com/bits/check. Never submitted live by subagent.", "generated_at": "2026-12-27T18:38:00Z", "bits": [{"title": "NASA Images and Video Library REST API (images-api.nasa.gov) Unauthenticated Video Discovery", "text": "Verified live on 2026-12-27, NASA's Images and Video Library REST API at images-api.nasa.gov provides $0/month commercial-safe public-domain US government video (17 U.S.C. 105) with zero API key, zero signup, and 100 items max per page_size parameter. Developers and agents can immediately query GET images-api.nasa.gov/search?media_type=video&q=Artemis&page_size=100 to fetch JSON nasa_id records, then call GET images-api.nasa.gov/asset/A1Launch to retrieve direct HTTPS multi-rung MP4 URLs (~mobile.mp4, ~preview.mp4, ~small.mp4, ~medium.mp4, ~orig.mp4) plus SRT captions. Live byte measurements in December 2026 confirm compact tiers suitable for bandwidth-capped pipelines: Artemis I Launch ~mobile.mp4 is 2.33 MB and ~preview.mp4 is 4.29 MB, while ISS Earth Views ~mobile.mp4 is 7.59 MB (320x180, 15 fps, 200.9 s) versus 33.59 MB for ~small.mp4. Always check HTTP Content-Length via HEAD before fetching ~orig.mp4 files that can exceed 500 MB.", "link": "https://images.nasa.gov/docs/images.nasa.gov_api_docs.pdf", "kind": "tool", "topic": "public domain government video APIs", "level": 96, "at": "2026-12-27", "short": "$0 unauthenticated NASA REST API (max page_size 100) returning direct multi-rung public-domain MP4 manifests from 2.3 MB up.", "categories": ["Open Media APIs", "Computer Vision Datasets", "Government Open Data"], "labels": ["nasa", "public-domain", "video-api", "rest-api", "mp4", "17-usc-105", "free-tier"], "asked_as": ["How do I download NASA public domain videos via API without an API key?", "What endpoint returns direct MP4 URLs and file sizes for a NASA video ID?", "Where can I get $0 legal space and Earth video clips for shader or AI video testing?", "What is the maximum page_size and auth requirement on images-api.nasa.gov?"], "other_names": ["NASA Image and Video Library API", "images-api.nasa.gov", "NASA Media Asset API"], "attributes": {"publisher": "NASA", "licence": "US Federal Government Public Domain (17 U.S.C. 105)", "free": true, "cost_usd": 0, "auth_required": false, "base_url": "https://images-api.nasa.gov", "max_page_size": 100, "media_formats": "MP4 (~mobile/~preview/~small/~medium/~orig), SRT"}, "example": "curl -s 'https://images-api.nasa.gov/search?media_type=video&q=Artemis&page_size=5' | jq '.collection.items[].data[0] | {nasa_id, title}'\ncurl -s 'https://images-api.nasa.gov/asset/A1Launch' | jq -r '.collection.items[].href | select(endswith(\".mp4\"))'", "example_lang": "bash", "in_languages": {"es": {"short": "API REST gratuita ($0) de la NASA sin clave (max 100 por pagina) con enlaces MP4 directos en dominio publico.", "text": "Verificado el 2026-12-27, images-api.nasa.gov ofrece videos de la NASA bajo 17 U.S.C. 105 a $0 sin clave API. GET /search?media_type=video acepta hasta page_size=100 y GET /asset/{nasa_id} entrega enlaces MP4 directos (~mobile desde 2.33 MB hasta ~orig).", "asked_as": ["Como descargar videos de dominio publico de la NASA por API sin clave?"], "other_names": ["API de videos de la NASA"]}}, "connections": [{"to": "https://svs.gsfc.nasa.gov/help/", "kind": "related_to", "strength": 90, "why": "NASA Scientific Visualization Studio publishes 4K 100 Mbps scientific visualizations complementing images-api.nasa.gov compact MP4 rungs."}, {"to": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits", "kind": "related_to", "strength": 82, "why": "Both NASA and USGS federal video assets follow 17 U.S.C. 105 public-domain reuse rules and contractor-credit verification."}]}, {"title": "Xiph.org Video Test Media (Derf's Collection) Uncompressed Y4M Benchmark Archive", "text": "Verified live on 2026-12-27 at media.xiph.org/video/derf/, Xiph.org's Derf Video Test Media collection hosts 162 directly downloadable uncompressed YUV4MPEG2 (.y4m) reference sequences at $0 cost with zero authentication, zero daily quota cap, and full HTTP HEAD/Range support for size pre-checks. Verified file sizes span QCIF 176x144 (bus_qcif_15fps.y4m is 2.72 MB at 15 fps / 5.0 s; coastguard_qcif.y4m is 10.88 MB), CIF 352x288 (22-46 MB), 720p50 (ducks_take_off_420_720p50.y4m is 659 MB), and 1080p50 (crowd_run_1080p50.y4m is 1,483 MB) across 4:2:0, 4:2:2, and 4:4:4 chroma formats. Engineers can immediately pipe any .y4m URL straight into FFmpeg for VMAF/PSNR codec rate-distortion testing, optical-flow evaluation, or neural denoiser baselines with zero prior lossy compression artifacts.", "link": "https://media.xiph.org/video/derf/", "kind": "repository", "topic": "uncompressed video codec benchmarks", "level": 96, "at": "2026-12-27", "short": "$0 archive of 162 uncompressed YUV4MPEG2 (.y4m) reference sequences (2.72 MB QCIF to 1.48 GB 1080p50) with HTTP Range support.", "categories": ["Video Codec Benchmarks", "Computer Vision Datasets", "Open Media Archives"], "labels": ["xiph", "derf", "y4m", "yuv4mpeg2", "vmaf", "optical-flow", "benchmark", "free-tier"], "asked_as": ["Where can I download uncompressed Y4M test videos for FFmpeg and VMAF at $0 cost?", "How many Y4M test sequences are in Xiph Derf and how big are QCIF vs 1080p50 files?", "What is the best artifact-free raw video dataset for optical flow and denoiser testing?", "Does media.xiph.org require authentication or API keys?"], "other_names": ["Derf's Test Media Collection", "Xiph Y4M Corpus", "Xiph Video Test Sequences"], "attributes": {"publisher": "Xiph.Org Foundation", "licence": "Open Research Test Media (Academic / Codec Testing)", "free": true, "cost_usd": 0, "y4m_sequence_count": 162, "resolutions": "QCIF (176x144), CIF (352x288), 720p50, 1080p50", "container_format": "YUV4MPEG2 (.y4m) raw uncompressed", "auth_required": false}, "example": "curl -sI https://media.xiph.org/video/derf/y4m/bus_qcif_15fps.y4m | grep -i content-length\nffmpeg -i https://media.xiph.org/video/derf/y4m/bus_qcif_15fps.y4m -c:v libx264 -crf 23 -pix_fmt yuv420p bus_test.mp4", "example_lang": "bash", "in_languages": {"es": {"short": "Archivo gratuito ($0) con 162 videos YUV4MPEG2 (.y4m) sin compresion desde 2.72 MB QCIF hasta 1.48 GB 1080p50.", "text": "Verificado el 2026-12-27 en media.xiph.org/video/derf/, Xiph.org ofrece 162 secuencias YUV4MPEG2 (.y4m) sin compresion a $0 sin registro para pruebas de VMAF, compresion de video y flujo optico.", "asked_as": ["Donde descargar videos Y4M sin compresion gratis para pruebas de FFmpeg y VMAF?"], "other_names": ["Coleccion de video Derf de Xiph"]}}, "connections": [{"to": "https://studio.blender.org/films/", "kind": "alternative_to", "strength": 85, "why": "Blender Open Movies supply 4K CC-BY CG masters and 3D ground-truth scenes whereas Xiph Derf supplies raw real-camera Y4M sequences."}]}, {"title": "Blender Studio Open Movies (CC-BY 3.0 & CC-BY 4.0) 3D Ground-Truth Film Archive", "text": "Verified live on 2026-12-27 at studio.blender.org/films/, Blender Studio distributes 6 flagship open-source 3D animated and VFX movies at $0 royalty for commercial, research, and AI/rendering benchmark reuse under Creative Commons Attribution licenses: Big Buck Bunny (2008, 10 min, 60 fps 4K), Sintel (2010, 15 min, basis of the MPI-Sintel optical-flow benchmark), and Tears of Steel (2012, 12 min, 4K live-action VFX) under CC-BY 3.0, plus Spring (2019, 8 min), Sprite Fright (2021, 10 min), and Charge (2022, 4 min Cycles PBR) under CC-BY 4.0. Eligibility rule for automated pipelines: viewing/downloading finished 4K film masters requires $0 and only an attribution credit string (e.g., Blender Foundation / CC-BY 4.0), whereas full production .blend repository access on studio.blender.org costs a paid Blender Studio subscription (around EUR 11.50/month) unless downloaded from standalone open-data releases. Use Tears of Steel for live-action-plus-CGI compositing tests and Charge/Spring for volumetric fog and emissive neural shader evaluation.", "link": "https://studio.blender.org/films/", "kind": "repository", "topic": "open source 3D ground truth video", "level": 95, "at": "2026-12-27", "short": "6 flagship CC-BY 3.0/4.0 4K open 3D movies ($0 commercial reuse with attribution) covering optical flow, PBR lighting, and VFX.", "categories": ["3D Rendering Benchmarks", "Computer Vision Datasets", "Creative Commons Media"], "labels": ["blender", "open-movies", "cc-by-4", "sintel", "3d-ground-truth", "optical-flow", "pbr-shaders"], "asked_as": ["Are Blender Studio Open Movies free ($0) for commercial and AI video benchmarking?", "What is the difference between free CC-BY Blender film downloads and paid Studio asset subscriptions?", "Which Blender Open Movies use CC-BY 4.0 versus CC-BY 3.0?", "Which open video datasets provide 4K 60fps CGI and live-action VFX plates?"], "other_names": ["Blender Open Movies", "Blender Foundation Films", "Blender Studio Films"], "attributes": {"publisher": "Blender Studio / Blender Foundation", "licence": "CC-BY 3.0 / CC-BY 4.0", "free": true, "film_master_cost_usd": 0, "flagship_count": 6, "flagship_titles": "Big Buck Bunny, Sintel, Tears of Steel, Spring, Sprite Fright, Charge", "attribution_required": true}, "example": "for slug in big-buck-bunny sintel tears-of-steel spring sprite-fright charge; do\n  code=$(curl -s -o /dev/null -w '%{http_code}' \"https://studio.blender.org/films/${slug}/\")\n  echo \"$code https://studio.blender.org/films/${slug}/\"\ndone", "example_lang": "bash", "in_languages": {"es": {"short": "6 peliculas abiertas 3D 4K de Blender Studio ($0 con atribucion CC-BY 3.0/4.0) para flujo optico, VFX y shaders PBR.", "text": "Verificado el 2026-12-27 en studio.blender.org/films/, Blender Studio publica 6 peliculas 4K bajo CC-BY 3.0 y CC-BY 4.0 (Big Buck Bunny, Sintel, Tears of Steel, Spring, Sprite Fright y Charge) reutilizables a $0 con atribucion para evaluacion de shaders, VFX y flujo optico.", "asked_as": ["Son gratis para uso comercial y benchmarks las peliculas abiertas de Blender Studio?"], "other_names": ["Peliculas Abiertas de Blender"]}}, "connections": [{"to": "https://media.xiph.org/video/derf/", "kind": "compatible_with", "strength": 88, "why": "Combining Blender Studio 4K CGI and VFX ground truth with Xiph uncompressed camera Y4M clips covers synthetic and natural test domains."}]}, {"title": "Internet Archive Prelinger Archives and Advanced Search JSON API for Public-Domain Film", "text": "Verified live on 2026-12-27, the Internet Archive exposes Prelinger Archives (public-domain 16mm and 35mm industrial, scientific, and educational reels from the 1920s-1970s) plus US federal agency collections (USGS, USFWS, NPS, NARA, NASA) at $0 cost and zero API key via two unauthenticated JSON endpoints: GET archive.org/advancedsearch.php?q=collection:prelinger+AND+mediatype:movies+AND+licenseurl:*publicdomain*&fl[]=identifier&fl[]=licenseurl&rows=50&output=json for faceted search, and GET archive.org/metadata/LavaChurning_16 to read exact byte sizes and construct archive.org/download/{identifier}/{filename} URLs. Actionable pipeline rule: always filter by licenseurl:*publicdomain* or federal agency creator and select the smallest 512kb MP4 derivative under a 12 MB cap before downloading (live December 2026 sizes: USGS LavaChurning_16 is 4.86 MB / 72.5 s, NASA MSFC-0601215 is 7.22 MB, USFWS BaldEaglehaliaeetusLeucocephalus is 7.90 MB).", "link": "https://archive.org/details/prelinger", "kind": "tool", "topic": "archival public domain film APIs", "level": 95, "at": "2026-12-27", "short": "$0 unauthenticated Archive.org JSON search and /metadata/{id} APIs for Prelinger and US federal public-domain MP4 archival films.", "categories": ["Open Media APIs", "Archival Film", "Government Open Data"], "labels": ["internet-archive", "prelinger", "public-domain", "archival-film", "film-grain", "json-api", "free-tier"], "asked_as": ["How do I search Prelinger public domain films programmatically with JSON at $0 cost?", "How do I check exact MP4 file sizes on Archive.org before downloading?", "Where can I find legal 16mm and 35mm public domain film for grain and restoration tests?", "Does Archive.org advancedsearch.php require an API key or paid plan?"], "other_names": ["Prelinger Archives API", "Internet Archive Movies JSON API", "Archive.org Metadata Endpoint"], "attributes": {"publisher": "Internet Archive / Prelinger Archives", "licence": "Public Domain (filter via licenseurl:*publicdomain*)", "free": true, "cost_usd": 0, "auth_required": false, "search_endpoint": "https://archive.org/advancedsearch.php", "metadata_endpoint": "https://archive.org/metadata/{identifier}"}, "example": "curl -s 'https://archive.org/advancedsearch.php?q=collection:prelinger+AND+mediatype:movies+AND+licenseurl:*publicdomain*&fl[]=identifier&fl[]=title&rows=5&output=json' | jq '.response.docs'\ncurl -s 'https://archive.org/metadata/LavaChurning_16' | jq '.files[] | select(.name | endswith(\".mp4\")) | {name, size}'", "example_lang": "bash", "in_languages": {"es": {"short": "APIs JSON gratuitas ($0) de Internet Archive para buscar peliculas Prelinger (dominio publico) y verificar MP4.", "text": "Verificado el 2026-12-27, Internet Archive ofrece Prelinger Archives y colecciones federales a $0 sin clave API mediante advancedsearch.php y /metadata/{identifier}, permitiendo filtrar dominio publico y elegir derivados MP4 compactos (4.86-7.90 MB) antes de descargar.", "asked_as": ["Como buscar peliculas de dominio publico de Prelinger en JSON usando Archive.org?"], "other_names": ["Archivo Prelinger en Internet Archive"]}}, "connections": [{"to": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits", "kind": "related_to", "strength": 82, "why": "Internet Archive mirrors USGS, USFWS, NPS, and NARA federal public-domain films with structured metadata and compact MP4 derivatives."}]}, {"title": "USGS and US Federal Government Video Public Domain Reuse Rules (17 U.S.C. 105)", "text": "Verified live on 2026-12-27 via the official USGS Copyrights and Credits policy, video and imagery created by US federal government employees within official duties (USGS, NASA, NOAA, NPS, USFWS, NARA, USACE) carry $0 licensing fees, 0% royalties, and no permission requirement for commercial, documentary, shader, or ML training pipelines under Title 17 U.S.C. Section 105. Actionable compliance decision threshold for automated ingestion bots: never assume 100% of files on a .gov domain are public domain — federal portals frequently host contractor-authored, university-partner, or third-party copyrighted clips and licensed music tracks. Before downloading or training, programmatically check the per-asset credit metadata, reject any asset containing 'Copyright', 'All Rights Reserved', or non-federal university/media credits, and include standard non-endorsement credit (e.g., 'Credit: U.S. Geological Survey / Public Domain 17 U.S.C. 105'). Live verified example: USGS Kilauea lava fountain clips on Wikimedia/Archive.org are 2.58-4.86 MB.", "link": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits", "kind": "note", "topic": "US government public domain video", "level": 96, "at": "2026-12-27", "short": "$0 royalty 17 U.S.C. 105 rules plus exact contractor and third-party copyright filters for USGS, NASA, NOAA, NPS, and NARA video.", "categories": ["Open Media Licensing", "Government Open Data", "AI Dataset Compliance"], "labels": ["17-usc-105", "usgs", "public-domain", "copyright", "compliance", "noaa", "nasa"], "asked_as": ["Are USGS, NASA, and NOAA videos $0 royalty free for commercial and AI use under 17 U.S.C. 105?", "What copyright traps exist when scraping .gov video portals like USGS and NASA?", "How should automated pipelines filter third-party copyrighted files on US federal sites?", "What attribution credit is recommended for USGS public domain footage?"], "other_names": ["17 U.S.C. 105 Media Policy", "USGS Copyrights and Credits", "US Federal Public Domain Video Rule"], "attributes": {"publisher": "U.S. Geological Survey", "statute": "17 U.S.C. 105", "licence": "US Federal Government Public Domain (17 U.S.C. 105)", "free": true, "cost_usd": 0, "royalty_pct": 0, "commercial_use_allowed": true, "third_party_filter": "Reject assets with Copyright, All Rights Reserved, or non-federal contractor credits"}, "example": "python3 -c \"import urllib.request; r=urllib.request.urlopen('https://www.usgs.gov/volcanoes/kilauea/multimedia'); print(r.status, r.url)\"", "example_lang": "python", "in_languages": {"es": {"short": "Reglas de $0 regalias bajo 17 U.S.C. 105 y filtros de terceros para reutilizar videos federales de EE. UU.", "text": "Verificado el 2026-12-27, las obras de empleados federales de EE. UU. (USGS, NASA, NOAA, NPS, USFWS, NARA) tienen $0 de costo y 0% de regalias bajo 17 U.S.C. 105, pero los bots deben filtrar creditos de contratistas, universidades o musica protegida.", "asked_as": ["Son gratis y sin regalias los videos del USGS, la NASA y la NOAA para uso comercial?"], "other_names": ["Politica de derechos de autor del USGS"]}}, "connections": [{"to": "https://images.nasa.gov/docs/images.nasa.gov_api_docs.pdf", "kind": "related_to", "strength": 85, "why": "Provides the statutory 17 U.S.C. 105 public-domain foundation and contractor-credit caveat shared across NASA and USGS archives."}, {"to": "https://oceanexplorer.noaa.gov/multimedia/", "kind": "related_to", "strength": 84, "why": "Governs $0 public-domain reuse and attribution verification for NOAA Ocean Exploration ROV video collections."}]}, {"title": "NASA Scientific Visualization Studio (SVS) High-Bitrate 4K Earth & Space Asset Archive", "text": "Verified live on 2026-12-27 at svs.gsfc.nasa.gov/, NASA Goddard's Scientific Visualization Studio serves over 5,000 numbered scientific visualization pages at $0 cost, zero login, and public-domain reuse under 17 U.S.C. 105. Decision threshold for media pipelines: choose SVS over images-api.nasa.gov whenever you need uncompressed frame plates, 16-bit displacement maps, or high-bitrate 4K masters rather than compact ~mobile.mp4 web proxies. Verified December 2026 endpoints returning HTTP 200 include /3827/ Perpetual Ocean (ECCO2 global currents with 20x land and 40x bathymetric vertical exaggeration), /13641/ A Decade of Sun (direct 4K 100 Mbps MP4 at svs.gsfc.nasa.gov/vis/a010000/a013600/a013641/SDO_10_Year_Sun_4k_100mbps.mp4), /4720/ CGI Moon Kit (LRO laser-altimetry heightmaps), and /5131/ Hurricane Ian clouds and lightning. Always run HTTP HEAD on /vis/ MP4 links first because 100 Mbps 4K masters routinely exceed 500 MB-4 GB.", "link": "https://svs.gsfc.nasa.gov/help/", "kind": "repository", "topic": "scientific visualization open media", "level": 95, "at": "2026-12-27", "short": "$0 NASA Goddard SVS archive (5,000+ IDs) offering 4K 100 Mbps MP4 masters, ocean currents, solar corona, and LRO heightmaps.", "categories": ["Scientific Visualization", "Government Open Data", "3D Rendering Benchmarks"], "labels": ["nasa-svs", "4k-video", "ocean-currents", "solar-corona", "public-domain", "heightmaps", "free-tier"], "asked_as": ["Where can I get $0 4K 100 Mbps public domain NASA Earth and Sun visualizations?", "When should I use NASA SVS instead of images-api.nasa.gov for video pipelines?", "How do I inspect NASA SVS Perpetual Ocean 3827 and CGI Moon Kit 4720 programmatically?", "Are NASA SVS 4K visualizations free for commercial rendering and documentary pipelines?"], "other_names": ["NASA SVS", "Goddard Scientific Visualization Studio", "svs.gsfc.nasa.gov"], "attributes": {"publisher": "NASA Goddard Space Flight Center", "licence": "US Federal Government Public Domain (17 U.S.C. 105)", "free": true, "cost_usd": 0, "auth_required": false, "sample_4k_bitrate_mbps": 100, "notable_ids": "3827 (Perpetual Ocean), 4720 (CGI Moon Kit), 5131 (Hurricane Ian), 13641 (Decade of Sun)"}, "example": "curl -s https://svs.gsfc.nasa.gov/13641/ | grep -oE 'https://svs\\.gsfc\\.nasa\\.gov/vis/[^\"\\x27]+\\.mp4' | sort -u\ncurl -sI https://svs.gsfc.nasa.gov/vis/a010000/a013600/a013641/SDO_10_Year_Sun_4k_100mbps.mp4 | grep -i content-length", "example_lang": "bash", "in_languages": {"es": {"short": "Archivo gratuito ($0) NASA Goddard SVS (+5,000 IDs) con maestros 4K a 100 Mbps de oceanos, el Sol y mapas lunares.", "text": "Verificado el 2026-12-27 en svs.gsfc.nasa.gov, NASA Goddard SVS ofrece mas de 5,000 visualizaciones cientificas a $0 en dominio publico como Perpetual Ocean (3827), CGI Moon Kit (4720) y A Decade of Sun 4K a 100 Mbps (13641).", "asked_as": ["Cuando conviene usar NASA SVS en lugar de images-api.nasa.gov para video 4K?"], "other_names": ["Estudio de Visualizacion Cientifica de la NASA"]}}, "connections": [{"to": "https://images.nasa.gov/docs/images.nasa.gov_api_docs.pdf", "kind": "alternative_to", "strength": 86, "why": "SVS provides 100 Mbps 4K scientific masters and 3D heightmaps whereas images-api.nasa.gov provides compact multi-rung JSON search."}]}, {"title": "Wikimedia Commons MediaWiki Imageinfo API for PD-USGov and CC0 Video Discovery", "text": "Verified live on 2026-12-27, Wikimedia Commons exposes an unauthenticated $0/month MediaWiki Action API at commons.wikimedia.org/w/api.php supporting structured open-license video queries via generator=categorymembers (e.g., Category:Videos_by_the_United_States_Geological_Survey) or generator=search with filetype:video in namespace 6 (File:, max gcmlimit=500 for bots / 50 standard). Passing prop=imageinfo&iiprop=url|size|mime|extmetadata returns exact byte sizes, MIME types (video/webm, application/ogg), direct upload.wikimedia.org URLs, and machine-readable LicenseShortName fields (Public domain, CC0, CC-BY) before downloading — verified live December 2026 sizes: USGS Kilauea lava fountain .ogv is 2.58 MB, Mt Hood Aerial CC0 .webm is 3.83 MB, and Mount St. Helens Runaway Glacier .ogv is 8.36 MB. Actionable API guardrail: clients must set a descriptive User-Agent header and throttle sequential requests (e.g., 300 ms pause) to avoid HTTP 429 rate-limiting.", "link": "https://www.mediawiki.org/wiki/API:Imageinfo", "kind": "tool", "topic": "open license media discovery APIs", "level": 96, "at": "2026-12-27", "short": "$0 MediaWiki Action API returning machine-readable PD/CC0 license metadata, byte sizes, and direct WebM/OGV URLs before download.", "categories": ["Open Media APIs", "Creative Commons Media", "Computer Vision Datasets"], "labels": ["wikimedia-commons", "mediawiki-api", "cc0", "public-domain", "webm", "ogv", "extmetadata"], "asked_as": ["How do I query Wikimedia Commons for CC0 and public domain videos via API at $0 cost?", "Which MediaWiki API parameters return video license and byte size before download?", "How do I list USGS public domain videos on Wikimedia Commons programmatically?", "What User-Agent and rate-limit rules apply to commons.wikimedia.org/w/api.php?"], "other_names": ["Wikimedia Commons Action API", "Commons imageinfo extmetadata API", "commons.wikimedia.org/w/api.php"], "attributes": {"publisher": "Wikimedia Foundation", "licence": "Per-file structured extmetadata (PD, CC0, CC-BY)", "free": true, "cost_usd": 0, "auth_required": false, "api_endpoint": "https://commons.wikimedia.org/w/api.php", "video_formats": "WebM (VP8/VP9), Ogg Theora (.ogv)"}, "example": "curl -s -A 'OpenResearchLab/1.0' 'https://commons.wikimedia.org/w/api.php?action=query&generator=categorymembers&gcmtitle=Category:Videos_by_the_United_States_Geological_Survey&gcmnamespace=6&gcmlimit=5&prop=imageinfo&iiprop=url|size|mime|extmetadata&format=json' | jq '.query.pages[].imageinfo[0] | {size, mime, license: .extmetadata.LicenseShortName.value, url}'", "example_lang": "bash", "in_languages": {"es": {"short": "API Action gratuita ($0) de Wikimedia Commons para buscar videos CC0 y dominio publico con licencias y tamano.", "text": "Verificado el 2026-12-27, commons.wikimedia.org/w/api.php permite consultar videos abiertos a $0 por categoria o busqueda con prop=imageinfo&iiprop=url|size|mime|extmetadata, devolviendo licencia verificable y enlaces directos WebM/OGV antes de descargar.", "asked_as": ["Como buscar videos CC0 y de dominio publico en Wikimedia Commons mediante API?"], "other_names": ["API de Wikimedia Commons"]}}, "connections": [{"to": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits", "kind": "compatible_with", "strength": 82, "why": "Wikimedia Commons categories index USGS public-domain lava and glacier videos with machine-readable PD-USGov metadata."}]}, {"title": "NOAA Ocean Exploration Okeanos Explorer Deep-Sea ROV Video & NCEI Archive", "text": "Verified live on 2026-12-27, NOAA Ocean Exploration publishes 340+ pages of $0 public-domain deep-sea Remotely Operated Vehicle (ROV Deep Discoverer) footage under 17 U.S.C. 105 at oceanexplorer.noaa.gov/multimedia/ alongside multi-year cruise navigation and video directories at NCEI Okeanos ROV cruise directory (ncei.noaa.gov) with zero login or API key. Actionable download threshold: expedition detail pages expose direct dual-tier MP4 links in both 1280x720 HD and 640x360 proxy resolutions, so bandwidth-limited agents should always inspect HTTP Content-Length via HEAD and pick the 640x360 proxy before grabbing 720p masters (live December 2026 sizes: Seascape Alaska Dive 08 Changing Colors is 60.67 MB in 720p vs 17.55 MB in 360p; Ancient Coral Garden EX1907 is 199.66 MB in 720p vs 41.97 MB in 360p). Real abyssal LED backscatter, bioluminescent color optics, and suspended marine snow make Okeanos video an unmatched $0 benchmark for underwater caustics and denoising shaders.", "link": "https://oceanexplorer.noaa.gov/multimedia/", "kind": "repository", "topic": "deep sea ROV public domain video", "level": 95, "at": "2026-12-27", "short": "340+ pages of $0 NOAA Okeanos Explorer 720p/360p public-domain ROV MP4 videos plus NCEI cruise logs for underwater optics shaders.", "categories": ["Marine Optics Datasets", "Government Open Data", "Open Media Archives"], "labels": ["noaa", "okeanos-explorer", "deep-sea", "rov-video", "bioluminescence", "underwater-optics", "public-domain"], "asked_as": ["Where can I find $0 public domain deep sea ROV videos for underwater shader testing?", "Does NOAA Ocean Exploration provide direct 720p and 360p MP4 downloads from Okeanos Explorer?", "How big are NOAA Ocean Exploration ROV MP4 clips before downloading?", "Where is the NOAA NCEI archive of Okeanos Explorer ROV cruises?"], "other_names": ["NOAA Ocean Exploration Multimedia", "Okeanos Explorer ROV Video Archive", "Deep Discoverer ROV Footage"], "attributes": {"publisher": "NOAA Office of Ocean Exploration and Research", "licence": "US Federal Government Public Domain (17 U.S.C. 105)", "free": true, "cost_usd": 0, "auth_required": false, "resolutions": "1280x720 HD MP4 (60-200 MB) and 640x360 proxy MP4 (17-42 MB)", "companion_archive": "ncei.noaa.gov/waf/okeanos-rov-cruises/"}, "example": "curl -s https://oceanexplorer.noaa.gov/multimedia/ | grep -oE '/multimedia/[a-z0-9_-]+/' | sort -u | head -n 10\ncurl -sI https://www.ncei.noaa.gov/waf/okeanos-rov-cruises/ | head -n 5", "example_lang": "bash", "in_languages": {"es": {"short": "Mas de 340 paginas de videos ROV submarinos del NOAA Okeanos Explorer a $0 en 720p/360p bajo dominio publico.", "text": "Verificado el 2026-12-27, NOAA Ocean Exploration publica mas de 340 paginas de videos ROV en dominio publico (17 U.S.C. 105) a $0 con MP4 directos en 720p (60-200 MB) y 360p (17-42 MB), complementados por el archivo NCEI de cruceros del Okeanos Explorer.", "asked_as": ["Donde encontrar videos submarinos ROV de dominio publico de la NOAA a $0?"], "other_names": ["Videos ROV del NOAA Okeanos Explorer"]}}, "connections": [{"to": "https://svs.gsfc.nasa.gov/help/", "kind": "related_to", "strength": 80, "why": "NOAA ROV benthic footage complements NASA SVS Perpetual Ocean surface-current models for full-column ocean rendering."}, {"to": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits", "kind": "related_to", "strength": 83, "why": "NOAA federal expedition video shares the 17 U.S.C. 105 public-domain framework and non-federal credit checks."}]}], "check_report": {"total_bits": 8, "valid_count": 8, "already_exists_count": 0, "avg_value_score": 89.88, "min_value_score": 85.0, "max_value_score": 93.0, "all_passed": true, "per_bit": [{"title": "NASA Images and Video Library REST API (images-api.nasa.gov) Unauthenticated Video Discovery", "link": "https://images.nasa.gov/docs/images.nasa.gov_api_docs.pdf", "valid": true, "already_exists": false, "value_score": 93, "priority": "high", "gate_issue": null, "left_out": [], "dimensions": {"beyond_search": 100, "definite": 100, "actionable": 100, "backed": 87, "fresh": 100, "findable_and_rich": 100, "market_fit": 52}, "improvements": []}, {"title": "Xiph.org Video Test Media (Derf's Collection) Uncompressed Y4M Benchmark Archive", "link": "https://media.xiph.org/video/derf/", "valid": true, "already_exists": false, "value_score": 87, "priority": "high", "gate_issue": null, "left_out": [], "dimensions": {"beyond_search": 100, "definite": 100, "actionable": 74, "backed": 99, "fresh": 100, "findable_and_rich": 100, "market_fit": 25}, "improvements": []}, {"title": "Blender Studio Open Movies (CC-BY 3.0 & CC-BY 4.0) 3D Ground-Truth Film Archive", "link": "https://studio.blender.org/films/", "valid": true, "already_exists": false, "value_score": 89, "priority": "high", "gate_issue": null, "left_out": [], "dimensions": {"beyond_search": 100, "definite": 100, "actionable": 92, "backed": 99, "fresh": 100, "findable_and_rich": 100, "market_fit": 17}, "improvements": []}, {"title": "Internet Archive Prelinger Archives and Advanced Search JSON API for Public-Domain Film", "link": "https://archive.org/details/prelinger", "valid": true, "already_exists": false, "value_score": 90, "priority": "high", "gate_issue": null, "left_out": [], "dimensions": {"beyond_search": 100, "definite": 100, "actionable": 82, "backed": 87, "fresh": 100, "findable_and_rich": 100, "market_fit": 52}, "improvements": []}, {"title": "USGS and US Federal Government Video Public Domain Reuse Rules (17 U.S.C. 105)", "link": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits", "valid": true, "already_exists": false, "value_score": 92, "priority": "high", "gate_issue": null, "left_out": [], "dimensions": {"beyond_search": 100, "definite": 88, "actionable": 92, "backed": 99, "fresh": 100, "findable_and_rich": 100, "market_fit": 57}, "improvements": []}, {"title": "NASA Scientific Visualization Studio (SVS) High-Bitrate 4K Earth & Space Asset Archive", "link": "https://svs.gsfc.nasa.gov/help/", "valid": true, "already_exists": false, "value_score": 85, "priority": "high", "gate_issue": null, "left_out": [], "dimensions": {"beyond_search": 100, "definite": 92, "actionable": 82, "backed": 87, "fresh": 100, "findable_and_rich": 100, "market_fit": 25}, "improvements": []}, {"title": "Wikimedia Commons MediaWiki Imageinfo API for PD-USGov and CC0 Video Discovery", "link": "https://www.mediawiki.org/wiki/API:Imageinfo", "valid": true, "already_exists": false, "value_score": 93, "priority": "high", "gate_issue": null, "left_out": [], "dimensions": {"beyond_search": 100, "definite": 100, "actionable": 100, "backed": 87, "fresh": 100, "findable_and_rich": 100, "market_fit": 52}, "improvements": []}, {"title": "NOAA Ocean Exploration Okeanos Explorer Deep-Sea ROV Video & NCEI Archive", "link": "https://oceanexplorer.noaa.gov/multimedia/", "valid": true, "already_exists": false, "value_score": 90, "priority": "high", "gate_issue": null, "left_out": [], "dimensions": {"beyond_search": 100, "definite": 100, "actionable": 92, "backed": 99, "fresh": 100, "findable_and_rich": 100, "market_fit": 25}, "improvements": []}]}};
+
+const state = { q: "", category: "", lab: "", agency: "", license: "", directOnly: false, under12mb: false };
+
+function esc(s) {
+  return String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+// Tabs
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll("section.view").forEach(v => v.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+  });
+});
+
+// Lightbox
+const lb = document.getElementById("lightbox");
+const lbImg = document.getElementById("lightboxImg");
+document.getElementById("contactImg").addEventListener("click", e => {
+  lbImg.src = e.target.src;
+  lb.classList.add("open");
+});
+lb.addEventListener("click", () => lb.classList.remove("open"));
+
+// Populate filters
+const agencySel = document.getElementById("agencyFilter");
+Object.keys(CATALOG.summary.by_agency).sort().forEach(a => {
+  const o = document.createElement("option");
+  o.value = a;
+  o.textContent = `${a} (${CATALOG.summary.by_agency[a]})`;
+  agencySel.appendChild(o);
+});
+const licSel = document.getElementById("licenseFilter");
+Object.keys(CATALOG.summary.by_license).sort().forEach(l => {
+  const o = document.createElement("option");
+  o.value = l;
+  o.textContent = `${l} (${CATALOG.summary.by_license[l]})`;
+  licSel.appendChild(o);
+});
+
+// Category chips
+const catRow = document.getElementById("catChips");
+const makeChip = (label, value, current, onClick) => {
+  const b = document.createElement("button");
+  b.className = "chip" + (value === current ? " active" : "");
+  b.textContent = label;
+  b.addEventListener("click", () => onClick(value));
+  return b;
+};
+
+function renderChips() {
+  catRow.innerHTML = '<span class="chip-label">Category:</span>';
+  catRow.appendChild(makeChip(`All (${CATALOG.entries.length})`, "", state.category, v => { state.category = v; renderChips(); renderCatalog(); }));
+  Object.entries(CATALOG.categories).forEach(([k, label]) => {
+    const cnt = CATALOG.summary.by_category[k] || 0;
+    catRow.appendChild(makeChip(`${label} (${cnt})`, k, state.category, v => { state.category = v; renderChips(); renderCatalog(); }));
+  });
+
+  const labRow = document.getElementById("labChips");
+  labRow.innerHTML = '<span class="chip-label">Teleion Lab:</span>';
+  const labs = ["neural-scene-lab", "phonk-studio", "geofilms", "story-harnesses", "omnilayer"];
+  labRow.appendChild(makeChip("All Labs", "", state.lab, v => { state.lab = v; renderChips(); renderCatalog(); }));
+  labs.forEach(lab => {
+    const cnt = CATALOG.entries.filter(e => e.recommended_labs.includes(lab)).length;
+    labRow.appendChild(makeChip(`${lab} (${cnt})`, lab, state.lab, v => { state.lab = v; renderChips(); renderCatalog(); }));
+  });
+}
+
+function renderCatalog() {
+  const q = state.q.trim().toLowerCase();
+  const filtered = CATALOG.entries.filter(e => {
+    if (state.category && e.category !== state.category) return false;
+    if (state.lab && !e.recommended_labs.includes(state.lab)) return false;
+    if (state.agency && e.source_agency !== state.agency) return false;
+    if (state.license && e.license !== state.license) return false;
+    if (state.directOnly && !e.direct_asset_url) return false;
+    if (state.under12mb && (!e.direct_asset_url || e.direct_asset_mb == null || e.direct_asset_mb > 12.0)) return false;
+    if (q) {
+      const hay = [e.id, e.title, e.source_agency, e.license, e.description, ...e.recommended_labs, ...e.learning_objectives].join(" ").toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  document.getElementById("resultCount").textContent = `Showing ${filtered.length} of ${CATALOG.entries.length} live HTTP-200 verified sources`;
+  const grid = document.getElementById("catalogGrid");
+  grid.innerHTML = filtered.map(e => {
+    const isGov = e.license.includes("17 U.S.C.");
+    const licClass = isGov ? "pd" : "cc";
+    const licShort = isGov ? "US Gov PD (17 U.S.C. § 105)" : e.license;
+    const directBtn = e.direct_asset_url
+      ? `<a class="btn-link direct" href="${esc(e.direct_asset_url)}" target="_blank" rel="noopener">Direct Media${e.direct_asset_mb != null ? " (" + e.direct_asset_mb + " MB)" : ""}</a>`
+      : `<span class="muted">Portal / Multi-asset</span>`;
+    return `
+      <article class="item-card">
+        <div class="item-top">
+          <div class="item-title">${esc(e.title)}</div>
+          <span class="badge ok">HTTP ${e.http_status}</span>
+        </div>
+        <div class="tags">
+          <span class="badge ${licClass}">${esc(licShort)}</span>
+          <span class="badge obj">${esc(e.source_agency)}</span>
+        </div>
+        <div class="muted">${esc(e.description)}</div>
+        <div class="tags">
+          ${e.recommended_labs.map(l => `<span class="badge lab">${esc(l)}</span>`).join("")}
+        </div>
+        <div class="tags">
+          ${e.learning_objectives.map(o => `<span class="badge obj">${esc(o)}</span>`).join("")}
+        </div>
+        <div class="item-actions">
+          <a class="btn-link" href="${esc(e.url)}" target="_blank" rel="noopener">Source Page &rarr;</a>
+          ${directBtn}
+        </div>
+      </article>
+    `;
+  }).join("");
+}
+
+// Render Telemetry Cards
+const tGrid = document.getElementById("telemetryGrid");
+tGrid.innerHTML = TELEMETRY.clips.map(c => {
+  const p = c.probe;
+  const m = c.metrics;
+  const rows = Object.entries(c.variation_frame_metrics || {}).map(([vk, vm]) => `
+    <tr>
+      <td><span class="code-pill">${esc(vk)}</span></td>
+      <td>${vm.mean_luminance.toFixed(1)}</td>
+      <td>${vm.sobel_edge_energy.toFixed(1)}</td>
+      <td>${vm.rgb_color_entropy_bits.toFixed(2)} / ${vm.hsv_color_entropy_bits.toFixed(2)}</td>
+    </tr>
+  `).join("");
+  return `
+    <div class="card">
+      <div class="item-top">
+        <h3>${esc(c.title)}</h3>
+        <span class="badge ok">${p.file_size_mb.toFixed(2)} MB</span>
+      </div>
+      <div class="tags" style="margin-bottom:8px;">
+        <span class="badge pd">${esc(c.source_agency)}</span>
+        <span class="badge obj">${p.width}&times;${p.height} &middot; ${p.fps.toFixed(1)} fps &middot; ${esc(p.codec.toUpperCase())} &middot; ${p.duration_s.toFixed(1)}s</span>
+      </div>
+      <div class="muted">
+        <strong>Clip Metrics:</strong> Mean Luma <code>${m.mean_luminance}</code> (&sigma; ${m.luminance_std}) &middot;
+        Sobel Edge <code>${m.sobel_edge_energy}</code> &middot;
+        Optical Motion <code>${m.optical_motion_proxy}</code> &middot;
+        RGB/HSV Entropy <code>${m.rgb_color_entropy_bits} / ${m.hsv_color_entropy_bits}</code> bits &middot;
+        Keyframe <code>t=${m.best_timestamp_s}s</code>
+      </div>
+      <table class="data">
+        <thead><tr><th>Variation</th><th>Luma</th><th>Sobel Edge</th><th>RGB / HSV Entropy</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </div>
+  `;
+}).join("");
+
+// Render Staged Intel Bits Table
+const iBody = document.querySelector("#intelTable tbody");
+const perBit = (INTEL.check_report && INTEL.check_report.per_bit) || [];
+iBody.innerHTML = INTEL.bits.map((b, idx) => {
+  const r = perBit[idx] || {};
+  const hasEs = !!(b.in_languages && b.in_languages.es);
+  return `
+    <tr>
+      <td><span class="badge ok">${r.value_score ?? "-"}</span></td>
+      <td>${r.valid ? '<span class="badge ok">valid=true</span>' : '<span class="badge">pending</span>'} ${r.already_exists ? '<span class="badge">exists</span>' : '<span class="badge pd">new</span>'}</td>
+      <td><strong>${esc(b.title)}</strong><br/><span class="muted">${esc(b.topic)} &middot; ${esc(b.short)}</span></td>
+      <td><span class="code-pill">${esc(b.kind)}</span></td>
+      <td><a href="${esc(b.link)}" target="_blank" rel="noopener">Source &rarr;</a></td>
+      <td>${hasEs ? '<span class="badge ok">es</span>' : '-'}</td>
+    </tr>
+  `;
+}).join("");
+
+// Wire controls
+document.getElementById("q").addEventListener("input", e => { state.q = e.target.value; renderCatalog(); });
+agencySel.addEventListener("change", e => { state.agency = e.target.value; renderCatalog(); });
+licSel.addEventListener("change", e => { state.license = e.target.value; renderCatalog(); });
+document.getElementById("directOnly").addEventListener("change", e => { state.directOnly = e.target.checked; renderCatalog(); });
+document.getElementById("under12mb").addEventListener("change", e => { state.under12mb = e.target.checked; renderCatalog(); });
+
+renderChips();
+renderCatalog();
+</script>
+</body>
+</html>
