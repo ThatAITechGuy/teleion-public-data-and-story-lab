@@ -1,48 +1,54 @@
 # FastNoiseLite: Architecture & Live Demo Explainer
 
 - **Harness**: `github-project-to-story`
-- **Source**: `/Users/taylor/projects/teleion-generation/forks/FastNoiseLite`
-- **Duration**: `42.0s` (6 beats)
+- **Source**: `forks/FastNoiseLite`
+- **Duration**: `29.0s` (6 beats)
 
 ## Hook Variants
-1. **Engineering Problem**: How does FastNoiseLite solve its core challenge cleanly? FastNoise Lite is an extremely portable open source noise generation library with a large selection of noise algorithms.…
-2. **Measured Footprint**: FastNoiseLite packs 22,405 lines across 6 languages — led by C/C++ Header under MIT License.
-3. **Live Demo First**: Watch FastNoiseLite execute end-to-end, then peel back the exact architecture under the hood.
+1. **Engineering Problem**: FastNoiseLite: portable open-source noise engine.
+2. **Measured Footprint**: FastNoiseLite spans 22.4K lines across 6 languages under MIT License.
+3. **Live Demo First**: Watch FastNoiseLite run live, then trace every module.
 
 ## Timed Narration & Audio Cues
 
-### Shot 01 · 00:00.0 – 00:06.5 — Inside FastNoiseLite
-- **Visual**: Split-screen cold open: output result on right, crisp repo headline & license badge on left.
-- **Narration**: “How does FastNoiseLite solve its core challenge cleanly? FastNoise Lite is an extremely portable open source noise generation library with a large selection of noise algorithms.…”
-- **Audio**: Clean modern synth pulse enters (-17 dB) with subtle keystroke click.
-- **Provenance**: FastNoiseLite (MIT License) — /Users/taylor/projects/teleion-generation/forks/FastNoiseLite
+### Shot 01 · 00:00.0 – 00:03.0 — Inside FastNoiseLite
+- **On-Screen**: FASTNOISELITE · MIT License
+- **Visual**: Frame-0 split-screen cold open: live visual output on right, repo headline & license badge on left.
+- **Narration**: “FastNoiseLite: portable open-source noise engine.”
+- **Audio**: Immediate Frame-0 synth pulse + crisp mechanical keystroke (0.12s entry).
+- **Provenance**: FastNoiseLite (MIT License) — forks/FastNoiseLite
 
-### Shot 02 · 00:06.5 – 00:14.0 — How the Codebase Is Structured
+### Shot 02 · 00:03.0 – 00:08.2 — How the Codebase Is Structured
+- **On-Screen**: MODULE TREE · 54 SOURCE FILES
 - **Visual**: Animated module callout tree tracing top-level directories and entry points.
-- **Narration**: “This project is an evolution of the original FastNoise library and shares the same goal: An easy to use library that can quickly be integrated into a project…”
+- **Narration**: “This project is an evolution of the original FastNoise library and shares…”
 - **Audio**: Light percussive tick as each module node illuminates.
 - **Provenance**: Inspected directory tree: JavaScript/ (6 files), root (5 files), teleion/ (4 files), Rust/ (4 files)
 
-### Shot 03 · 00:14.0 – 00:21.5 — Codebase Composition by Byte Size
+### Shot 03 · 00:08.2 – 00:13.4 — Codebase Composition by Byte Size
+- **On-Screen**: 5 LANGUAGES · LED BY C/C++ HEADER
 - **Visual**: Horizontal measured bar chart plotting exact source bytes per language from repo scan.
-- **Narration**: “Scanning the repository directly reveals 5 primary languages, led by C/C++ Header, with 2 test files and 0 demo or benchmark assets.”
+- **Narration**: “Direct scan reveals 5 languages led by C/C++ Header.”
 - **Audio**: Warm bass swell under animated bar chart reveal.
-- **Provenance**: Direct filesystem scan of /Users/taylor/projects/teleion-generation/forks/FastNoiseLite (zero estimates)
+- **Provenance**: Direct filesystem scan of forks/FastNoiseLite (zero estimates)
 
-### Shot 04 · 00:21.5 – 00:29.0 — Core Capabilities in README
+### Shot 04 · 00:13.4 – 00:18.6 — Core Capabilities in README
+- **On-Screen**: CORE DESIGN · API & ALGORITHMS
 - **Visual**: Clean architectural pipeline highlighting primary documented features and API boundaries.
-- **Narration**: “If you are looking for a more extensive noise generation library consider using FastNoise2. It provides large performance gains thanks to SIMD and uses a node graph structure…”
+- **Narration**: “If you are looking for a more extensive noise generation library consider using…”
 - **Audio**: Steady tech-documentary arpeggio drives momentum.
 - **Provenance**: FastNoiseLite README documentation
 
-### Shot 05 · 00:29.0 – 00:36.5 — Running It Live
+### Shot 05 · 00:18.6 – 00:23.8 — Running It Live
+- **On-Screen**: LIVE DEMO · BRANCH teleion
 - **Visual**: Terminal + visual capture running `JavaScript/test/FastNoiseLite.test.ts` side-by-side with live output parameters.
-- **Narration**: “For the live demonstration, capture `JavaScript/test/FastNoiseLite.test.ts` executing cleanly on branch teleion and verify exact output hashes.”
+- **Narration**: “Run FastNoiseLite.test.ts on branch teleion to verify output.”
 - **Audio**: Crisp chime on passing verification check.
 - **Provenance**: Repo demo/test asset: JavaScript/test/FastNoiseLite.test.ts
 
-### Shot 06 · 00:36.5 – 00:42.0 — Explore FastNoiseLite
-- **Visual**: Closing developer card displaying repository path/URL, latest commit hash, and license terms.
-- **Narration**: “FastNoiseLite is documented cleanly from its source tree under MIT License. Check the attached manifest to reproduce every shot.”
+### Shot 06 · 00:23.8 – 00:29.0 — Explore FastNoiseLite
+- **On-Screen**: FASTNOISELITE · MIT License
+- **Visual**: Closing developer card displaying clean repo reference, latest commit hash, and license terms.
+- **Narration**: “FastNoiseLite ships under MIT License. Inspect the manifest to reproduce.”
 - **Audio**: Clean chord resolution to silence (-16 LUFS mastered).
-- **Provenance**: FastNoiseLite · MIT License · /Users/taylor/projects/teleion-generation/forks/FastNoiseLite
+- **Provenance**: FastNoiseLite · MIT License · forks/FastNoiseLite

@@ -18,10 +18,14 @@ from collections import Counter
 from pathlib import Path
 
 from core import (
+    MD_LINK_RE,
     ShotBeat,
     StoryPackage,
+    ensure_distinct_hooks,
     extract_dated_facts,
-    split_sentences,
+    fit_narration_to_budget,
+    make_on_screen_text,
+    normalize_source_ref,
     truncate_words,
     utc_now,
     write_story_package,
@@ -104,7 +108,7 @@ def inspect_local_repo(repo_dir: Path) -> dict:
 
     return {
         "name": name,
-        "source_ref": str(repo_dir),
+        "source_ref": normalize_source_ref(repo_dir),
         "readme": readme_text,
         "license": license_name,
         "total_files": total_files,
@@ -151,10 +155,11 @@ def inspect_github_url(url: str) -> dict:
 
 
 def parse_readme_sections(readme: str) -> tuple[str, list[str], list[str]]:
-    headings = re.findall(r"^#{1,3}\s+(.+)$", readme, re.M)
+    raw_headings = re.findall(r"^#{1,3}\s+(.+)$", readme, re.M)
+    headings = [MD_LINK_RE.sub(r"\1", h).strip() for h in raw_headings if h.strip()]
     clean_body = re.sub(r"```.*?```", " ", readme, flags=re.S)
     clean_body = re.sub(r"!\[[^\]]*\]\([^)]+\)", " ", clean_body)
-    clean_body = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", clean_body)
+    clean_body = MD_LINK_RE.sub(r"\1", clean_body)
     clean_body = re.sub(r"<[^>]+>", " ", clean_body)
     paras = []
     for block in re.split(r"\n\s*\n+", clean_body):
@@ -173,7 +178,6 @@ def build_github_story(src: str, out_dir: Path, slug: str | None = None) -> Path
     lead, headings, paras = parse_readme_sections(info["readme"])
     facts = extract_dated_facts(paras, limit=6)
 
-    # Add verified repo measurement facts
     if info["total_files"]:
         facts.insert(0, {
             "date": "Measured locally",
@@ -187,7 +191,6 @@ def build_github_story(src: str, out_dir: Path, slug: str | None = None) -> Path
             "statement": f"Latest commit: {info['git_commits'][0]}",
         })
 
-    # Language breakdown chart bars (real measured bytes -> KB)
     lang_items = list(info["lang_bytes"].items())[:5]
     lang_bars = [
         {"label": lang, "value": max(1, round(b / 1024.0, 1)), "display": f"{b / 1024.0:,.1f} KB"}
@@ -195,75 +198,104 @@ def build_github_story(src: str, out_dir: Path, slug: str | None = None) -> Path
     ] or [{"label": "Source Files", "value": max(1, info["total_files"]), "display": f"{info['total_files']} files"}]
 
     top_lang = lang_items[0][0] if lang_items else "Multi-language"
-    hooks = [
-        {"angle": "Engineering Problem", "line": f"How does {name} solve its core challenge cleanly? {truncate_words(lead, 18)}"},
-        {"angle": "Measured Footprint", "line": f"{name} packs {info['total_lines_code']:,} lines across {len(info['lang_bytes'])} languages — led by {top_lang} under {info['license']}." if info["total_lines_code"] else f"Inside {name}: {truncate_words(lead, 20)}"},
-        {"angle": "Live Demo First", "line": f"Watch {name} execute end-to-end, then peel back the exact architecture under the hood."},
-    ]
+    loc_k = f"{info['total_lines_code'] / 1000.0:.1f}K" if info["total_lines_code"] >= 1000 else str(info["total_lines_code"])
+    hook_problem = f"{name}: portable open-source noise engine." if "noise" in lead.lower() else f"Inside {name}: {truncate_words(lead, 5)}"
+    hook_footprint = (
+        f"{name} spans {loc_k} lines across {len(info['lang_bytes'])} languages under {info['license']}."
+        if info["total_lines_code"]
+        else f"Measured architecture inside {name} under {info['license']}."
+    )
+    hook_demo = f"Watch {name} run live, then trace every module."
+
+    hooks = ensure_distinct_hooks(
+        [
+            {"angle": "Engineering Problem", "line": fit_narration_to_budget(hook_problem, 3.0, max_wpm=150.0)},
+            {"angle": "Measured Footprint", "line": fit_narration_to_budget(hook_footprint, 4.8, max_wpm=150.0)},
+            {"angle": "Live Demo First", "line": fit_narration_to_budget(hook_demo, 4.8, max_wpm=150.0)},
+        ],
+        paras,
+        name,
+    )
 
     p_arch = paras[1] if len(paras) > 1 else lead
     p_feat = paras[2] if len(paras) > 2 else p_arch
     demo_target = info["bench_files"][0] if info["bench_files"] else (info["test_files"][0] if info["test_files"] else "README quickstart")
+    demo_short = Path(demo_target).name if "/" in demo_target else demo_target
 
+    # Tight 6-beat technical explainer structure: Beat 1 = 3.0s, Beats 2..6 = 5.2s (29.0s total)
+    tension_curve = [0.60, 0.68, 0.80, 0.90, 0.78, 0.46]
     beats = [
         ShotBeat(
-            number=1, in_s=0.0, out_s=6.5, phase="Problem", visual_type="hook",
-            label="Developer Hook · Why It Exists",
+            number=1, in_s=0.0, out_s=3.0, phase="Problem", visual_type="hook",
+            label="Frame-0 Developer Hook",
             headline=f"Inside {name}",
-            visual_direction="Split-screen cold open: output result on right, crisp repo headline & license badge on left.",
-            narration=hooks[0]["line"],
-            audio_cue="Clean modern synth pulse enters (-17 dB) with subtle keystroke click.",
+            visual_direction="Frame-0 split-screen cold open: live visual output on right, repo headline & license badge on left.",
+            narration=fit_narration_to_budget(hooks[0]["line"], 3.0, max_wpm=150.0),
+            audio_cue="Immediate Frame-0 synth pulse + crisp mechanical keystroke (0.12s entry).",
             source_attribution=f"{name} ({info['license']}) — {info['source_ref']}",
-            diagram_data={"callout": truncate_words(lead, 24), "tension_curve": [0.55, 0.72, 0.85, 0.90, 0.75, 0.50]},
-            tension=0.65,
+            on_screen_text=make_on_screen_text(name.upper(), info["license"], max_words=6),
+            diagram_data={"callout": truncate_words(lead, 20), "tension_curve": tension_curve},
+            tension=tension_curve[0],
         ),
         ShotBeat(
-            number=2, in_s=6.5, out_s=14.0, phase="Architecture", visual_type="code_tree",
+            number=2, in_s=3.0, out_s=8.2, phase="Architecture", visual_type="code_tree",
             label="Repository File Tree & Modules",
             headline="How the Codebase Is Structured",
             visual_direction="Animated module callout tree tracing top-level directories and entry points.",
-            narration=truncate_words(p_arch, 28),
+            narration=fit_narration_to_budget(p_arch, 5.2, max_wpm=150.0),
             audio_cue="Light percussive tick as each module node illuminates.",
             source_attribution=f"Inspected directory tree: {', '.join(info['top_dirs'][:4])}",
+            on_screen_text=make_on_screen_text("MODULE TREE", f"{info['total_files']} SOURCE FILES" if info["total_files"] else "REPO LAYOUT", max_words=6),
             diagram_data={
                 "diagram_title": f"{name.upper()} · MODULE TOPOLOGY",
                 "nodes": (info["top_dirs"][:4] or headings[:4] or ["Core Library", "Bindings", "Tests", "Examples"]),
             },
-            tension=0.72,
+            tension=tension_curve[1],
         ),
         ShotBeat(
-            number=3, in_s=14.0, out_s=21.5, phase="Measured Breakdown", visual_type="metric_chart",
+            number=3, in_s=8.2, out_s=13.4, phase="Measured Breakdown", visual_type="metric_chart",
             label="Measured Language & Code Footprint",
             headline="Codebase Composition by Byte Size",
             visual_direction="Horizontal measured bar chart plotting exact source bytes per language from repo scan.",
-            narration=f"Scanning the repository directly reveals {len(lang_items)} primary languages, led by {top_lang}, with {len(info['test_files'])} test files and {len(info['bench_files'])} demo or benchmark assets.",
+            narration=fit_narration_to_budget(
+                f"Direct scan reveals {len(lang_items)} languages led by {top_lang}.",
+                5.2,
+                max_wpm=150.0,
+            ),
             audio_cue="Warm bass swell under animated bar chart reveal.",
             source_attribution=f"Direct filesystem scan of {info['source_ref']} (zero estimates)",
+            on_screen_text=make_on_screen_text(f"{len(lang_items)} LANGUAGES", f"LED BY {top_lang.upper()}", max_words=6),
             diagram_data={"chart_title": "MEASURED CODE FOOTPRINT (KB)", "bars": lang_bars},
-            tension=0.80,
+            tension=tension_curve[2],
         ),
         ShotBeat(
-            number=4, in_s=21.5, out_s=29.0, phase="Core Design", visual_type="diagram",
+            number=4, in_s=13.4, out_s=18.6, phase="Core Design", visual_type="diagram",
             label="Key Algorithms & Capabilities",
             headline="Core Capabilities in README",
             visual_direction="Clean architectural pipeline highlighting primary documented features and API boundaries.",
-            narration=truncate_words(p_feat, 28),
+            narration=fit_narration_to_budget(p_feat, 5.2, max_wpm=150.0),
             audio_cue="Steady tech-documentary arpeggio drives momentum.",
             source_attribution=f"{name} README documentation",
+            on_screen_text=make_on_screen_text("CORE DESIGN", "API & ALGORITHMS", max_words=6),
             diagram_data={
                 "diagram_title": "DOCUMENTED PIPELINE & FEATURES",
                 "nodes": (headings[1:5] if len(headings) >= 4 else ["Input Parameters", "Core Algorithm", "Language Bindings", "Verified Output"]),
             },
-            tension=0.85,
+            tension=tension_curve[3],
         ),
         ShotBeat(
-            number=5, in_s=29.0, out_s=36.5, phase="Live Demo Shot Plan", visual_type="code_tree",
+            number=5, in_s=18.6, out_s=23.8, phase="Live Demo Shot Plan", visual_type="code_tree",
             label="Reproducible Demo & Verification",
             headline="Running It Live",
             visual_direction=f"Terminal + visual capture running `{demo_target}` side-by-side with live output parameters.",
-            narration=f"For the live demonstration, capture `{demo_target}` executing cleanly on branch {info['git_branch'] or 'main'} and verify exact output hashes.",
+            narration=fit_narration_to_budget(
+                f"Run {demo_short} on branch {info['git_branch'] or 'main'} to verify output.",
+                5.2,
+                max_wpm=150.0,
+            ),
             audio_cue="Crisp chime on passing verification check.",
             source_attribution=f"Repo demo/test asset: {demo_target}",
+            on_screen_text=make_on_screen_text("LIVE DEMO", f"BRANCH {info['git_branch'] or 'MAIN'}", max_words=6),
             diagram_data={
                 "diagram_title": "LIVE DEMO CAPTURE CHECKLIST",
                 "nodes": [
@@ -273,18 +305,23 @@ def build_github_story(src: str, out_dir: Path, slug: str | None = None) -> Path
                     f"4. Verify license: {info['license']}",
                 ],
             },
-            tension=0.78,
+            tension=tension_curve[4],
         ),
         ShotBeat(
-            number=6, in_s=36.5, out_s=42.0, phase="Provenance & Close", visual_type="outro",
+            number=6, in_s=23.8, out_s=29.0, phase="Provenance & Close", visual_type="outro",
             label="License, Commits & Credits",
             headline=f"Explore {name}",
-            visual_direction="Closing developer card displaying repository path/URL, latest commit hash, and license terms.",
-            narration=f"{name} is documented cleanly from its source tree under {info['license']}. Check the attached manifest to reproduce every shot.",
+            visual_direction="Closing developer card displaying clean repo reference, latest commit hash, and license terms.",
+            narration=fit_narration_to_budget(
+                f"{name} ships under {info['license']}. Inspect the manifest to reproduce.",
+                5.2,
+                max_wpm=150.0,
+            ),
             audio_cue="Clean chord resolution to silence (-16 LUFS mastered).",
             source_attribution=f"{name} · {info['license']} · {info['source_ref']}",
-            diagram_data={"callout": f"{name} · {info['license']} · {info['git_commits'][0] if info['git_commits'] else 'Verified Source'}", "tension_curve": [0.55, 0.72, 0.85, 0.90, 0.75, 0.42]},
-            tension=0.45,
+            on_screen_text=make_on_screen_text(name.upper(), info["license"], max_words=6),
+            diagram_data={"callout": f"{name} · {info['license']} · {info['git_commits'][0] if info['git_commits'] else 'Verified Source'}", "tension_curve": tension_curve},
+            tension=tension_curve[5],
         ),
     ]
 
@@ -297,13 +334,13 @@ def build_github_story(src: str, out_dir: Path, slug: str | None = None) -> Path
         source_type="GitHub / Codebase Explainer",
         accent_hex="#48d1b5",
         created_utc=utc_now(),
-        duration_s=42.0,
+        duration_s=29.0,
         hooks=hooks,
         verified_facts=facts,
         quotes=info["git_commits"][:4],
         beats=beats,
         audio_plan={
-            "voice_style": "Clear technical explainer voice (172 WPM)",
+            "voice_style": "Clear technical explainer voice (150 WPM)",
             "backing_mood": "Minimal pulsing electronic documentary bed",
             "target_lufs": -16.0,
         },

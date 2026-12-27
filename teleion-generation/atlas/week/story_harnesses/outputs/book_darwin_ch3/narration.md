@@ -1,48 +1,54 @@
 # On the Origin of Species · Ch. III: Struggle for Existence
 
 - **Harness**: `book-chapter-to-story`
-- **Source**: `/Users/taylor/projects/teleion-generation/atlas/week/story_harnesses/samples/darwin_origin_ch3.txt`
-- **Duration**: `45.0s` (6 beats)
+- **Source**: `atlas/week/story_harnesses/samples/darwin_origin_ch3.txt`
+- **Duration**: `29.0s` (6 beats)
 
 ## Hook Variants
-1. **Opening Premise**: Before entering on the subject of this chapter, I must make a few preliminary remarks, to show how the struggle for existence bears on Natural Selection.
-2. **Peak Tension**: Before entering on the subject of this chapter, I must make a few preliminary remarks, to show how the struggle for existence bears on Natural Selection.
-3. **Visual Metaphor**: Before entering on the subject of this chapter, I must make a few preliminary remarks, to show how the struggle for existence bears on Natural Selection.
+1. **Opening Premise**: How do those groups of species…
+2. **Peak Tension**: So it is with plants: cases could be given of introduced plants…
+3. **Visual Metaphor**: A large number of eggs is of some importance to those species…
 
 ## Timed Narration & Audio Cues
 
-### Shot 01 · 00:00.0 – 00:07.5 — Before entering on the subject of…
-- **Visual**: Wide atmospheric establishing visual introducing the chapter's central premise.
-- **Narration**: “Before entering on the subject of this chapter, I must make a few preliminary remarks, to show how the struggle for existence bears on Natural Selection.”
-- **Audio**: Soft room tone + sparse solo piano pulse
+### Shot 01 · 00:00.0 – 00:03.0 — How do those groups of species…
+- **On-Screen**: ACT I · STRUGGLE FOR EXISTENCE
+- **Visual**: Frame-0 atmospheric visual interrupt introducing the chapter's central dramatic question.
+- **Narration**: “How do those groups of species…”
+- **Audio**: Immediate Frame-0 piano transient + soft room tone (0.15s entry)
 - **Provenance**: On the Origin of Species · Ch. III: Struggle for Existence (darwin_origin_ch3.txt, segment 1/6)
 
-### Shot 02 · 00:07.5 – 00:15.0 — We will now discuss in a…
+### Shot 02 · 00:03.0 – 00:08.2 — The elder De Candolle and Lyell…
+- **On-Screen**: ACT I · NATURE
 - **Visual**: Stylized conceptual visual metaphor translating abstract ideas into motion.
-- **Narration**: “We will now discuss in a little more detail the struggle for existence.”
+- **Narration**: “The elder De Candolle and Lyell have largely and philosophically shown…”
 - **Audio**: Layered harmonic drone + gentle Foley texture matching metaphor
 - **Provenance**: On the Origin of Species · Ch. III: Struggle for Existence (darwin_origin_ch3.txt, segment 2/6)
 
-### Shot 03 · 00:15.0 – 00:22.5 — A struggle for existence inevitably follows…
+### Shot 03 · 00:08.2 – 00:13.4 — A struggle for existence inevitably follows…
+- **On-Screen**: ACT II · GEOMETRIC PRESSURE
 - **Visual**: Structural relationship diagram mapping forces, characters, or cause-and-effect.
-- **Narration**: “A struggle for existence inevitably follows from the high rate at which all organic beings tend to increase.”
+- **Narration**: “A struggle for existence inevitably follows from the high rate at which all…”
 - **Audio**: Rhythmic cello ostinato rising with conceptual complexity
 - **Provenance**: On the Origin of Species · Ch. III: Struggle for Existence (darwin_origin_ch3.txt, segment 3/6)
 
-### Shot 04 · 00:22.5 – 00:30.0 — But we have better evidence on…
+### Shot 04 · 00:13.4 – 00:18.6 — So it is with plants: cases…
+- **On-Screen**: ACT II · PEAK TENSION 90%
 - **Visual**: High-contrast dramatic centerpiece frame timed to peak chapter tension.
-- **Narration**: “But we have better evidence on this subject than mere theoretical calculations, namely, the numerous recorded cases of the astonishingly rapid increase of various animals in a state…”
+- **Narration**: “So it is with plants: cases could be given of introduced plants…”
 - **Audio**: Full harmonic swell + brief dramatic silence before climax line
 - **Provenance**: On the Origin of Species · Ch. III: Struggle for Existence (darwin_origin_ch3.txt, segment 4/6)
 
-### Shot 05 · 00:30.0 – 00:37.5 — The only difference between organisms which…
+### Shot 05 · 00:18.6 – 00:23.8 — A large number of eggs is…
+- **On-Screen**: ACT III · SURVIVAL STAKES
 - **Visual**: Reflective wide camera pullback illustrating consequence and interconnection.
-- **Narration**: “The only difference between organisms which annually produce eggs or seeds by the thousand, and those which produce extremely few, is, that the slow-breeders would require a few…”
+- **Narration**: “A large number of eggs is of some importance to those species…”
 - **Audio**: Strings thin into warm acoustic resonance
 - **Provenance**: On the Origin of Species · Ch. III: Struggle for Existence (darwin_origin_ch3.txt, segment 5/6)
 
-### Shot 06 · 00:37.5 – 00:45.0 — What checks the natural tendency of…
+### Shot 06 · 00:23.8 – 00:29.0 — What checks the natural tendency of…
+- **On-Screen**: ACT III · CHAPTER ARCHIVE
 - **Visual**: Closing chapter card with provenance, key motifs, and next-episode bridge.
-- **Narration**: “What checks the natural tendency of each species to increase in number is most obscure.”
+- **Narration**: “What checks the natural tendency of each species to increase in number…”
 - **Audio**: Slow sustained chord resolving to clean fade-out
 - **Provenance**: On the Origin of Species · Ch. III: Struggle for Existence (darwin_origin_ch3.txt, segment 6/6)

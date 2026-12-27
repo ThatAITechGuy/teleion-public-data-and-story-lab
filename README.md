@@ -1,3 +1,13 @@
+<!-- TELEION_CAPSTONE_HERO -->
+![NASA Landsat & ISS Earth Observation Triptych — Lake Mead, Long Beach, Chicago Harbor](assets/capstone_hero_geofilms.jpg)
+
+> **Public-Domain Government Footage & Geofilms Visual Proof (`93.6 PASS_ULTRAREAL`)** — *Above: Real NASA/Landsat Earth observation plates powering 3D map-to-ground Geofilms. Below: 5-look variation matrix across live NASA ISS, USGS Kīlauea lava, and Xiph Derf clips + `0 BLOCK / 0 WARN` cinema-paced Content-to-Story harnesses (`5/5` tests PASS).*
+
+![Government Public-Domain Multi-Variation Shader Matrix](assets/gallery_gov_media_variations.jpg)
+
+---
+<!-- /TELEION_CAPSTONE_HERO -->
+
 # Teleion Public Data, Geofilms & Content-to-Story Harnesses Lab
 
 > Curated open-source release by **Teleion Labs** (`ThatAITechGuy/teleion-public-data-and-story-lab`).

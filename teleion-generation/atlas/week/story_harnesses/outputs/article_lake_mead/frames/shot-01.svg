@@ -10,24 +10,25 @@
   <rect x="0" y="0" width="1280" height="62" fill="#080c13" opacity="0.92"/>
   <rect x="72" y="18" width="8" height="26" fill="#f5b041"/>
   <text x="94" y="37" fill="#faf6ea" font-family="Menlo,monospace" font-size="15" letter-spacing="1.4">ARTICLE-TO-STORY  ·  SHOT 01  ·  HOOK</text>
-  <text x="1208" y="37" text-anchor="end" fill="#f5b041" font-family="Menlo,monospace" font-size="15">00:00.0 – 00:06.5  (6.5s)</text>
+  <text x="1208" y="37" text-anchor="end" fill="#f5b041" font-family="Menlo,monospace" font-size="15">00:00.0 – 00:03.0  (3.0s)</text>
 
-  <text x="72" y="128" fill="#f5b041" font-family="Menlo,monospace" font-size="14" letter-spacing="1.5">COLD OPEN · PRIMARY CLAIM</text>
-  <text x="72" y="200" fill="#faf6ea" font-family="Georgia,serif" font-size="36" font-weight="bold">Lake Mead Keeps Dropping</text>
-  <text x="72" y="365" fill="#bfd0e2" font-family="-apple-system,sans-serif" font-size="17">VISUAL: Full-bleed editorial establishing shot</text><text x="72" y="389" fill="#bfd0e2" font-family="-apple-system,sans-serif" font-size="17">with clean date stamp and kinetic lower-third</text><text x="72" y="413" fill="#bfd0e2" font-family="-apple-system,sans-serif" font-size="17">metric reveal.</text>
-  <rect x="72" y="446" width="4" height="90" fill="#f5b041"/>
-  <text x="86" y="472" fill="#f6f1e4" font-family="Georgia,serif" font-style="italic" font-size="18">“As of July 18, 2022, Lake Mead was filled to</text><text x="86" y="498" fill="#f6f1e4" font-family="Georgia,serif" font-style="italic" font-size="18">just 27 percent of capacity.”</text>
+  <rect x="72" y="84" width="540" height="32" rx="6" fill="#131f30" stroke="#f5b041" stroke-opacity="0.75"/><text x="86" y="105" fill="#faf6ea" font-family="Menlo,monospace" font-size="13" font-weight="bold">ON-SCREEN: Lake Mead Keeps · 27 percent</text>
+  <text x="72" y="146" fill="#f5b041" font-family="Menlo,monospace" font-size="14" letter-spacing="1.5">FRAME-0 PATTERN INTERRUPT</text>
+  <text x="72" y="204" fill="#faf6ea" font-family="Georgia,serif" font-size="36" font-weight="bold">Lake Mead Keeps Dropping</text>
+  <text x="72" y="368" fill="#bfd0e2" font-family="-apple-system,sans-serif" font-size="17">VISUAL: Frame-0 full-bleed establishing visual</text><text x="72" y="392" fill="#bfd0e2" font-family="-apple-system,sans-serif" font-size="17">with crisp date stamp and kinetic metric reveal.</text>
+  <rect x="72" y="452" width="4" height="76" fill="#f5b041"/>
+  <text x="86" y="476" fill="#f6f1e4" font-family="Georgia,serif" font-style="italic" font-size="18">“Lake Mead: 27 percent capacity left.”</text>
 
   
         <rect x="650" y="95" width="560" height="470" rx="14" fill="#0c1522" stroke="#2a3d55" stroke-width="1.5"/>
-        <text x="688" y="136" fill="#f5b041" font-family="Menlo,monospace" font-size="13" letter-spacing="1.5">HOOK · PACING 68%</text>
-        <text x="688" y="186" fill="#f7f3e8" font-family="Georgia,serif" font-size="23">As of July 18, 2022, Lake Mead was</text><text x="688" y="218" fill="#f7f3e8" font-family="Georgia,serif" font-size="23">filled to just 27 percent of</text><text x="688" y="250" fill="#f7f3e8" font-family="Georgia,serif" font-size="23">capacity.</text>
+        <text x="688" y="136" fill="#f5b041" font-family="Menlo,monospace" font-size="13" letter-spacing="1.5">HOOK · PACING 60%</text>
+        <text x="688" y="186" fill="#f7f3e8" font-family="Georgia,serif" font-size="23">Lake Mead: 27 percent capacity left.</text>
         <text x="688" y="330" fill="#89a2bc" font-family="Menlo,monospace" font-size="12">NARRATIVE TENSION CURVE</text>
-        <polyline points="688,400 784,368 881,337 978,314 1075,349 1172,381" fill="none" stroke="#f5b041" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-        <circle cx="688" cy="400" r="5.5" fill="#ffffff" stroke="#f5b041" stroke-width="2"/><circle cx="784" cy="368" r="5.5" fill="#ffffff" stroke="#f5b041" stroke-width="2"/><circle cx="881" cy="337" r="5.5" fill="#ffffff" stroke="#f5b041" stroke-width="2"/><circle cx="978" cy="314" r="5.5" fill="#ffffff" stroke="#f5b041" stroke-width="2"/><circle cx="1075" cy="349" r="5.5" fill="#ffffff" stroke="#f5b041" stroke-width="2"/><circle cx="1172" cy="381" r="5.5" fill="#ffffff" stroke="#f5b041" stroke-width="2"/>
+        <polyline points="688,371 784,364 881,337 978,311 1075,333 1172,398" fill="none" stroke="#f5b041" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="688" cy="371" r="5.5" fill="#ffffff" stroke="#f5b041" stroke-width="2"/><circle cx="784" cy="364" r="5.5" fill="#ffffff" stroke="#f5b041" stroke-width="2"/><circle cx="881" cy="337" r="5.5" fill="#ffffff" stroke="#f5b041" stroke-width="2"/><circle cx="978" cy="311" r="5.5" fill="#ffffff" stroke="#f5b041" stroke-width="2"/><circle cx="1075" cy="333" r="5.5" fill="#ffffff" stroke="#f5b041" stroke-width="2"/><circle cx="1172" cy="398" r="5.5" fill="#ffffff" stroke="#f5b041" stroke-width="2"/>
         
 
   <rect x="0" y="624" width="1280" height="96" fill="#080c13" opacity="0.94"/>
-  <text x="72" y="658" fill="#86e0d2" font-family="Menlo,monospace" font-size="14">AUDIO CUE: Subtle low documentary pulse enters (-18 dB), crisp transition breath at 00:06.2.</text>
-  <text x="72" y="688" fill="#90a5bc" font-family="Menlo,monospace" font-size="13">PROVENANCE: Lake Mead Keeps Dropping (2022-07-22) — /Users/taylor/projects/teleion-generation/atlas/week/geofilms/work/p</text>
+  <text x="72" y="658" fill="#86e0d2" font-family="Menlo,monospace" font-size="14">AUDIO CUE: Immediate Frame-0 documentary pulse transient (0.15s entry, -16 LUFS target).</text>
+  <text x="72" y="688" fill="#90a5bc" font-family="Menlo,monospace" font-size="13">PROVENANCE: Lake Mead Keeps Dropping (2022-07-22) — atlas/week/geofilms/work/pages/lake.html</text>
 </svg>

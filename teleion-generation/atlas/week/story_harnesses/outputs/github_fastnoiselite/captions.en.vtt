@@ -1,42 +1,31 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:06.500
-How does FastNoiseLite solve its core
-challenge cleanly? FastNoise Lite is an
-extremely portable open source noise
-generation library with a large selection of
-noise algorithms.…
+00:00:00.000 --> 00:00:03.000
+FastNoiseLite: portable
+open-source noise engine.
 
 2
-00:00:06.500 --> 00:00:14.000
-This project is an evolution of the original
-FastNoise library and shares the same goal: An
-easy to use library that can quickly be
-integrated into a project…
+00:00:03.000 --> 00:00:08.200
+This project is an evolution of the
+original FastNoise library and shares…
 
 3
-00:00:14.000 --> 00:00:21.500
-Scanning the repository directly reveals 5
-primary languages, led by C/C++ Header, with 2
-test files and 0 demo or benchmark assets.
+00:00:08.200 --> 00:00:13.400
+Direct scan reveals 5
+languages led by C/C++ Header.
 
 4
-00:00:21.500 --> 00:00:29.000
-If you are looking for a more extensive noise
-generation library consider using FastNoise2.
-It provides large performance gains thanks to
-SIMD and uses a node graph structure…
+00:00:13.400 --> 00:00:18.600
+If you are looking for a more extensive
+noise generation library consider using…
 
 5
-00:00:29.000 --> 00:00:36.500
-For the live demonstration, capture
-`JavaScript/test/FastNoiseLite.test.ts`
-executing cleanly on branch teleion and verify
-exact output hashes.
+00:00:18.600 --> 00:00:23.800
+Run FastNoiseLite.test.ts on
+branch teleion to verify output.
 
 6
-00:00:36.500 --> 00:00:42.000
-FastNoiseLite is documented cleanly from its
-source tree under MIT License. Check the
-attached manifest to reproduce every shot.
+00:00:23.800 --> 00:00:29.000
+FastNoiseLite ships under MIT License.
+Inspect the manifest to reproduce.

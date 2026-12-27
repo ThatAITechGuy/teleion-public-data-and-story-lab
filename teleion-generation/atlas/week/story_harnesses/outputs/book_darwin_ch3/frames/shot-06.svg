@@ -10,21 +10,22 @@
   <rect x="0" y="0" width="1280" height="62" fill="#080c13" opacity="0.92"/>
   <rect x="72" y="18" width="8" height="26" fill="#c68ef7"/>
   <text x="94" y="37" fill="#faf6ea" font-family="Menlo,monospace" font-size="15" letter-spacing="1.4">BOOK-CHAPTER-TO-STORY  ·  SHOT 06  ·  ACT III · RESONANCE</text>
-  <text x="1208" y="37" text-anchor="end" fill="#c68ef7" font-family="Menlo,monospace" font-size="15">00:37.5 – 00:45.0  (7.5s)</text>
+  <text x="1208" y="37" text-anchor="end" fill="#c68ef7" font-family="Menlo,monospace" font-size="15">00:23.8 – 00:29.0  (5.2s)</text>
 
-  <text x="72" y="128" fill="#c68ef7" font-family="Menlo,monospace" font-size="14" letter-spacing="1.5">BEAT 6 · TENSION 30%</text>
-  <text x="72" y="200" fill="#faf6ea" font-family="Georgia,serif" font-size="36" font-weight="bold">What checks the natural</text><text x="72" y="244" fill="#faf6ea" font-family="Georgia,serif" font-size="36" font-weight="bold">tendency of…</text>
-  <text x="72" y="365" fill="#bfd0e2" font-family="-apple-system,sans-serif" font-size="17">VISUAL: Closing chapter card with provenance,</text><text x="72" y="389" fill="#bfd0e2" font-family="-apple-system,sans-serif" font-size="17">key motifs, and next-episode bridge.</text>
-  <rect x="72" y="446" width="4" height="90" fill="#c68ef7"/>
-  <text x="86" y="472" fill="#f6f1e4" font-family="Georgia,serif" font-style="italic" font-size="18">“What checks the natural tendency of each</text><text x="86" y="498" fill="#f6f1e4" font-family="Georgia,serif" font-style="italic" font-size="18">species to increase in number is most</text><text x="86" y="524" fill="#f6f1e4" font-family="Georgia,serif" font-style="italic" font-size="18">obscure.”</text>
+  <rect x="72" y="84" width="540" height="32" rx="6" fill="#131f30" stroke="#c68ef7" stroke-opacity="0.75"/><text x="86" y="105" fill="#faf6ea" font-family="Menlo,monospace" font-size="13" font-weight="bold">ON-SCREEN: ACT III · CHAPTER ARCHIVE</text>
+  <text x="72" y="146" fill="#c68ef7" font-family="Menlo,monospace" font-size="14" letter-spacing="1.5">BEAT 6 · TENSION 45%</text>
+  <text x="72" y="204" fill="#faf6ea" font-family="Georgia,serif" font-size="36" font-weight="bold">What checks the natural</text><text x="72" y="248" fill="#faf6ea" font-family="Georgia,serif" font-size="36" font-weight="bold">tendency of…</text>
+  <text x="72" y="368" fill="#bfd0e2" font-family="-apple-system,sans-serif" font-size="17">VISUAL: Closing chapter card with provenance,</text><text x="72" y="392" fill="#bfd0e2" font-family="-apple-system,sans-serif" font-size="17">key motifs, and next-episode bridge.</text>
+  <rect x="72" y="452" width="4" height="76" fill="#c68ef7"/>
+  <text x="86" y="476" fill="#f6f1e4" font-family="Georgia,serif" font-style="italic" font-size="18">“What checks the natural tendency of</text><text x="86" y="504" fill="#f6f1e4" font-family="Georgia,serif" font-style="italic" font-size="18">each species to increase in number…”</text>
 
   
         <rect x="650" y="95" width="560" height="470" rx="14" fill="#0c1522" stroke="#2a3d55" stroke-width="1.5"/>
-        <text x="688" y="136" fill="#c68ef7" font-family="Menlo,monospace" font-size="13" letter-spacing="1.5">OUTRO · PACING 30%</text>
+        <text x="688" y="136" fill="#c68ef7" font-family="Menlo,monospace" font-size="13" letter-spacing="1.5">OUTRO · PACING 45%</text>
         <text x="688" y="186" fill="#f7f3e8" font-family="Georgia,serif" font-size="23">What checks the natural tendency of</text><text x="688" y="218" fill="#f7f3e8" font-family="Georgia,serif" font-size="23">each species to increase in number</text><text x="688" y="250" fill="#f7f3e8" font-family="Georgia,serif" font-size="23">is most obscure.</text>
         <text x="688" y="330" fill="#89a2bc" font-family="Menlo,monospace" font-size="12">NARRATIVE TENSION CURVE</text>
-        <polyline points="688,400 784,413 881,425 978,432 1075,430 1172,428" fill="none" stroke="#c68ef7" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-        <circle cx="688" cy="400" r="5.5" fill="#ffffff" stroke="#c68ef7" stroke-width="2"/><circle cx="784" cy="413" r="5.5" fill="#ffffff" stroke="#c68ef7" stroke-width="2"/><circle cx="881" cy="425" r="5.5" fill="#ffffff" stroke="#c68ef7" stroke-width="2"/><circle cx="978" cy="432" r="5.5" fill="#ffffff" stroke="#c68ef7" stroke-width="2"/><circle cx="1075" cy="430" r="5.5" fill="#ffffff" stroke="#c68ef7" stroke-width="2"/><circle cx="1172" cy="428" r="5.5" fill="#ffffff" stroke="#c68ef7" stroke-width="2"/>
+        <polyline points="688,371 784,356 881,339 978,314 1075,345 1172,400" fill="none" stroke="#c68ef7" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="688" cy="371" r="5.5" fill="#ffffff" stroke="#c68ef7" stroke-width="2"/><circle cx="784" cy="356" r="5.5" fill="#ffffff" stroke="#c68ef7" stroke-width="2"/><circle cx="881" cy="339" r="5.5" fill="#ffffff" stroke="#c68ef7" stroke-width="2"/><circle cx="978" cy="314" r="5.5" fill="#ffffff" stroke="#c68ef7" stroke-width="2"/><circle cx="1075" cy="345" r="5.5" fill="#ffffff" stroke="#c68ef7" stroke-width="2"/><circle cx="1172" cy="400" r="5.5" fill="#ffffff" stroke="#c68ef7" stroke-width="2"/>
         
 
   <rect x="0" y="624" width="1280" height="96" fill="#080c13" opacity="0.94"/>

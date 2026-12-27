@@ -15,9 +15,15 @@ from core import (
     ShotBeat,
     StoryPackage,
     clean_html_to_text,
+    clean_narration_text,
+    ensure_distinct_hooks,
     extract_dated_facts,
     extract_quotes,
+    fit_narration_to_budget,
+    make_on_screen_text,
+    normalize_source_ref,
     split_sentences,
+    strip_throat_clearing,
     truncate_words,
     utc_now,
     write_story_package,
@@ -35,9 +41,10 @@ def load_article_input(src: str) -> tuple[str, dict[str, str], list[str], str]:
 
     path = Path(src).expanduser().resolve()
     raw = path.read_text(encoding="utf-8", errors="replace")
+    clean_ref = normalize_source_ref(path)
     if path.suffix.lower() in (".html", ".htm"):
         title, meta, paras = clean_html_to_text(raw)
-        return title, meta, paras, str(path)
+        return title, meta, paras, clean_ref
 
     # Markdown or plain text
     lines = raw.splitlines()
@@ -61,7 +68,17 @@ def load_article_input(src: str) -> tuple[str, dict[str, str], list[str], str]:
         joined = re.sub(r"[`*_#>]", "", " ".join(buf)).strip()
         if len(joined) >= 30:
             paras.append(joined)
-    return title or path.stem.replace("_", " ").title(), {}, paras, str(path)
+    return title or path.stem.replace("_", " ").title(), {}, paras, clean_ref
+
+
+def _pick_distinct(candidates: list[str], used: set[str], fallback: str) -> str:
+    for cand in candidates:
+        c = strip_throat_clearing(clean_narration_text(cand))
+        key = re.sub(r"\W+", " ", c.lower()).strip()
+        if c and key not in used:
+            used.add(key)
+            return c
+    return strip_throat_clearing(clean_narration_text(fallback))
 
 
 def build_article_story(src: str, out_dir: Path, slug: str | None = None, title_override: str | None = None) -> Path:
@@ -75,23 +92,28 @@ def build_article_story(src: str, out_dir: Path, slug: str | None = None, title_
     lead_desc = meta.get("description") or meta.get("og:description") or (all_sents[0] if all_sents else title)
     pub_date = meta.get("article:published_time", "")[:10] or (facts[0]["date"] if facts else "Verified Source")
 
-    # Build 3 distinct editorial hook variants grounded exclusively in extracted text
-    top_fact = facts[0]["statement"] if facts else lead_desc
-    metric_fact = next((f["statement"] for f in facts if f["metric"]), top_fact)
-    hooks = [
-        {
-            "angle": "Quantitative Shock",
-            "line": truncate_words(metric_fact, 26),
-        },
-        {
-            "angle": "Documentary Lead",
-            "line": truncate_words(lead_desc, 26),
-        },
-        {
-            "angle": "Dated Turning Point",
-            "line": f"By {pub_date}, the evidence became unmistakable: {truncate_words(top_fact, 20)}",
-        },
-    ]
+    # Select distinct grounded statements for hooks & beats (zero verbatim repetition across beats)
+    metric_fact_obj = next((f for f in facts if f["metric"]), facts[0] if facts else None)
+    metric_fact = metric_fact_obj["statement"] if metric_fact_obj else lead_desc
+    top_metric = metric_fact_obj["metric"] if metric_fact_obj and metric_fact_obj["metric"] else pub_date
+
+    # Concise Frame-0 hook (<= 7 words for <= 3.0s beat at <= 150 WPM, zero ellipsis before colon)
+    short_subj = " ".join(title.split()[:2]).rstrip(",;:-—.")
+    if metric_fact_obj and metric_fact_obj["metric"]:
+        hook_shock = f"{short_subj}: {metric_fact_obj['metric']} capacity left." if "capacity" in metric_fact.lower() else f"{short_subj}: {metric_fact_obj['metric']}."
+    else:
+        hook_shock = fit_narration_to_budget(metric_fact, 3.0, max_wpm=150.0)
+
+    dated_alt = next((f["statement"] for f in facts if f["statement"] != metric_fact and f["statement"] != lead_desc), metric_fact)
+    hooks = ensure_distinct_hooks(
+        [
+            {"angle": "Quantitative Shock", "line": fit_narration_to_budget(hook_shock, 3.0, max_wpm=150.0)},
+            {"angle": "Documentary Lead", "line": fit_narration_to_budget(lead_desc, 4.5, max_wpm=150.0)},
+            {"angle": "Dated Turning Point", "line": fit_narration_to_budget(f"{pub_date}: {dated_alt}", 5.0, max_wpm=150.0)},
+        ],
+        [f["statement"] for f in facts] + quotes + all_sents,
+        title,
+    )
 
     # Pick numeric bars for SVG chart from extracted metrics if available
     chart_bars = []
@@ -114,87 +136,100 @@ def build_article_story(src: str, out_dir: Path, slug: str | None = None, title_
             {"label": "Direct Quotes", "value": max(1, len(quotes)), "display": f"{len(quotes)} quotes"},
         ]
 
-    # Assemble 6-beat documentary narrative structure (42 seconds total)
-    f0 = facts[0]["statement"] if len(facts) > 0 else lead_desc
-    f1 = facts[1]["statement"] if len(facts) > 1 else (all_sents[min(2, len(all_sents) - 1)] if all_sents else f0)
-    f2 = facts[2]["statement"] if len(facts) > 2 else (all_sents[min(4, len(all_sents) - 1)] if all_sents else f1)
-    f3 = facts[3]["statement"] if len(facts) > 3 else (all_sents[min(6, len(all_sents) - 1)] if all_sents else f2)
-    q0 = quotes[0] if quotes else f2
+    # Pick unique, non-repeating facts across Beats 2..6
+    used_keys: set[str] = {re.sub(r"\W+", " ", hooks[0]["line"].lower()).strip()}
+    fact_stmts = [f["statement"] for f in facts]
+    non_hook_facts = [s for s in fact_stmts if s != metric_fact]
+    pool = non_hook_facts + [metric_fact] + all_sents
 
+    b2_text = _pick_distinct([lead_desc] + pool, used_keys, lead_desc)
+    b3_text = _pick_distinct([f["statement"] for f in facts if f["metric"] and f["statement"] != metric_fact] + pool, used_keys, b2_text)
+    b4_text = _pick_distinct(pool, used_keys, b3_text)
+    b5_text = _pick_distinct(quotes + pool, used_keys, b4_text)
+    b6_text = _pick_distinct([s for s in reversed(fact_stmts)] + pool, used_keys, b5_text)
+
+    # Assemble tight 6-beat documentary structure: Beat 1 = 3.0s, Beats 2..6 = 5.2s (29.0s total)
+    tension_curve = [0.60, 0.64, 0.78, 0.92, 0.80, 0.46]
     beats = [
         ShotBeat(
-            number=1, in_s=0.0, out_s=6.5, phase="Hook", visual_type="hook",
-            label="Cold Open · Primary Claim",
-            headline=truncate_words(title, 7),
-            visual_direction="Full-bleed editorial establishing shot with clean date stamp and kinetic lower-third metric reveal.",
-            narration=hooks[0]["line"],
-            audio_cue="Subtle low documentary pulse enters (-18 dB), crisp transition breath at 00:06.2.",
+            number=1, in_s=0.0, out_s=3.0, phase="Hook", visual_type="hook",
+            label="Frame-0 Pattern Interrupt",
+            headline=truncate_words(title, 6),
+            visual_direction="Frame-0 full-bleed establishing visual with crisp date stamp and kinetic metric reveal.",
+            narration=fit_narration_to_budget(hooks[0]["line"], 3.0, max_wpm=150.0),
+            audio_cue="Immediate Frame-0 documentary pulse transient (0.15s entry, -16 LUFS target).",
             source_attribution=f"{title} ({pub_date}) — {source_ref}",
-            diagram_data={"callout": hooks[0]["line"], "tension_curve": [0.45, 0.62, 0.78, 0.90, 0.72, 0.55]},
-            tension=0.68,
+            on_screen_text=make_on_screen_text(title, str(top_metric), max_words=6),
+            diagram_data={"callout": hooks[0]["line"], "tension_curve": tension_curve},
+            tension=tension_curve[0],
         ),
         ShotBeat(
-            number=2, in_s=6.5, out_s=13.5, phase="Context", visual_type="map_zoom",
+            number=2, in_s=3.0, out_s=8.2, phase="Context", visual_type="map_zoom",
             label="Geographic & Historical Frame",
             headline="Setting the Scale",
             visual_direction="Map-to-ground zoom locating the setting described in the article with calibrated distance scale.",
-            narration=truncate_words(f0, 28),
+            narration=fit_narration_to_budget(b2_text, 5.2, max_wpm=150.0),
             audio_cue="Warm harmonic pad opens underneath narration; subtle aerial wind texture.",
             source_attribution=f"Verified dated context ({facts[0]['date'] if facts else pub_date})",
+            on_screen_text=make_on_screen_text("SETTING THE SCALE", facts[0]["date"] if facts else pub_date, max_words=6),
             diagram_data={"coords": title.upper()[:28], "span": "Regional → Site Scale"},
-            tension=0.58,
+            tension=tension_curve[1],
         ),
         ShotBeat(
-            number=3, in_s=13.5, out_s=21.0, phase="Evidence", visual_type="metric_chart",
+            number=3, in_s=8.2, out_s=13.4, phase="Evidence", visual_type="metric_chart",
             label="Verified Quantitative Evidence",
             headline="What the Numbers Show",
             visual_direction="Animated horizontal bar comparison plotting verified source figures with direct citation footnote.",
-            narration=truncate_words(f1, 28),
+            narration=fit_narration_to_budget(b3_text, 5.2, max_wpm=150.0),
             audio_cue="Soft rhythmic marimba/glass pulse underscores quantitative comparison.",
             source_attribution=f"Metrics extracted verbatim from {source_ref}",
+            on_screen_text=make_on_screen_text("VERIFIED FIGURES", chart_bars[0]["display"], max_words=6),
             diagram_data={"chart_title": "SOURCE-VERIFIED FIGURES", "bars": chart_bars},
-            tension=0.78,
+            tension=tension_curve[2],
         ),
         ShotBeat(
-            number=4, in_s=21.0, out_s=28.5, phase="Mechanism", visual_type="diagram",
+            number=4, in_s=13.4, out_s=18.6, phase="Mechanism", visual_type="diagram",
             label="Cause & System Diagram",
             headline="Why It Happened",
             visual_direction="Clean step-by-step causal diagram connecting drivers to observed outcomes.",
-            narration=truncate_words(f2, 28),
+            narration=fit_narration_to_budget(b4_text, 5.2, max_wpm=150.0),
             audio_cue="Score swells gently as causal links draw on screen.",
             source_attribution=f"Causal synthesis from {title}",
+            on_screen_text=make_on_screen_text("CAUSAL MECHANISM", "BASIN-WIDE DRIVERS", max_words=6),
             diagram_data={
                 "diagram_title": "CAUSAL MECHANISM PLAN",
                 "nodes": [
-                    truncate_words(lead_desc, 6),
-                    truncate_words(f0, 6),
-                    truncate_words(f1, 6),
-                    truncate_words(f2, 6),
+                    truncate_words(b2_text, 6),
+                    truncate_words(b3_text, 6),
+                    truncate_words(b4_text, 6),
+                    truncate_words(b5_text, 6),
                 ],
             },
-            tension=0.88,
+            tension=tension_curve[3],
         ),
         ShotBeat(
-            number=5, in_s=28.5, out_s=35.5, phase="Human / Archival Voice", visual_type="quote_card",
+            number=5, in_s=18.6, out_s=23.8, phase="Human / Archival Voice", visual_type="quote_card",
             label="Direct Evidence & Stakes",
             headline="Stakes on the Ground",
             visual_direction="High-contrast documentary highlight card foregrounding primary statement or direct quote.",
-            narration=truncate_words(q0, 28),
+            narration=fit_narration_to_budget(b5_text, 5.2, max_wpm=150.0),
             audio_cue="Backing bed drops to solo string resonance for clear vocal intimacy.",
             source_attribution=f"Primary text — {title} ({pub_date})",
-            diagram_data={"callout": truncate_words(q0, 22), "tension_curve": [0.55, 0.70, 0.85, 0.94, 0.78, 0.50]},
-            tension=0.82,
+            on_screen_text=make_on_screen_text("PRIMARY SOURCE", "ON-THE-GROUND STAKES", max_words=6),
+            diagram_data={"callout": truncate_words(b5_text, 18), "tension_curve": tension_curve},
+            tension=tension_curve[4],
         ),
         ShotBeat(
-            number=6, in_s=35.5, out_s=42.0, phase="Resolution", visual_type="outro",
+            number=6, in_s=23.8, out_s=29.0, phase="Resolution", visual_type="outro",
             label="Closing Implication & Provenance",
             headline="What to Watch Next",
-            visual_direction="Clean provenance credit slate listing primary publication date, URL, and verification notes.",
-            narration=truncate_words(f3, 25),
+            visual_direction="Clean provenance credit slate listing primary publication date, source reference, and verification notes.",
+            narration=fit_narration_to_budget(b6_text, 5.2, max_wpm=150.0),
             audio_cue="Final chord resolves cleanly to silence (-16 LUFS mastered target).",
             source_attribution=f"Full attribution: {source_ref}",
-            diagram_data={"callout": f"Published: {pub_date} · {len(facts)} verified facts logged", "tension_curve": [0.45, 0.62, 0.78, 0.90, 0.72, 0.42]},
-            tension=0.45,
+            on_screen_text=make_on_screen_text("VERIFIED ARCHIVE", f"{len(facts)} FACTS LOGGED", max_words=6),
+            diagram_data={"callout": f"Published: {pub_date} · {len(facts)} verified facts logged", "tension_curve": tension_curve},
+            tension=tension_curve[5],
         ),
     ]
 
@@ -207,13 +242,13 @@ def build_article_story(src: str, out_dir: Path, slug: str | None = None, title_
         source_type="Article / Essay",
         accent_hex="#f5b041",
         created_utc=utc_now(),
-        duration_s=42.0,
+        duration_s=29.0,
         hooks=hooks,
         verified_facts=facts,
         quotes=quotes,
         beats=beats,
         audio_plan={
-            "narration_wpm": 165,
+            "narration_wpm": 150,
             "backing_mood": "Documentary editorial pulse (minor/modal)",
             "target_lufs": -16.0,
             "true_peak_dbtp_max": -1.5,

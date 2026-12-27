@@ -2,24 +2,24 @@
   "harness": "newspaper-to-story",
   "slug": "newspaper_chicago_lock",
   "title": "Chicago Harbor Lock Opening Day 2026",
-  "subtitle": "U.S. Army Corps of Engineers · DVIDS · CHICAGO, ILLINOIS, US (April 15, 2026) · By Emily Helton",
-  "source_ref": "/Users/taylor/projects/teleion-generation/atlas/week/geofilms/work/pages/lockvid.html",
+  "subtitle": "U.S. Army Corps of Engineers · DVIDS · Chicago, Illinois, US (April 15, 2026) · By Emily Helton",
+  "source_ref": "atlas/week/geofilms/work/pages/lockvid.html",
   "source_type": "Newspaper / Archival Dispatch",
   "accent_hex": "#5dade2",
-  "created_utc": "2026-12-27T17:28:56+00:00",
-  "duration_s": 36.0,
+  "created_utc": "2026-12-27T19:06:14+00:00",
+  "duration_s": 24.6,
   "hooks": [
     {
       "angle": "Broadsheet Dateline",
-      "line": "CHICAGO, ILLINOIS, US, April 15, 2026 — The U.S. Army Corps of Engineers (USACE) Chicago District opened the Chicago Harbor Lock April 15, 2026 after completing off-season…"
+      "line": "Chicago Harbor Lock Opening Day 2026."
     },
     {
       "angle": "Archival Headline",
-      "line": "“Chicago Harbor Lock Opening Day 2026” — Army Corps of Engineers (USACE) Chicago District opened the Chicago Harbor Lock April 15, 2026 after completing off-season…"
+      "line": "Army Corps of Engineers (USACE) Chicago District opened the Chicago Harbor Lock…"
     },
     {
       "angle": "Map-to-Ground Context",
-      "line": "Zoom down to Chicago, Illinois, Us on April 15, 2026 to see what happened on the ground."
+      "line": "Zoom to Chicago on April 15, 2026: This event kicks off…"
     }
   ],
   "verified_facts": [
@@ -27,16 +27,6 @@
       "date": "April 15, 2026",
       "metric": "",
       "statement": "Army Corps of Engineers (USACE) Chicago District opened the Chicago Harbor Lock April 15, 2026 after completing off-season repairs."
-    },
-    {
-      "date": "2026",
-      "metric": "",
-      "statement": "This work, Chicago Harbor Lock Opening Day 2026 , by Emily Helton , identified by DVIDS , must comply with the restrictions shown on https://www.dvidshub.net/about/copyright ."
-    },
-    {
-      "date": "2026",
-      "metric": "",
-      "statement": "Army Corps of Engineers, Chicago District, via DVIDS (https://www.dvidshub.site/video/1002692/chicago-harbor-lock-opening-day-2026)."
     }
   ],
   "quotes": [],
@@ -44,67 +34,75 @@
     {
       "number": 1,
       "in_s": 0.0,
-      "out_s": 6.5,
+      "out_s": 3.0,
       "label": "Archival Broadsheet Reveal",
       "phase": "Masthead & Dateline",
       "visual_type": "hook",
       "headline": "Chicago Harbor Lock Opening Day 2026",
-      "visual_direction": "Ken Burns push-in across archival headline & masthead (U.S. Army Corps of Engineers · DVIDS); dated broadcast lower-third stamps April 15, 2026.",
-      "narration": "CHICAGO, ILLINOIS, US, April 15, 2026 — The U.S. Army Corps of Engineers (USACE) Chicago District opened the Chicago Harbor Lock April 15, 2026 after completing off-season…",
-      "audio_cue": "Subtle archival paper/teletype texture fades into crisp documentary bed.",
+      "visual_direction": "Frame-0 Ken Burns push-in across archival headline & masthead (U.S. Army Corps of Engineers · DVIDS); dated lower-third stamps April 15, 2026.",
+      "narration": "Chicago Harbor Lock Opening Day 2026.",
+      "audio_cue": "Immediate Frame-0 archival press transient fades into crisp documentary bed.",
       "source_attribution": "U.S. Army Corps of Engineers · DVIDS · April 15, 2026 · By Emily Helton",
-      "on_screen_text": [],
+      "on_screen_text": [
+        "CHICAGO",
+        "April 15, 2026"
+      ],
       "diagram_data": {
         "callout": "U.S. ARMY CORPS OF ENGINEERS · DVIDS | April 15, 2026 — Chicago Harbor Lock Opening Day 2026",
         "tension_curve": [
-          0.5,
-          0.65,
-          0.78,
-          0.85,
+          0.58,
           0.68,
-          0.45
+          0.8,
+          0.9,
+          0.46
         ]
       },
-      "tension": 0.62,
+      "tension": 0.58,
       "image": "frames/shot-01.svg",
-      "at": "00:00.0 – 00:06.5",
-      "duration": 6.5
+      "at": "00:00.0 – 00:03.0",
+      "duration": 3.0
     },
     {
       "number": 2,
-      "in_s": 6.5,
-      "out_s": 14.0,
+      "in_s": 3.0,
+      "out_s": 8.4,
       "label": "Geographic Dateline Zoom",
       "phase": "Map-to-Ground",
       "visual_type": "map_zoom",
-      "headline": "Locating Chicago, Illinois, Us",
+      "headline": "Locating Chicago, Illinois, US",
       "visual_direction": "Five-level USGS 3DEP + Imagery zoom anchoring the dateline city before cutting to ground evidence.",
-      "narration": "Army Corps of Engineers (USACE) Chicago District opened the Chicago Harbor Lock April 15, 2026 after completing off-season repairs.",
+      "narration": "Army Corps of Engineers (USACE) Chicago District opened the Chicago Harbor Lock…",
       "audio_cue": "Low atmospheric wind swell synced to altitude drop.",
       "source_attribution": "USGS National Map 3DEP & USGSImageryOnly (basemap composite) + Archival Dateline",
-      "on_screen_text": [],
+      "on_screen_text": [
+        "MAP-TO-GROUND",
+        "41.8884°N, 87.6064°W"
+      ],
       "diagram_data": {
         "coords": "41.8884°N, 87.6064°W",
         "span": "1,980 km → 1.4 km"
       },
-      "tension": 0.7,
+      "tension": 0.68,
       "image": "frames/shot-02.svg",
-      "at": "00:06.5 – 00:14.0",
-      "duration": 7.5
+      "at": "00:03.0 – 00:08.4",
+      "duration": 5.4
     },
     {
       "number": 3,
-      "in_s": 14.0,
-      "out_s": 22.0,
+      "in_s": 8.4,
+      "out_s": 13.8,
       "label": "Chronological Evidence Sequence",
       "phase": "Timeline",
       "visual_type": "timeline",
       "headline": "How Events Unfolded",
       "visual_direction": "Dated archival timeline cards connecting every verified milestone from the clipping.",
-      "narration": "This work, Chicago Harbor Lock Opening Day 2026 , by Emily Helton , identified by DVIDS , must comply with the restrictions shown on https://www.dvidshub.net/about/copyright .",
+      "narration": "This event kicks off the summer boating season at one of the busiest…",
       "audio_cue": "Crisp percussive pulse ticks cleanly on each date reveal.",
       "source_attribution": "Verified chronology — U.S. Army Corps of Engineers · DVIDS (April 15, 2026)",
-      "on_screen_text": [],
+      "on_screen_text": [
+        "VERIFIED TIMELINE",
+        "April 15, 2026"
+      ],
       "diagram_data": {
         "events": [
           [
@@ -112,81 +110,89 @@
             "Army Corps of Engineers (USACE) Chicago District opened the Chicago…"
           ],
           [
-            "2026",
-            "This work, Chicago Harbor Lock Opening Day 2026 , by…"
+            "April 15, 2026",
+            "This event kicks off the summer boating season at one…"
           ],
           [
-            "2026",
-            "Army Corps of Engineers, Chicago District, via DVIDS (https://www.dvidshub.site/video/1002692/chicago-harbor-lock-opening-day-2026)."
+            "April 15, 2026",
+            "Crews placed new concrete and anchors into the chamber floor…"
+          ],
+          [
+            "April 15, 2026",
+            "The hydraulic systems that swing the multi-ton gates open and…"
           ]
         ]
       },
       "tension": 0.8,
       "image": "frames/shot-03.svg",
-      "at": "00:14.0 – 00:22.0",
-      "duration": 8.0
+      "at": "00:08.4 – 00:13.8",
+      "duration": 5.4
     },
     {
       "number": 4,
-      "in_s": 22.0,
-      "out_s": 29.5,
+      "in_s": 13.8,
+      "out_s": 19.2,
       "label": "Direct Archival Record",
       "phase": "Primary Quote / Record",
       "visual_type": "quote_card",
       "headline": "From the Primary Dispatch",
       "visual_direction": "Zoom-box cutout highlighting verbatim wording with exact credit card & date stamp.",
-      "narration": "This work, Chicago Harbor Lock Opening Day 2026 , by Emily Helton , identified by DVIDS , must comply with the restrictions shown on https://www.dvidshub.net/about/copyright .",
+      "narration": "Crews placed new concrete and anchors into the chamber floor, reinforcing the area…",
       "audio_cue": "Music thins to spare chord pad for documentary quote clarity.",
       "source_attribution": "U.S. Army Corps of Engineers · DVIDS · By Emily Helton · April 15, 2026",
-      "on_screen_text": [],
+      "on_screen_text": [
+        "PRIMARY DISPATCH",
+        "BY EMILY HELTON"
+      ],
       "diagram_data": {
-        "callout": "This work, Chicago Harbor Lock Opening Day 2026 , by Emily Helton , identified by DVIDS , must comply with the restrictions shown on…",
+        "callout": "Crews placed new concrete and anchors into the chamber floor, reinforcing the area around the gates to ensure it can…",
         "tension_curve": [
-          0.5,
-          0.65,
-          0.78,
-          0.88,
-          0.7,
-          0.45
+          0.58,
+          0.68,
+          0.8,
+          0.9,
+          0.46
         ]
       },
-      "tension": 0.84,
+      "tension": 0.9,
       "image": "frames/shot-04.svg",
-      "at": "00:22.0 – 00:29.5",
-      "duration": 7.5
+      "at": "00:13.8 – 00:19.2",
+      "duration": 5.4
     },
     {
       "number": 5,
-      "in_s": 29.5,
-      "out_s": 36.0,
+      "in_s": 19.2,
+      "out_s": 24.6,
       "label": "Archival Attribution Card",
       "phase": "Attribution & Close",
       "visual_type": "outro",
       "headline": "Verified Public Record",
       "visual_direction": "Full provenance slate separating original dispatch date, author, rights notice, and map layers.",
-      "narration": "Army Corps of Engineers, Chicago District, via DVIDS (https://www.dvidshub.site/video/1002692/chicago-harbor-lock-opening-day-2026).",
+      "narration": "The hydraulic systems that swing the multi-ton gates open and closed…",
       "audio_cue": "Warm documentary resolve to clean silence (-16 LUFS).",
-      "source_attribution": "U.S. Army Corps of Engineers · DVIDS (April 15, 2026) — /Users/taylor/projects/teleion-generation/atlas/week/geofilms/work/pages/lockvid.html",
-      "on_screen_text": [],
+      "source_attribution": "U.S. Army Corps of Engineers · DVIDS (April 15, 2026) — atlas/week/geofilms/work/pages/lockvid.html",
+      "on_screen_text": [
+        "PUBLIC RECORD",
+        "April 15, 2026"
+      ],
       "diagram_data": {
-        "callout": "Masthead: U.S. Army Corps of Engineers · DVIDS · Dateline: CHICAGO, ILLINOIS, US (April 15, 2026)",
+        "callout": "Masthead: U.S. Army Corps of Engineers · DVIDS · Dateline: Chicago, Illinois, US (April 15, 2026)",
         "tension_curve": [
-          0.5,
-          0.65,
-          0.78,
-          0.88,
-          0.7,
-          0.4
+          0.58,
+          0.68,
+          0.8,
+          0.9,
+          0.46
         ]
       },
-      "tension": 0.45,
+      "tension": 0.46,
       "image": "frames/shot-05.svg",
-      "at": "00:29.5 – 00:36.0",
-      "duration": 6.5
+      "at": "00:19.2 – 00:24.6",
+      "duration": 5.4
     }
   ],
   "audio_plan": {
-    "voice_style": "Crisp broadcast news-documentary narration (170 WPM)",
+    "voice_style": "Crisp broadcast news-documentary narration (150 WPM)",
     "sfx_cues": [
       "subtle archival texture on open",
       "altitude whoosh on map-to-ground",

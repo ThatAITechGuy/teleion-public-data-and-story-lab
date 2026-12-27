@@ -3,25 +3,36 @@
 Provides:
   - Strict, provenance-verified StoryPackage data model (hooks, dated facts, quotes, beats, audio map, render manifest)
   - Zero-dependency HTML/Markdown/Text cleaners & date/metric/quote extractors (never invents facts)
+  - Cinema craft & anti-antipattern enforcement:
+      * Beat 1 Frame-0 hook <= 3.0s; every beat <= 5.5s
+      * Zero throat-clearing openers in hooks, headlines, or narration
+      * Silent-autoplay punchy `on_screen_text` (<= 8 words) on every beat
+      * Narration pacing <= 155 WPM + broadcast SRT/VTT wrapping strictly <= 2 lines (<= 42 chars/line)
+      * Rising/dynamic narrative tension curve & 3 distinct non-duplicate hook variants
+      * Clean repo-relative / canonical source paths (zero machine-local /Users/<name>/ leaks)
   - Broadcast-compliant SRT/VTT caption writer + Shot-list CSV + Markdown narration script exporter
-  - Procedural crisp 16:9 SVG storyboard frame generator (visual metaphors, architecture diagrams, benchmark charts, map-to-ground zoom cards, archival broadsheet cutouts)
-  - Self-contained interactive dark-mode HTML Storyboard Viewer modeled on stories/src/player.html (beat jump strip, hook switcher, narration/audio cue inspector, reviewer note export/import, print stylesheet)
+  - Procedural crisp 16:9 SVG storyboard frame generator
+  - Self-contained interactive dark-mode HTML Storyboard Viewer
 """
 from __future__ import annotations
 
-import base64
 import csv
 import datetime as dt
 import html
 import json
-import math
 import re
 from dataclasses import dataclass, field, asdict
 from pathlib import Path
 from typing import Any
 
 
-# ---------- Text & Source Extraction Utilities ----------
+# ---------- Text, Provenance & Cinema Craft Utilities ----------
+TELEION_REPO_ROOT = Path(__file__).resolve().parents[3]
+LOCAL_HOME_PATH_RE = re.compile(r"/(?:Users|home)/[A-Za-z0-9._-]+/[^\s,;)'\"]*")
+WORD_TOKEN_RE = re.compile(r"[A-Za-z0-9']+")
+URL_INLINE_RE = re.compile(r"\s*\(?https?://\S+\)?")
+MD_LINK_RE = re.compile(r"\[([^\]]+)\]\([^)]+\)")
+
 DATE_RE = re.compile(
     r"\b(?:(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|"
     r"Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\s+\d{1,2},?\s+\d{4}"
@@ -33,6 +44,342 @@ METRIC_RE = re.compile(
     re.I,
 )
 QUOTE_RE = re.compile(r'[“"]([^”"\n]{24,220})[”"]')
+
+THROAT_CLEARING_PATTERNS: tuple[re.Pattern[str], ...] = (
+    re.compile(r"(?i)\bin\s+this\s+video\b"),
+    re.compile(r"(?i)\bwelcome\s+to\b"),
+    re.compile(r"(?i)\btoday\s+we(?:'re\s+going\s+to|\s+are\s+going\s+to|\s+will)\b"),
+    re.compile(r"(?i)\bhey\s+(?:guys|everyone|folks)\b"),
+    re.compile(r"(?i)\bbefore\s+(?:entering\s+on\s+the\s+subject|we\s+(?:begin|get\s+started|dive\s+in))\b"),
+    re.compile(r"(?i)\bwe\s+will\s+now\s+discuss\b"),
+    re.compile(r"(?i)\bin\s+this\s+(?:episode|tutorial|presentation)\b"),
+)
+
+LEADING_THROAT_CLEARING_RE = re.compile(
+    r"(?i)^\s*(?:"
+    r"before\s+entering\s+on\s+the\s+subject(?:\s+of\s+this\s+\w+)?\s*,?\s*"
+    r"(?:i\s+must\s+make\s+a\s+few\s+preliminary\s+remarks\s*,?\s*(?:to\s+show\s+(?:how\s+)?)?)?|"
+    r"before\s+we\s+(?:begin|get\s+started|dive\s+in)\s*[,:\-—]?\s*|"
+    r"we\s+will\s+now\s+discuss(?:\s+in\s+(?:a\s+little\s+)?more\s+detail)?\s*[,:\-—]?\s*|"
+    r"(?:hey\s+(?:guys|everyone|folks)\s*[,!.]*\s*)?(?:welcome\s+to|"
+    r"in\s+this\s+(?:video|episode|tutorial|presentation)|"
+    r"today\s+we(?:'re\s+going\s+to|\s+are\s+going\s+to|\s+will))\s*[,:\-—]?\s*"
+    r")+"
+)
+
+TRAILING_WEAK_WORDS = frozenset({
+    "a", "an", "the", "and", "or", "but", "of", "to", "in", "for", "with", "on", "at",
+    "by", "from", "as", "that", "which", "when", "while", "after", "before", "is",
+    "are", "was", "were", "be", "been", "this", "these", "those", "its", "their",
+    "his", "her", "who", "whose", "into", "onto", "about", "must", "can", "will",
+    "would", "could", "should", "through", "between", "under", "over", "via",
+})
+
+
+def count_words(text: str) -> int:
+    """Count word tokens using the exact broadcast QA tokenization rule."""
+    return len(WORD_TOKEN_RE.findall(text or ""))
+
+
+def normalize_source_ref(ref: str | Path) -> str:
+    """Return a clean URL or repo-relative filename with zero /Users/<name>/ leaks."""
+    raw = str(ref).strip()
+    if not raw:
+        return "verified-source"
+    if raw.startswith("http://") or raw.startswith("https://"):
+        return raw
+    p = Path(raw).expanduser()
+    if not p.is_absolute() and not LOCAL_HOME_PATH_RE.search(raw):
+        return raw.replace("\\", "/")
+    try:
+        resolved = p.resolve()
+        try:
+            return str(resolved.relative_to(TELEION_REPO_ROOT)).replace("\\", "/")
+        except ValueError:
+            pass
+    except OSError:
+        resolved = p
+    # Outside repo root (or temp path): return clean filename only (never machine-local home path)
+    if p.name:
+        return p.name
+    return LOCAL_HOME_PATH_RE.sub("", raw).strip("/") or "verified-source"
+
+
+def sanitize_local_paths(text: str) -> str:
+    """Scrub any machine-local /Users/<name>/... or /home/<name>/... substrings cleanly."""
+    if not text:
+        return text
+    return LOCAL_HOME_PATH_RE.sub(lambda m: normalize_source_ref(m.group(0)), text)
+
+
+def has_throat_clearing(text: str) -> bool:
+    """Return True if text contains any banned throat-clearing intro phrase."""
+    if not text:
+        return False
+    return any(p.search(text) for p in THROAT_CLEARING_PATTERNS)
+
+
+def strip_throat_clearing(text: str, fallback: str = "") -> str:
+    """Remove throat-clearing preamble clauses and return a crisp visual-hook statement."""
+    orig = re.sub(r"\s+", " ", (text or "")).strip()
+    had_tc = has_throat_clearing(orig)
+    cleaned = LEADING_THROAT_CLEARING_RE.sub("", orig).strip(" ,;:-—")
+    for pat in THROAT_CLEARING_PATTERNS:
+        if pat.search(cleaned):
+            cleaned = pat.sub("", cleaned)
+    cleaned = re.sub(r"\s+", " ", cleaned).strip(" ,;:-—")
+    cleaned = re.sub(r"\s+([,.;:!?])", r"\1", cleaned)
+    if cleaned and had_tc:
+        cleaned = cleaned[0].upper() + cleaned[1:]
+    if not cleaned or has_throat_clearing(cleaned) or (had_tc and len(cleaned) < 8):
+        return fallback or cleaned or "Key evidence from the primary record."
+    return cleaned
+
+
+def clean_narration_text(text: str) -> str:
+    """Normalize narration copy for broadcast speech and crisp 2-line captions."""
+    s = MD_LINK_RE.sub(r"\1", text or "")
+    s = URL_INLINE_RE.sub("", s)
+    s = s.replace("`", "")
+    s = re.sub(r"\s+([,.;:!?])", r"\1", s)
+    s = re.sub(r"\(\s*\)", "", s)
+    s = re.sub(r"\s+", " ", s).strip()
+    return s
+
+
+def _can_fit_lines(text: str, max_chars: int = 42, max_lines: int = 2) -> bool:
+    words = text.split()
+    if not words:
+        return True
+    if any(len(w) > max_chars for w in words):
+        return False
+    lines = 1
+    cur = 0
+    for w in words:
+        if cur == 0:
+            cur = len(w)
+        elif cur + 1 + len(w) <= max_chars:
+            cur += 1 + len(w)
+        else:
+            lines += 1
+            cur = len(w)
+            if lines > max_lines:
+                return False
+    return True
+
+
+def wrap_caption_lines(text: str, max_chars: int = 42, max_lines: int = 2) -> list[str]:
+    """Wrap caption text strictly into <= max_lines balanced lines of <= max_chars characters."""
+    cleaned = clean_narration_text(text)
+    if not cleaned:
+        return []
+    words = [w if len(w) <= max_chars else (w[: max_chars - 1] + "…") for w in cleaned.split()]
+    joined = " ".join(words)
+    if len(joined) <= max_chars:
+        return [joined]
+
+    if max_lines == 2:
+        best_pair: tuple[str, str] | None = None
+        best_diff = 10_000
+        for k in range(1, len(words)):
+            l1 = " ".join(words[:k])
+            l2 = " ".join(words[k:])
+            if len(l1) <= max_chars and len(l2) <= max_chars:
+                diff = abs(len(l1) - len(l2))
+                if diff < best_diff:
+                    best_diff = diff
+                    best_pair = (l1, l2)
+        if best_pair is not None:
+            return [best_pair[0], best_pair[1]]
+
+    # Greedy fallback clamped cleanly to max_lines x max_chars
+    lines: list[str] = []
+    cur = ""
+    idx = 0
+    while idx < len(words) and len(lines) < max_lines:
+        w = words[idx]
+        if not cur:
+            cur = w
+            idx += 1
+        elif len(cur) + 1 + len(w) <= max_chars:
+            cur = f"{cur} {w}"
+            idx += 1
+        else:
+            lines.append(cur)
+            cur = ""
+    if cur and len(lines) < max_lines:
+        lines.append(cur)
+    if idx < len(words) and lines:
+        last = lines[-1].rstrip(",;:-—.")
+        if len(last) >= max_chars:
+            last = last[: max_chars - 1].rstrip()
+        lines[-1] = last + "…"
+    return lines[:max_lines]
+
+
+def _trim_dangling_words(words: list[str]) -> list[str]:
+    out = list(words)
+    while len(out) > 4 and out[-1].lower().strip(",;:.!?—-") in TRAILING_WEAK_WORDS:
+        out.pop()
+    return out
+
+
+def fit_narration_to_budget(
+    text: str,
+    duration_s: float,
+    *,
+    max_wpm: float = 152.0,
+    max_chars_per_line: int = 42,
+    max_lines: int = 2,
+    fallback: str = "",
+) -> str:
+    """Tighten narration so it stays <= max_wpm AND wraps cleanly into <= 2 lines (<= 42 chars/line)."""
+    cleaned = strip_throat_clearing(clean_narration_text(text), fallback=fallback)
+    max_words = max(4, int((max_wpm * max(1.0, duration_s)) / 60.0))
+
+    if count_words(cleaned) <= max_words and _can_fit_lines(cleaned, max_chars_per_line, max_lines):
+        if cleaned and cleaned[-1] not in ".!?…":
+            cleaned = cleaned.rstrip(",;:-—") + "."
+        return cleaned
+
+    # First check if a natural leading clause already fits cleanly
+    clauses = re.split(r"(?<=[.!?])\s+|(?<=;)\s+|(?<=—)\s+", cleaned)
+    if clauses and count_words(clauses[0]) >= 4:
+        c0 = clauses[0].strip().rstrip(",;:-—")
+        if count_words(c0) <= max_words and _can_fit_lines(c0, max_chars_per_line, max_lines):
+            if c0 and c0[-1] not in ".!?…":
+                c0 += "."
+            return c0
+
+    raw_words = [
+        w if len(w) <= max_chars_per_line - 2 else (w[: max_chars_per_line - 3] + "…")
+        for w in cleaned.split()
+    ]
+    kept: list[str] = []
+    for w in raw_words:
+        trial_words = kept + [w]
+        trial_str = " ".join(trial_words).rstrip(",;:-—") + "."
+        if count_words(trial_str) <= max_words and _can_fit_lines(trial_str, max_chars_per_line, max_lines):
+            kept.append(w)
+        else:
+            break
+
+    kept = _trim_dangling_words(kept) if kept else raw_words[:4]
+    result = " ".join(kept).rstrip(",;:-—")
+    if result and result[-1] not in ".!?…":
+        result += "." if len(kept) == len(raw_words) else "…"
+
+    # Hard final safety loop in case punctuation nudged line wrap over 2 lines
+    while kept and (count_words(result) > max_words or not _can_fit_lines(result, max_chars_per_line, max_lines)):
+        kept.pop()
+        kept = _trim_dangling_words(kept) if len(kept) > 4 else kept
+        result = " ".join(kept).rstrip(",;:-—") + "…"
+
+    return result or (fallback or "Verified primary evidence.")
+
+
+def make_on_screen_text(primary: str, secondary: str = "", max_words: int = 7) -> list[str]:
+    """Generate silent-autoplay-safe kinetic on-screen text (<= 8 words total across 1-2 lines)."""
+    def _clean_badge(words: list[str]) -> str:
+        out = list(words)
+        while len(out) > 1 and (
+            out[-1].lower().strip(",;:.!?—-&") in TRAILING_WEAK_WORDS or out[-1] in {"&", "·", "-", "—"}
+        ):
+            out.pop()
+        return " ".join(out).rstrip(",;:-—&")
+
+    p = strip_throat_clearing(clean_narration_text(primary), fallback="VERIFIED RECORD")
+    p_words = p.split()
+    if secondary:
+        s = strip_throat_clearing(clean_narration_text(secondary), fallback="")
+        s_words = s.split()
+        p_cap = min(len(p_words), max(2, max_words // 2))
+        s_cap = min(len(s_words), max(1, max_words - p_cap))
+        line1 = _clean_badge(p_words[:p_cap])
+        line2 = _clean_badge(s_words[:s_cap])
+        out = [x for x in (line1, line2) if x]
+        return out if out else ["VERIFIED RECORD"]
+    line = _clean_badge(p_words[:max_words])
+    return [line] if line else ["VERIFIED RECORD"]
+
+
+def sculpt_tension_curve(raw_tensions: list[float]) -> list[float]:
+    """Blend raw textual tension with a rising Act I -> Act II Climax -> Resolution arc."""
+    n = len(raw_tensions)
+    if n < 4:
+        return [round(max(0.35, min(0.95, float(x))), 2) for x in raw_tensions]
+
+    if n == 6:
+        envelope = [0.56, 0.66, 0.78, 0.92, 0.76, 0.46]
+    elif n == 5:
+        envelope = [0.58, 0.68, 0.80, 0.90, 0.46]
+    else:
+        peak_i = max(2, min(n - 2, int(round((n - 1) * 0.62))))
+        envelope = []
+        for i in range(n):
+            if i <= peak_i:
+                frac = i / max(1, peak_i)
+                envelope.append(0.55 + 0.37 * frac)
+            else:
+                frac = (i - peak_i) / max(1, n - 1 - peak_i)
+                envelope.append(0.92 - 0.46 * frac)
+
+    mean_raw = sum(raw_tensions) / n
+    sculpted = []
+    for raw_v, env_v in zip(raw_tensions, envelope):
+        delta = (float(raw_v) - mean_raw) * 0.35
+        val = max(0.38, min(0.96, env_v + delta))
+        sculpted.append(round(val, 2))
+
+    # Guarantee middle climax strictly surpasses Beat 1 opening & curve has strong dynamic range
+    mid_peak = max(sculpted[1:-1])
+    if mid_peak <= sculpted[0] + 0.12:
+        peak_idx = 1 + max(range(n - 2), key=lambda k: sculpted[1 + k])
+        sculpted[peak_idx] = round(min(0.95, max(0.88, sculpted[0] + 0.24)), 2)
+    if (max(sculpted) - min(sculpted)) < 0.28:
+        sculpted[-1] = round(min(sculpted[-1], max(0.42, max(sculpted) - 0.36)), 2)
+    return sculpted
+
+
+def ensure_distinct_hooks(
+    hooks: list[dict[str, str]],
+    candidate_lines: list[str],
+    fallback_subject: str,
+) -> list[dict[str, str]]:
+    """Guarantee 3 distinct, throat-clearing-free hook variants."""
+    cleaned_candidates: list[str] = []
+    for c in candidate_lines:
+        cl = strip_throat_clearing(clean_narration_text(c))
+        if cl and not has_throat_clearing(cl):
+            cleaned_candidates.append(cl)
+
+    def _norm(s: str) -> str:
+        return re.sub(r"[^a-z0-9]+", " ", s.lower()).strip()
+
+    seen: set[str] = set()
+    out: list[dict[str, str]] = []
+    default_angles = ["Quantitative Shock", "Documentary Lead", "Turning Point"]
+
+    for idx in range(3):
+        h = hooks[idx] if idx < len(hooks) else {"angle": default_angles[idx], "line": ""}
+        angle = str(h.get("angle") or default_angles[idx]).strip()
+        raw_line = strip_throat_clearing(clean_narration_text(str(h.get("line", ""))))
+        line = truncate_words(raw_line, 18) if raw_line else ""
+        if not line or has_throat_clearing(line) or _norm(line) in seen:
+            replacement = next((truncate_words(c, 18) for c in cleaned_candidates if _norm(truncate_words(c, 18)) not in seen), "")
+            if replacement:
+                line = replacement
+            else:
+                subj = strip_throat_clearing(clean_narration_text(fallback_subject), fallback="Primary Record")
+                synth_templates = [
+                    f"{truncate_words(subj, 7)}: verified evidence from the primary record.",
+                    f"Inside {truncate_words(subj, 6)} — the pivotal turning point.",
+                    f"What {truncate_words(subj, 6)} reveals when measured directly.",
+                ]
+                line = synth_templates[idx % len(synth_templates)]
+        seen.add(_norm(line))
+        out.append({"angle": angle, "line": line})
+    return out
 
 
 def clean_html_to_text(raw_html: str) -> tuple[str, dict[str, str], list[str]]:
@@ -182,6 +529,159 @@ class StoryPackage:
     extras: dict[str, Any] = field(default_factory=dict)
 
 
+def enforce_cinema_craft(pkg: StoryPackage) -> StoryPackage:
+    """Enforce Cinema Craft & Anti-Antipattern Standards across every StoryPackage before export."""
+    # 1. Normalize source_ref and scrub local home paths everywhere
+    pkg.source_ref = normalize_source_ref(pkg.source_ref)
+    pkg.title = strip_throat_clearing(clean_narration_text(pkg.title), fallback=pkg.title)
+    pkg.subtitle = sanitize_local_paths(clean_narration_text(pkg.subtitle))
+
+    # 2. Enforce Beat 1 <= 3.0s and every subsequent beat <= 5.5s (monotonic, total > 20s for >= 5 beats)
+    n_beats = len(pkg.beats)
+    t_cur = 0.0
+    default_body_dur = 5.4 if n_beats <= 5 else 5.2
+    for idx, b in enumerate(pkg.beats):
+        raw_dur = round(b.out_s - b.in_s, 2)
+        if idx == 0:
+            dur = min(3.0, max(2.4, raw_dur)) if raw_dur > 0 else 3.0
+        else:
+            dur = min(5.5, max(4.2, raw_dur)) if (0 < raw_dur <= 5.5) else default_body_dur
+        b.number = idx + 1
+        b.in_s = round(t_cur, 2)
+        b.out_s = round(t_cur + dur, 2)
+        t_cur = b.out_s
+
+    # 3. Clean hooks (3 distinct, zero throat-clearing)
+    hook_candidates = (
+        [f.get("statement", "") for f in pkg.verified_facts if f.get("statement")]
+        + list(pkg.quotes)
+        + [b.narration for b in pkg.beats[1:] if b.narration]
+    )
+    pkg.hooks = ensure_distinct_hooks(pkg.hooks, hook_candidates, pkg.title)
+    # Keep Hook 1 tight enough for Beat 1 (<= 3.0s, <= 152 WPM)
+    if pkg.beats and pkg.hooks:
+        pkg.hooks[0]["line"] = fit_narration_to_budget(
+            pkg.hooks[0]["line"],
+            pkg.beats[0].duration,
+            max_wpm=152.0,
+            fallback=truncate_words(pkg.title, 7),
+        )
+
+    # 4. Enforce non-duplicate narration, <= 152 WPM, <= 2-line captions, zero throat-clearing,
+    #    clean relative source_attribution, and punchy <= 8-word on_screen_text on EVERY beat
+    seen_narrations: set[str] = set()
+    alt_pool = [
+        strip_throat_clearing(clean_narration_text(x))
+        for x in (
+            [f.get("statement", "") for f in pkg.verified_facts if f.get("statement")]
+            + list(pkg.quotes)
+        )
+        if x
+    ]
+
+    for idx, b in enumerate(pkg.beats):
+        b.source_attribution = sanitize_local_paths(b.source_attribution or f"{pkg.title} — {pkg.source_ref}")
+        b.headline = strip_throat_clearing(
+            clean_narration_text(b.headline),
+            fallback=f"{b.phase} · {truncate_words(pkg.title, 4)}",
+        )
+        if idx == 0 and pkg.hooks:
+            raw_nar = b.narration or pkg.hooks[0]["line"]
+        else:
+            raw_nar = b.narration
+
+        fitted = fit_narration_to_budget(
+            raw_nar,
+            b.duration,
+            max_wpm=152.0,
+            fallback=truncate_words(b.headline, 7),
+        )
+        norm_key = re.sub(r"\s+", " ", fitted.lower()).strip()
+        if norm_key in seen_narrations:
+            replaced = False
+            for cand in alt_pool:
+                cand_fit = fit_narration_to_budget(cand, b.duration, max_wpm=152.0)
+                ckey = re.sub(r"\s+", " ", cand_fit.lower()).strip()
+                if ckey and ckey not in seen_narrations:
+                    fitted = cand_fit
+                    norm_key = ckey
+                    replaced = True
+                    break
+            if not replaced:
+                fitted = fit_narration_to_budget(
+                    f"{b.headline}: {b.label}.",
+                    b.duration,
+                    max_wpm=152.0,
+                )
+                norm_key = re.sub(r"\s+", " ", fitted.lower()).strip()
+        seen_narrations.add(norm_key)
+        b.narration = fitted
+        if idx == 0 and pkg.hooks:
+            pkg.hooks[0]["line"] = fitted
+
+        # Always populate punchy silent-autoplay on_screen_text (<= 8 words total)
+        if not b.on_screen_text or not any(str(x).strip() for x in b.on_screen_text):
+            b.on_screen_text = make_on_screen_text(b.headline, max_words=6)
+        else:
+            cleaned_ost = [
+                strip_throat_clearing(clean_narration_text(str(x)), fallback=b.headline)
+                for x in b.on_screen_text
+                if str(x).strip()
+            ]
+            # Enforce <= 8 total words across on_screen_text entries
+            total_w = 0
+            trimmed_ost: list[str] = []
+            for entry in cleaned_ost:
+                ew = entry.split()
+                rem = 8 - total_w
+                if rem <= 0:
+                    break
+                take = ew[:rem]
+                if take:
+                    trimmed_ost.append(" ".join(take).rstrip(",;:-—"))
+                    total_w += len(take)
+            b.on_screen_text = trimmed_ost or make_on_screen_text(b.headline, max_words=6)
+
+        # Clean local paths and throat-clearing from diagram_data callout if present
+        if isinstance(b.diagram_data, dict) and isinstance(b.diagram_data.get("callout"), str):
+            b.diagram_data["callout"] = strip_throat_clearing(
+                sanitize_local_paths(clean_narration_text(b.diagram_data["callout"])),
+                fallback=b.headline,
+            )
+
+    # 5. Enforce rising/dynamic tension curve (never flat or purely decaying from Beat 1)
+    if n_beats >= 4:
+        tensions = [float(b.tension) for b in pkg.beats]
+        is_flat = (max(tensions) - min(tensions)) < 0.15
+        is_decaying = tensions[0] >= max(tensions) or max(tensions[1:-1]) <= tensions[0]
+        if is_flat or is_decaying:
+            tensions = sculpt_tension_curve(tensions)
+            for b, tv in zip(pkg.beats, tensions):
+                b.tension = tv
+                if isinstance(b.diagram_data, dict) and "tension_curve" in b.diagram_data:
+                    b.diagram_data["tension_curve"] = tensions
+            if isinstance(pkg.extras, dict) and "tension_curve" in pkg.extras:
+                pkg.extras["tension_curve"] = tensions
+            if isinstance(pkg.audio_plan, dict) and "tension_curve" in pkg.audio_plan:
+                pkg.audio_plan["tension_curve"] = tensions
+
+    # 6. Enforce audio_plan WPM <= 155
+    if isinstance(pkg.audio_plan, dict):
+        if isinstance(pkg.audio_plan.get("narration_wpm"), (int, float)) and pkg.audio_plan["narration_wpm"] > 155:
+            pkg.audio_plan["narration_wpm"] = 150
+        vs = pkg.audio_plan.get("voice_style")
+        if isinstance(vs, str):
+            pkg.audio_plan["voice_style"] = re.sub(
+                r"(\d{2,3})\s*WPM\b",
+                lambda m: f"{min(152, int(m.group(1)))} WPM",
+                vs,
+                flags=re.IGNORECASE,
+            )
+
+    pkg.duration_s = round(pkg.beats[-1].out_s, 2) if pkg.beats else 0.0
+    return pkg
+
+
 # ---------- Procedural 16:9 Vector Storyboard Frame Renderer (Pure SVG) ----------
 def _esc(s: str) -> str:
     return html.escape(str(s), quote=True)
@@ -301,8 +801,7 @@ def render_beat_svg(pkg: StoryPackage, beat: ShotBeat) -> str:
         {''.join(ev_svgs)}
         """
     else:
-        # Metaphor / Quote / Hook / Tension Curve visual card
-        curve = data.get("tension_curve") or [0.35, 0.55, 0.78, 0.92, 0.60]
+        curve = data.get("tension_curve") or [0.55, 0.68, 0.80, 0.92, 0.74, 0.46]
         pts = []
         for i, v in enumerate(curve):
             px = 688 + int(i * (484 / max(1, len(curve) - 1)))
@@ -323,20 +822,26 @@ def render_beat_svg(pkg: StoryPackage, beat: ShotBeat) -> str:
         {''.join(f'<circle cx="{p.split(",")[0]}" cy="{p.split(",")[1]}" r="5.5" fill="#ffffff" stroke="{acc}" stroke-width="2"/>' for p in pts)}
         """
 
-    # Left editorial panel (beat metadata + headline + visual direction + narration preview)
+    ost_label = " · ".join(beat.on_screen_text)[:52] if beat.on_screen_text else ""
+    ost_svg = (
+        f'<rect x="72" y="84" width="540" height="32" rx="6" fill="#131f30" stroke="{acc}" stroke-opacity="0.75"/>'
+        f'<text x="86" y="105" fill="#faf6ea" font-family="Menlo,monospace" font-size="13" font-weight="bold">ON-SCREEN: {_esc(ost_label)}</text>'
+        if ost_label else ""
+    )
+
     h_lines = _wrap_svg_lines(beat.headline, 26, 3)
     h_svg = "".join(
-        f'<text x="72" y="{200 + i * 44}" fill="#faf6ea" font-family="Georgia,serif" font-size="36" font-weight="bold">{_esc(ln)}</text>'
+        f'<text x="72" y="{204 + i * 44}" fill="#faf6ea" font-family="Georgia,serif" font-size="36" font-weight="bold">{_esc(ln)}</text>'
         for i, ln in enumerate(h_lines)
     )
     dir_lines = _wrap_svg_lines("VISUAL: " + beat.visual_direction, 48, 3)
     dir_svg = "".join(
-        f'<text x="72" y="{365 + i * 24}" fill="#bfd0e2" font-family="-apple-system,sans-serif" font-size="17">{_esc(ln)}</text>'
+        f'<text x="72" y="{368 + i * 24}" fill="#bfd0e2" font-family="-apple-system,sans-serif" font-size="17">{_esc(ln)}</text>'
         for i, ln in enumerate(dir_lines)
     )
-    nar_lines = _wrap_svg_lines("“" + beat.narration + "”", 46, 3)
+    nar_lines = wrap_caption_lines("“" + beat.narration + "”", 46, 2)
     nar_svg = "".join(
-        f'<text x="86" y="{472 + i * 26}" fill="#f6f1e4" font-family="Georgia,serif" font-style="italic" font-size="18">{_esc(ln)}</text>'
+        f'<text x="86" y="{476 + i * 28}" fill="#f6f1e4" font-family="Georgia,serif" font-style="italic" font-size="18">{_esc(ln)}</text>'
         for i, ln in enumerate(nar_lines)
     )
 
@@ -354,10 +859,11 @@ def render_beat_svg(pkg: StoryPackage, beat: ShotBeat) -> str:
   <text x="94" y="37" fill="#faf6ea" font-family="Menlo,monospace" font-size="15" letter-spacing="1.4">{_esc(pkg.harness.upper())}  ·  SHOT {beat.number:02d}  ·  {_esc(beat.phase.upper())}</text>
   <text x="1208" y="37" text-anchor="end" fill="{acc}" font-family="Menlo,monospace" font-size="15">{_esc(beat.at)}  ({beat.duration:.1f}s)</text>
 
-  <text x="72" y="128" fill="{acc}" font-family="Menlo,monospace" font-size="14" letter-spacing="1.5">{_esc(beat.label.upper())}</text>
+  {ost_svg}
+  <text x="72" y="146" fill="{acc}" font-family="Menlo,monospace" font-size="14" letter-spacing="1.5">{_esc(beat.label.upper())}</text>
   {h_svg}
   {dir_svg}
-  <rect x="72" y="446" width="4" height="90" fill="{acc}"/>
+  <rect x="72" y="452" width="4" height="76" fill="{acc}"/>
   {nar_svg}
 
   {center_art}
@@ -376,20 +882,12 @@ def _fmt_time(t: float, sep: str) -> str:
 
 
 def build_captions(beats: list[ShotBeat], fmt: str = "srt") -> str:
+    """Emit broadcast-compliant SRT/VTT captions strictly <= 2 lines (<= 42 chars/line)."""
     sep = "," if fmt == "srt" else "."
     blocks = []
     for i, b in enumerate(beats, 1):
         txt = b.narration or f"[{b.audio_cue}]"
-        words = txt.split()
-        lines, cur = [], ""
-        for w in words:
-            if cur and len(cur) + 1 + len(w) > 46:
-                lines.append(cur)
-                cur = w
-            else:
-                cur = (cur + " " + w).strip()
-        if cur:
-            lines.append(cur)
+        lines = wrap_caption_lines(txt, max_chars=42, max_lines=2)
         blocks.append(f"{i}\n{_fmt_time(b.in_s, sep)} --> {_fmt_time(b.out_s, sep)}\n" + "\n".join(lines))
     return ("WEBVTT\n\n" if fmt == "vtt" else "") + "\n\n".join(blocks) + "\n"
 
@@ -426,6 +924,7 @@ button:hover,.btn:hover{border-color:var(--acc)}button[aria-pressed=true],.btn.p
 .strip img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:4px;display:block;margin-bottom:4px}
 aside,.card{border:1px solid var(--rule);background:var(--panel);border-radius:10px;padding:19px}
 #beat-title{font-family:Georgia,serif;font-size:27px;margin:8px 0 10px}
+#beat-ost{font:700 12.5px var(--mono);color:var(--acc);margin:0 0 8px;letter-spacing:.04em}
 #beat-narration{border-left:3px solid var(--acc);padding-left:13px;font-family:Georgia,serif;font-size:18px;margin:12px 0;color:#fbf7ec}
 #beat-audio{color:var(--mint);font-size:14px;margin-bottom:10px}
 #beat-src{font:12px var(--mono);color:var(--soft);margin-bottom:12px}
@@ -479,6 +978,7 @@ footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--rule);color:v
   <aside>
     <div class="row"><span class="tag" id="beat-num"></span><time id="beat-time"></time></div>
     <h3 id="beat-title"></h3>
+    <p id="beat-ost"></p>
     <p id="beat-dir" style="color:#c8d4e0;font-size:15px"></p>
     <p id="beat-narration"></p>
     <p id="beat-audio"></p>
@@ -556,6 +1056,7 @@ function show(idx) {
   $('beat-num').textContent = `Shot ${b.number} / ${PKG.beats.length} · ${b.phase}`;
   $('beat-time').textContent = b.at;
   $('beat-title').textContent = b.headline;
+  $('beat-ost').textContent = (b.on_screen_text && b.on_screen_text.length) ? ('ON-SCREEN: ' + b.on_screen_text.join(' · ')) : '';
   $('beat-dir').textContent = b.visual_direction;
   $('beat-narration').textContent = '“' + b.narration + '”';
   $('beat-audio').textContent = 'Audio: ' + b.audio_cue;
@@ -609,7 +1110,9 @@ show(0);
 
 
 def write_story_package(pkg: StoryPackage, out_dir: Path) -> Path:
-    """Export complete verified StoryPackage bundle (SVG frames, JSON, CSV, MD, SRT, VTT, interactive HTML)."""
+    """Enforce cinema craft standards and export complete verified StoryPackage bundle."""
+    enforce_cinema_craft(pkg)
+
     out_dir.mkdir(parents=True, exist_ok=True)
     frames_dir = out_dir / "frames"
     frames_dir.mkdir(exist_ok=True)
@@ -634,7 +1137,7 @@ def write_story_package(pkg: StoryPackage, out_dir: Path) -> Path:
     (out_dir / "story.json").write_text(json.dumps(pkg_dict, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
     # 2. shot_list.csv
-    fieldnames = ["number", "at", "in_s", "out_s", "duration", "phase", "visual_type", "label", "headline", "visual_direction", "narration", "audio_cue", "source_attribution", "image"]
+    fieldnames = ["number", "at", "in_s", "out_s", "duration", "phase", "visual_type", "label", "headline", "on_screen_text", "visual_direction", "narration", "audio_cue", "source_attribution", "image"]
     with (out_dir / "shot_list.csv").open("w", newline="", encoding="utf-8-sig") as fp:
         w = csv.DictWriter(fp, fieldnames=fieldnames)
         w.writeheader()
@@ -642,6 +1145,7 @@ def write_story_package(pkg: StoryPackage, out_dir: Path) -> Path:
             w.writerow({
                 "number": b.number, "at": b.at, "in_s": b.in_s, "out_s": b.out_s, "duration": b.duration,
                 "phase": b.phase, "visual_type": b.visual_type, "label": b.label, "headline": b.headline,
+                "on_screen_text": " | ".join(b.on_screen_text),
                 "visual_direction": b.visual_direction, "narration": b.narration, "audio_cue": b.audio_cue,
                 "source_attribution": b.source_attribution, "image": b.image,
             })
@@ -661,6 +1165,7 @@ def write_story_package(pkg: StoryPackage, out_dir: Path) -> Path:
     md_lines += ["", "## Timed Narration & Audio Cues", ""]
     for b in pkg.beats:
         md_lines.append(f"### Shot {b.number:02d} · {b.at} — {b.headline}")
+        md_lines.append(f"- **On-Screen**: {' · '.join(b.on_screen_text)}")
         md_lines.append(f"- **Visual**: {b.visual_direction}")
         md_lines.append(f"- **Narration**: “{b.narration}”")
         md_lines.append(f"- **Audio**: {b.audio_cue}")
