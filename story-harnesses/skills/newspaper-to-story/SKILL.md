@@ -1,38 +1,35 @@
 ---
 name: newspaper-to-story
-description: >-
-  Convert a historical or modern newspaper article or OCR scan (including
-  Chronicling America / Library of Congress public-domain front pages) into an
-  archival documentary StoryPackage separating masthead, headline, dateline,
-  verified facts, and direct archival quotes, complete with dated broadcast
-  lower-thirds, Ken Burns zoom-box storyboard frames, and narration scripts.
-  Use when adapting historical broadsheets or digitized newspapers into video.
+description: Convert a dated news clipping, agency press release, or wire dispatch into a timeline-verified storyboard with 3D map callouts and strictly date-locked archival and ground B-roll cues.
 ---
 
-# Newspaper-to-Story Harness Skill
+# Skill: `newspaper-to-story`
 
-Use this skill to transform digitized newspaper OCR text or Library of Congress
-Chronicling America JSON payloads into archival broadcast storyboards.
+## Purpose
+Turn a dated news dispatch or public-agency release into an ironclad, journalistically accurate mixed-style video storyboard:
+- Anchors the story to a verified **dateline & capture date** (e.g., DVIDS `Date Taken` or publication dateline).
+- Places the event in space with a **3D US map location callout**.
+- Separates archival overhead/satellite context from event-day ground B-roll using mandatory **date-lock labels** and `citation.date_lock_note` explanations.
+- Emits a chronological verification strip beat so viewers can inspect the timeline directly.
 
-## Workflow
+## Inputs
+- Local `.html`, `.md`, or `.txt` news clip / DVIDS page / agency release.
+- Optional `--source-url`, `--archival-date`, `--archival-url`, `--aspect`.
 
-1. Run the harness against an OCR `.txt` file or metadata `.json` payload:
-   ```bash
-   ./scripts/run.sh \
-     --input /path/to/newspaper.json \
-     --out /path/to/output-dir \
-     --source-url "https://chroniclingamerica.loc.gov/lccn/..."
-   ```
-   Or invoke directly:
-   ```bash
-   python3 /Users/taylor/projects/story-harnesses/story_cli.py newspaper-to-story \
-     --input <ocr.txt-or-json> --out <output-dir>
-   ```
-2. What the harness enforces:
-   - Repairs line-break hyphenation and filters multi-column OCR margin noise using per-sentence cleanliness scoring.
-   - Separates masthead, banner headline, dateline, wire facts, and verbatim archival quotations.
-   - Attaches dated broadcast lower-thirds (explicit issue date + LCCN/archive credit) to every shot.
-   - Computes normalized Ken Burns `zoom_box` coordinates (`x, y, w, h`) visualized on archival SVG plates (`frames/shot-*.svg`).
-3. Verify outputs:
-   - Confirm `provenance.json` has `"all_passed": true` and inspect `ocr_stats` in `story.json`.
-   - Review `storyboard.html`, `shot-list.csv`, and `narration.md`.
+## CLI Usage
+```bash
+python3 <WORKSPACE>/projects/teleion-generation/atlas/week/story-harnesses/newspaper_to_story.py \
+  <dispatch.html> -o <out_dir> \
+  [--source-url https://...] [--archival-date 2014-10-28] [--archival-url https://...]
+
+python3 <WORKSPACE>/projects/teleion-generation/atlas/week/story-harnesses/validate_story.py \
+  <out_dir>/story.json
+```
+
+## Outputs
+- `story.json`, `storyboard.html`, `shot_list.csv`, `captions.en.srt`, `captions.en.vtt`
+
+## Quality & Editorial Guardrails
+1. **Zero Date Conflation:** If archival context (e.g., 2014 ISS photo) precedes ground B-roll (e.g., 2026 lock reopening), EVERY shot displays its own capture date and the transition beat includes an explicit `date_lock_note`.
+2. Preserve non-endorsement disclaimers when citing DoD / USACE / CBP / DVIDS public-domain visual media.
+3. Verify any dates that appear in boilerplate site templates vs the actual `Date Taken` / dateline field.

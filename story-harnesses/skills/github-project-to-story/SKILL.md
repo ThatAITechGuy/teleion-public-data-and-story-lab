@@ -1,38 +1,33 @@
 ---
 name: github-project-to-story
-description: >-
-  Convert a GitHub repository (local checkout directory, README, or GitHub API
-  metadata JSON) into a developer explainer StoryPackage structured as Problem
-  -> Architecture -> Measured Benchmark -> Live Demo, complete with file-tree
-  and code callouts, benchmark bar visuals, 3 hooks, shot list, timed
-  narration, and an interactive storyboard viewer. Use when creating technical
-  explainer videos or demos from open-source codebases.
+description: Convert a local Git repository or GitHub project (README, code tree, tests, git commit log) into a visual walkthrough storyboard with launch hook, architecture diagram, and terminal/code plates.
 ---
 
-# GitHub-Project-to-Story Harness Skill
+# Skill: `github-project-to-story`
 
-Use this skill to inspect a real software repository and synthesize an accurate,
-benchmark-grounded technical explainer storyboard.
+## Purpose
+Create crisp technical walkthrough storyboards directly from real repository state — never fabricated metrics:
+- Inspects `README.md`, `package.json`/`LICENSE`, language file counts, entrypoints, test modules, and live `git log` commit hashes/dates.
+- Structures a **6-beat technical launch arc**: Launch Hook → Problem/README Summary → Architecture Flow Diagram → Code-in-Motion Terminal Plate → Live Test & Output Proof → Commit Velocity & Next Steps.
+- Stamps real `branch@sha` and commit date onto every plate so viewers know the exact verified snapshot.
 
-## Workflow
+## Inputs
+- Path to a local Git repository directory.
+- Optional `--source-url` (for local forks/repos without a public origin remote) and `--aspect`.
 
-1. Point the harness at a local repository checkout (or GitHub metadata JSON):
-   ```bash
-   ./scripts/run.sh \
-     --input /path/to/repo \
-     --out /path/to/output-dir \
-     --source-url "https://github.com/org/repo"
-   ```
-   Or invoke directly:
-   ```bash
-   python3 /Users/taylor/projects/story-harnesses/story_cli.py github-project-to-story \
-     --input /path/to/repo --out <output-dir>
-   ```
-2. What the harness inspects automatically:
-   - Parses `README.md` for project thesis, measured baselines, and quick-start CLI commands.
-   - Walks the repository tree (excluding `.git`/`node_modules`/build artifacts) to tabulate languages, key modules, and test harnesses.
-   - Inspects recent `git log` commits (when `.git` exists) or pinned manifests (`forks.json`, `samples/report.json`, `package.json`, `LICENSE`).
-   - Produces a **Problem → Architecture → Measured Benchmark → Live Demo** arc with terminal code callouts and benchmark bar SVGs.
-3. Verify outputs:
-   - Confirm `provenance.json` has `"all_passed": true`.
-   - Open `storyboard.html` to review technical hooks, code callouts, and exact file citations.
+## CLI Usage
+```bash
+python3 <WORKSPACE>/projects/teleion-generation/atlas/week/story-harnesses/github_project_to_story.py \
+  <path/to/repo> -o <out_dir> [--source-url https://github.com/...]
+
+python3 <WORKSPACE>/projects/teleion-generation/atlas/week/story-harnesses/validate_story.py \
+  <out_dir>/story.json
+```
+
+## Outputs
+- `story.json`, `storyboard.html`, `shot_list.csv`, `captions.en.srt`, `captions.en.vtt`
+
+## Quality & Editorial Guardrails
+1. Anchor citations to the actual `git rev-parse --short HEAD` commit hash and commit date (`%cs`).
+2. Exclude `.git/`, `node_modules/`, credentials, and private config files from all inspection and generated plates.
+3. Verify test claims only against real test modules discovered in the repository.

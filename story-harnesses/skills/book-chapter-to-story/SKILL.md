@@ -1,39 +1,33 @@
 ---
 name: book-chapter-to-story
-description: >-
-  Adapt a book chapter (plain text or Project Gutenberg eBook) into a dramatic
-  episode storyboard with scene/character/dialogue extraction, computed tension
-  curve, visual metaphors, voice and ambient audio map, 3 hook variants,
-  narration/caption scripts, and an interactive HTML storyboard viewer. Use when
-  turning fiction or nonfiction book chapters into visual episodes or animatics.
+description: Convert a long-form book chapter or essay (.md/.txt) into a multi-act visual storyboard with pacing arcs, recurring motif plates, verbatim pull-quotes, voiceover beats, and HTML/CSV/SRT exports.
 ---
 
-# Book-Chapter-to-Story Harness Skill
+# Skill: `book-chapter-to-story`
 
-Use this skill to transform a book chapter (including raw Project Gutenberg `.txt`
-downloads) into a structured visual adaptation package.
+## Purpose
+Distill long-form prose into an editorial visual essay without flattening its rhythm or misrepresenting illustrative metaphors as documentary evidence:
+- Mines section headings, recurring conceptual motifs, and verbatim anchor passages.
+- Structures a **5-stage literary pacing arc**: Inciting Motif → Primary Quote Anchor → Chapter Arc Diagram → Rising Tension → Conceptual Pivot → Grounding Visual Echo → Synthesis.
+- Explicitly distinguishes verbatim quotes (`quoted_primary`) from visual metaphors (`illustrative_visual`).
 
-## Workflow
+## Inputs
+- Local `.md` or `.txt` chapter manuscript.
+- Optional `--author`, `--published-date`, `--source-url`, `--aspect`.
 
-1. Run the harness script and choose the chapter number (`--chapter`, default `1`):
-   ```bash
-   ./scripts/run.sh \
-     --input /path/to/book.txt \
-     --chapter 1 \
-     --out /path/to/output-dir \
-     --source-url "https://www.gutenberg.org/ebooks/35"
-   ```
-   Or invoke directly:
-   ```bash
-   python3 /Users/taylor/projects/story-harnesses/story_cli.py book-chapter-to-story \
-     --input <book.txt> --chapter 1 --out <output-dir>
-   ```
-2. What the harness extracts automatically:
-   - Strips Project Gutenberg header/footer boilerplate while capturing `Title` and `Author`.
-   - Isolates the target chapter (skipping Table of Contents listings) and segments scenes.
-   - Identifies speaking cast, quoted dialogue, sensory/visual metaphors, lighting mood, and per-scene tension score (`0.0–1.0`).
-   - Anchors every quoted line back to exact paragraph ranges in the chapter (`provenance.json`).
-3. Verify outputs in `<output-dir>`:
-   - Confirm `provenance.json` reports `"all_passed": true`.
-   - Open `storyboard.html` to inspect the tension curve, cast badges, hooks, and audio ambience map.
-   - Use `shot-list.csv`, `narration.md`, and `captions.en.srt` for voiceover and animatic assembly.
+## CLI Usage
+```bash
+python3 <WORKSPACE>/projects/teleion-generation/atlas/week/story-harnesses/book_chapter_to_story.py \
+  <chapter.md> -o <out_dir> [--author "Name"] [--published-date YYYY-MM-DD]
+
+python3 <WORKSPACE>/projects/teleion-generation/atlas/week/story-harnesses/validate_story.py \
+  <out_dir>/story.json
+```
+
+## Outputs
+- `story.json`, `storyboard.html`, `shot_list.csv`, `captions.en.srt`, `captions.en.vtt`
+
+## Quality & Editorial Guardrails
+1. Preserve verbatim fidelity on every `quote_plate` beat and check copyright/fair-use excerpt limits prior to public distribution.
+2. Mark every illustrative photograph or abstract motif animation as `illustrative_visual` with explicit on-screen context.
+3. Reserve deliberate sonic space (pause/silence break) around the conceptual pivot beat.

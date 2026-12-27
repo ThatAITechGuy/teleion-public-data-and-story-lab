@@ -1,48 +1,39 @@
 ---
 name: article-to-story
-description: >-
-  Convert a web article (HTML, Markdown, plain text, or live URL) into a
-  source-verified documentary StoryPackage with 3 hook variants, narrative beat
-  sheet, shot list JSON/CSV, timed narration script with SFX cues, SRT/VTT
-  captions, vector storyboard frames, and an interactive HTML storyboard viewer.
-  Use when turning journalism, NASA/science essays, or editorial articles into
-  short documentary films or storyboards.
+description: Convert a web article URL, HTML page, or Markdown essay into a verified, date-locked mixed-style visual storyboard (story.json, interactive HTML storyboard, CSV shot list, and SRT/VTT captions).
 ---
 
-# Article-to-Story Harness Skill
+# Skill: `article-to-story`
 
-Use this skill to turn any web article, editorial feature, or scientific report
-into a source-anchored video storyboard without hallucinating numbers, dates, or
-quotes.
+## Purpose
+Transform a reported web article, scientific feature, or Markdown brief into a tight 35–60 second mixed-style video storyboard with:
+- A curiosity-driven **question or contrast hook** (3–6s) with an explicit payoff beat.
+- Verified quantitative facts extracted from the primary text.
+- A mixed visual plan blending **3D locator map → dated satellite/imagery comparison → USGS terrain mosaic → ground photo → citation diagram**.
+- Strict **anti-date-conflation** enforcement (`source_url`, `captured_date`, `on_screen_label`, and `date_lock_note` whenever shots span years or use composite services).
 
-## Workflow
+## Inputs
+- Local `.html`, `.md`, or `.txt` article file, OR live `https://` article URL.
+- Optional `--source-url` override when ingesting locally cached HTML.
+- Optional `--aspect` (`16:9`, `9:16`, `1:1`).
 
-1. Run the executable wrapper script against a local HTML/Markdown/TXT file or URL:
-   ```bash
-   ./scripts/run.sh \
-     --input /path/to/article.html \
-     --out /path/to/output-dir \
-     --source-url "https://example.org/article" \
-     --license "Public Domain" \
-     --attribution "Source Publication"
-   ```
-   Or invoke directly via Python:
-   ```bash
-   python3 /Users/taylor/projects/story-harnesses/story_cli.py article-to-story \
-     --input <path-or-url> --out <output-dir>
-   ```
-2. Verify provenance before publishing:
-   - Open `<output-dir>/provenance.json` and confirm `"all_passed": true`.
-   - Confirm every claim in `story.json` carries a valid `char_start` / `char_end` anchor and SHA-256 input digest.
-3. Inspect deliverables in `<output-dir>`:
-   - `storyboard.html` — interactive dark-mode storyboard with 3-way hook switcher, timeline scrubber, lower-third preview, and provenance table.
-   - `hooks.md`, `beat-sheet.md`, `narration.md` — editorial scripts & pacing cues.
-   - `shot-list.csv`, `shot-list.json` — production tables for editing/render pipelines.
-   - `captions.en.srt`, `captions.en.vtt` — monotonic timed subtitles.
-   - `frames/shot-01.svg` … `frames/shot-NN.svg` — deterministic 16:9 vector storyboard plates.
+## CLI Usage
+```bash
+python3 <WORKSPACE>/projects/teleion-generation/atlas/week/story-harnesses/article_to_story.py \
+  <article.html|url> -o <out_dir> [--source-url https://...] [--aspect 16:9]
 
-## Provenance Guardrails
+python3 <WORKSPACE>/projects/teleion-generation/atlas/week/story-harnesses/validate_story.py \
+  <out_dir>/story.json
+```
 
-- Never invent measurements, dates, or quotations absent from the ingested article.
-- Always preserve the original capture/publication date in `LowerThird.date_label`.
-- Re-run verification if editing `story.json` manually.
+## Outputs
+- `story.json` (conforms to `story_schema.json` v1.0.0)
+- `storyboard.html` (interactive dark-editorial preview with style filter pills & copyable VO)
+- `shot_list.csv` (production shot sheet with timecodes, camera moves, dates, audio cues)
+- `captions.en.srt` & `captions.en.vtt`
+
+## Quality & Editorial Guardrails
+1. Never conflate article publication date with satellite/photo capture dates — label each beat with its exact `captured_date`.
+2. Explicitly mark multi-date basemaps (such as USGS National Map) as `composite-service-no-single-capture-date`.
+3. Keep narration concise (~2.5 words/sec) so visuals and ambient audio have room to breathe.
+4. Separate `measured_fact`, `quoted_primary`, and `illustrative_visual` on every beat.

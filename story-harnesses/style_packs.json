@@ -1,0 +1,755 @@
+{
+  "schema_version": "1.0.0",
+  "description": "Eight pluggable visual and narrative style packs for the Teleion Universal Story Engine (style_engine.py & any_to_story.py).",
+  "packs": {
+    "documentary_atlas": {
+      "pack_id": "documentary_atlas",
+      "name": "Documentary Atlas",
+      "category": "Editorial Geography",
+      "tagline": "Measured pacing, map-to-ground zoom transitions, and neutral factual lower-thirds.",
+      "aspect_ratio": "16:9",
+      "cut_rhythm": "measured_editorial",
+      "pacing": {
+        "target_beat_s": 6.2,
+        "min_beat_s": 4.5,
+        "max_beat_s": 9.0,
+        "words_per_sec": 2.6,
+        "max_words_per_beat": 22
+      },
+      "palette": {
+        "bg": "#0b1014",
+        "surface": "#121a21",
+        "border": "#2b3842",
+        "accent": "#61c9a8",
+        "secondary": "#fac585",
+        "text": "#faf5e9",
+        "muted": "#a3b0b8"
+      },
+      "typography": {
+        "display_font": "Georgia, serif",
+        "body_font": "-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+        "meta_font": "Menlo, ui-monospace, monospace",
+        "caption_weight": "500",
+        "title_transform": "none"
+      },
+      "lower_third_style": "neutral_factual_bar",
+      "caption_style": "clean_bottom_serif_bar",
+      "label_prefix": "ATLAS",
+      "safe_zone": {
+        "aspect_ratio": "16:9",
+        "canvas": "1920x1080",
+        "margin_pct": 5,
+        "lower_third_region": "bottom_left_x5_y84"
+      },
+      "narrative_roles": [
+        "Geographic Hook",
+        "Map-to-Ground Locator",
+        "Dated Orbital Baseline",
+        "Measured Shift",
+        "Terrain Scale Dive",
+        "Ground Proof",
+        "Verified Atlas Ledger"
+      ],
+      "act_visual_styles": {
+        "hook": "motion_plate",
+        "setup": "3d_map",
+        "evidence": "satellite",
+        "escalation": "usgs_zoom",
+        "turn": "photo",
+        "synthesis": "diagram_plate",
+        "outro": "diagram_plate"
+      },
+      "fallback_secondary_style": "3d_map",
+      "act_transitions": {
+        "hook": "fade_in",
+        "setup": "map_dive",
+        "evidence": "push_in",
+        "escalation": "wipe_compare",
+        "turn": "match_cut",
+        "synthesis": "crossfade",
+        "outro": "crossfade"
+      },
+      "act_voice_pacing": {
+        "hook": "hook_crisp",
+        "setup": "measured",
+        "evidence": "measured",
+        "escalation": "building",
+        "turn": "reflective",
+        "synthesis": "emphatic",
+        "outro": "reflective"
+      },
+      "camera_grammar": {
+        "hook": "Measured push-in onto clean cartographic title plate with coordinate ticks.",
+        "setup": "Smooth orbital map-to-ground dive locking onto verified location beacon.",
+        "evidence": "Steady orthographic pan tracing spatial footprint with scale ruler.",
+        "escalation": "Controlled horizontal comparison wipe isolating verified spatial shift.",
+        "turn": "Gentle 2.5D parallax drift across ground-level documentary evidence.",
+        "synthesis": "Clean pull-back assembling neutral source citations and date ledger.",
+        "outro": "Static hold over balanced map-and-credit closing plate."
+      },
+      "audio_profile": {
+        "music_mood": "Warm editorial chamber pulse with steady acoustic texture",
+        "sfx_motif": "Subtle map-sweep air whoosh and calibrated optical tick",
+        "mix_note": "Neutral documentary balance (-16 LUFS target, crisp VO clarity)"
+      },
+      "tension_curve": [0.45, 0.52, 0.62, 0.74, 0.68, 0.55, 0.42]
+    },
+    "viral_short_hook": {
+      "pack_id": "viral_short_hook",
+      "name": "Viral Short Hook",
+      "category": "Vertical Short-Form",
+      "tagline": "Fast 2.5s beat cuts, kinetic bold captions, vertical 9:16 safe-zone metadata, and tension ramp.",
+      "aspect_ratio": "9:16",
+      "cut_rhythm": "rapid_2.5s_kinetic",
+      "pacing": {
+        "target_beat_s": 2.5,
+        "min_beat_s": 2.3,
+        "max_beat_s": 3.5,
+        "words_per_sec": 3.2,
+        "max_words_per_beat": 9
+      },
+      "palette": {
+        "bg": "#09090d",
+        "surface": "#161421",
+        "border": "#362b47",
+        "accent": "#ff3b6b",
+        "secondary": "#ffd166",
+        "text": "#ffffff",
+        "muted": "#b8b3cc"
+      },
+      "typography": {
+        "display_font": "'Avenir Next', 'Helvetica Neue', sans-serif",
+        "body_font": "'Avenir Next', -apple-system, sans-serif",
+        "meta_font": "Menlo, ui-monospace, monospace",
+        "caption_weight": "800",
+        "title_transform": "uppercase"
+      },
+      "lower_third_style": "kinetic_center_pill",
+      "caption_style": "kinetic_bold_word_pop",
+      "label_prefix": "SHORT-9x16",
+      "safe_zone": {
+        "aspect_ratio": "9:16",
+        "canvas": "1080x1920",
+        "top_px": 180,
+        "bottom_px": 340,
+        "left_px": 60,
+        "right_px": 140,
+        "caption_anchor": "center_lower_y64pct",
+        "avoid_ui_rails": [
+          "top_status_bar",
+          "right_like_share_rail",
+          "bottom_caption_drawer"
+        ]
+      },
+      "narrative_roles": [
+        "0-2.5s Pattern Interrupt",
+        "Fast Context Snap",
+        "Proof Flash 1",
+        "Tension Spike",
+        "Payoff Reveal",
+        "Loopable Closer"
+      ],
+      "act_visual_styles": {
+        "hook": "motion_plate",
+        "setup": "b_roll",
+        "evidence": "diagram_plate",
+        "escalation": "motion_plate",
+        "turn": "photo",
+        "synthesis": "quote_plate",
+        "outro": "motion_plate"
+      },
+      "fallback_secondary_style": "diagram_plate",
+      "act_transitions": {
+        "hook": "cut",
+        "setup": "match_cut",
+        "evidence": "push_in",
+        "escalation": "wipe_compare",
+        "turn": "cut",
+        "synthesis": "match_cut",
+        "outro": "cut"
+      },
+      "act_voice_pacing": {
+        "hook": "hook_crisp",
+        "setup": "building",
+        "evidence": "building",
+        "escalation": "emphatic",
+        "turn": "emphatic",
+        "synthesis": "hook_crisp",
+        "outro": "hook_crisp"
+      },
+      "camera_grammar": {
+        "hook": "Snap-zoom punch-in on kinetic bold caption inside 9:16 vertical safe-zone.",
+        "setup": "Rapid Whip-pan vertical framing locking high-contrast subject dead-center.",
+        "evidence": "Fast step-zoom calling out single bold metric card inside center-safe box.",
+        "escalation": "Split-vertical wipe comparison accelerating tension into payoff beat.",
+        "turn": "Punch-in freeze-frame reveal with bold highlight stroke on focal proof.",
+        "synthesis": "Rapid kinetic recap card engineered to loop cleanly back to frame 1.",
+        "outro": "Crisp loop-bridge cut holding verified source badge above bottom UI rail."
+      },
+      "audio_profile": {
+        "music_mood": "High-momentum rhythmic synth bass with rising tension ramp",
+        "sfx_motif": "Punchy sub-riser, whip-cut swoosh, and snappy kinetic pop ticks",
+        "mix_note": "Aggressive mobile loudness (-14 LUFS) with sidechained beat cuts every 2.5s"
+      },
+      "tension_curve": [0.92, 0.78, 0.84, 0.91, 0.98, 0.94, 0.89]
+    },
+    "technical_explainer": {
+      "pack_id": "technical_explainer",
+      "name": "Technical Explainer",
+      "category": "Engineering & Systems",
+      "tagline": "Problem -> Architecture -> Benchmark -> Demo beats with terminal/diagram plates and monospace cards.",
+      "aspect_ratio": "16:9",
+      "cut_rhythm": "structured_engineering_demo",
+      "pacing": {
+        "target_beat_s": 6.0,
+        "min_beat_s": 4.5,
+        "max_beat_s": 8.5,
+        "words_per_sec": 2.7,
+        "max_words_per_beat": 22
+      },
+      "palette": {
+        "bg": "#0a0f14",
+        "surface": "#101923",
+        "border": "#243647",
+        "accent": "#90be6d",
+        "secondary": "#4ea8de",
+        "text": "#eef4f8",
+        "muted": "#8fa6ba"
+      },
+      "typography": {
+        "display_font": "Menlo, 'JetBrains Mono', ui-monospace, monospace",
+        "body_font": "-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+        "meta_font": "Menlo, ui-monospace, monospace",
+        "caption_weight": "600",
+        "title_transform": "none"
+      },
+      "lower_third_style": "crisp_monospace_card",
+      "caption_style": "terminal_status_ribbon",
+      "label_prefix": "TECH-SPEC",
+      "safe_zone": {
+        "aspect_ratio": "16:9",
+        "canvas": "1920x1080",
+        "margin_pct": 5,
+        "code_plate_cols": 78
+      },
+      "narrative_roles": [
+        "Problem Statement",
+        "Architecture Blueprint",
+        "Core Mechanism",
+        "Measured Benchmark",
+        "Live Demo Proof",
+        "Reproducible Takeaway"
+      ],
+      "act_visual_styles": {
+        "hook": "motion_plate",
+        "setup": "diagram_plate",
+        "evidence": "terminal_code_plate",
+        "escalation": "diagram_plate",
+        "turn": "terminal_code_plate",
+        "synthesis": "diagram_plate",
+        "outro": "quote_plate"
+      },
+      "fallback_secondary_style": "terminal_code_plate",
+      "act_transitions": {
+        "hook": "fade_in",
+        "setup": "push_in",
+        "evidence": "cut",
+        "escalation": "wipe_compare",
+        "turn": "match_cut",
+        "synthesis": "crossfade",
+        "outro": "crossfade"
+      },
+      "act_voice_pacing": {
+        "hook": "hook_crisp",
+        "setup": "measured",
+        "evidence": "measured",
+        "escalation": "building",
+        "turn": "emphatic",
+        "synthesis": "reflective",
+        "outro": "measured"
+      },
+      "camera_grammar": {
+        "hook": "Crisp zoom-out from problem constraint card into clean terminal title badge.",
+        "setup": "Left-to-right animated architecture flow connecting inputs, kernel, and outputs.",
+        "evidence": "Syntax-highlighted terminal camera gliding down core execution lines.",
+        "escalation": "Horizontal benchmark bar race comparing measured throughput and latency.",
+        "turn": "Split-screen live demo: CLI command on left, verified deterministic output on right.",
+        "synthesis": "Monospace engineering summary card with commit SHA, test status, and repo link.",
+        "outro": "Clean static command card ready for immediate copy-paste execution."
+      },
+      "audio_profile": {
+        "music_mood": "Minimalist modular synth arpeggio with clean clockwork pulse",
+        "sfx_motif": "Tactile mechanical key clicks, crisp test-pass chime, and node pings",
+        "mix_note": "Dry, crisp engineering voiceover over tight low-mid synth bed"
+      },
+      "tension_curve": [0.58, 0.55, 0.68, 0.80, 0.88, 0.65, 0.50]
+    },
+    "investigative_timeline": {
+      "pack_id": "investigative_timeline",
+      "name": "Investigative Timeline",
+      "category": "Forensic Chronology",
+      "tagline": "Date-locked chronology, contradiction callouts, evidence ledger cards, and strict anti-date-conflation.",
+      "aspect_ratio": "16:9",
+      "cut_rhythm": "forensic_chronology",
+      "pacing": {
+        "target_beat_s": 6.4,
+        "min_beat_s": 4.8,
+        "max_beat_s": 9.0,
+        "words_per_sec": 2.5,
+        "max_words_per_beat": 22
+      },
+      "palette": {
+        "bg": "#0c0e11",
+        "surface": "#16191f",
+        "border": "#383034",
+        "accent": "#e63946",
+        "secondary": "#f4a261",
+        "text": "#f7f4ef",
+        "muted": "#a8a2a0"
+      },
+      "typography": {
+        "display_font": "Georgia, 'Times New Roman', serif",
+        "body_font": "-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+        "meta_font": "Menlo, ui-monospace, monospace",
+        "caption_weight": "600",
+        "title_transform": "none"
+      },
+      "lower_third_style": "evidence_ledger_stamp",
+      "caption_style": "dated_audit_strip",
+      "label_prefix": "DATE-LOCKED LEDGER",
+      "strict_date_audit": true,
+      "safe_zone": {
+        "aspect_ratio": "16:9",
+        "canvas": "1920x1080",
+        "margin_pct": 5,
+        "date_stamp_anchor": "top_right_locked"
+      },
+      "narrative_roles": [
+        "Timestamped Opening Claim",
+        "Chronological Anchor",
+        "Primary Record Inspection",
+        "Contradiction / Gap Callout",
+        "Corroborating Ground Evidence",
+        "Full Audit Timeline Ledger"
+      ],
+      "act_visual_styles": {
+        "hook": "archival_clip",
+        "setup": "diagram_plate",
+        "evidence": "satellite",
+        "escalation": "b_roll",
+        "turn": "quote_plate",
+        "synthesis": "diagram_plate",
+        "outro": "motion_plate"
+      },
+      "fallback_secondary_style": "diagram_plate",
+      "act_transitions": {
+        "hook": "fade_in",
+        "setup": "cut",
+        "evidence": "push_in",
+        "escalation": "wipe_compare",
+        "turn": "match_cut",
+        "synthesis": "crossfade",
+        "outro": "crossfade"
+      },
+      "act_voice_pacing": {
+        "hook": "hook_crisp",
+        "setup": "measured",
+        "evidence": "measured",
+        "escalation": "building",
+        "turn": "emphatic",
+        "synthesis": "measured",
+        "outro": "emphatic"
+      },
+      "camera_grammar": {
+        "hook": "Macro focus pull onto red-bordered date-lock stamp and primary exhibit ID.",
+        "setup": "Horizontal forensic timeline pan pinning verified dates to distinct tick marks.",
+        "evidence": "Slow push-in across primary exhibit with red highlight box over key proof.",
+        "escalation": "Split-screen contradiction comparison separating earlier record from later fact.",
+        "turn": "Hard cut to verbatim quotation ledger isolating exact dated statement.",
+        "synthesis": "Pull-back across full chronological audit chain showing zero date conflation.",
+        "outro": "Clean dossier close listing primary URLs, capture dates, and audit notes."
+      },
+      "audio_profile": {
+        "music_mood": "Taut investigative piano pulse with muted double-bass ostinato",
+        "sfx_motif": "Mechanical date-stamp thud, forensic timeline tick, and paper-clip click",
+        "mix_note": "Deliberate rhythmic pauses around date callouts to emphasize chronology"
+      },
+      "tension_curve": [0.68, 0.62, 0.72, 0.88, 0.84, 0.70, 0.56]
+    },
+    "cinematic_noir": {
+      "pack_id": "cinematic_noir",
+      "name": "Cinematic Noir",
+      "category": "Atmospheric Visual Essay",
+      "tagline": "Moody slow builds, atmospheric sound-bed cues, and stark high-contrast monochrome/amber typography.",
+      "aspect_ratio": "16:9",
+      "cut_rhythm": "slow_chiaroscuro_build",
+      "pacing": {
+        "target_beat_s": 7.4,
+        "min_beat_s": 5.5,
+        "max_beat_s": 10.0,
+        "words_per_sec": 2.1,
+        "max_words_per_beat": 19
+      },
+      "palette": {
+        "bg": "#070707",
+        "surface": "#12110f",
+        "border": "#2e2922",
+        "accent": "#f59e0b",
+        "secondary": "#e5e5e5",
+        "text": "#f3f1ec",
+        "muted": "#8c857b"
+      },
+      "typography": {
+        "display_font": "'Baskerville', Georgia, serif",
+        "body_font": "Georgia, serif",
+        "meta_font": "Menlo, ui-monospace, monospace",
+        "caption_weight": "400",
+        "title_transform": "uppercase"
+      },
+      "lower_third_style": "noir_amber_hairline",
+      "caption_style": "cinemascope_amber_subtitle",
+      "label_prefix": "NOIR-ARCHIVE",
+      "safe_zone": {
+        "aspect_ratio": "16:9",
+        "canvas": "1920x1080",
+        "letterbox_ratio": "2.39:1",
+        "top_bar_px": 138,
+        "bottom_bar_px": 138
+      },
+      "narrative_roles": [
+        "Shadow Opening Image",
+        "Slow Atmospheric Setup",
+        "Low-Key Evidence Study",
+        "Chiaroscuro Escalation",
+        "Quiet Decisive Turn",
+        "Amber Epilogue"
+      ],
+      "act_visual_styles": {
+        "hook": "motion_plate",
+        "setup": "archival_clip",
+        "evidence": "photo",
+        "escalation": "b_roll",
+        "turn": "quote_plate",
+        "synthesis": "motion_plate",
+        "outro": "quote_plate"
+      },
+      "fallback_secondary_style": "quote_plate",
+      "act_transitions": {
+        "hook": "fade_in",
+        "setup": "crossfade",
+        "evidence": "push_in",
+        "escalation": "crossfade",
+        "turn": "cut",
+        "synthesis": "crossfade",
+        "outro": "fade_in"
+      },
+      "act_voice_pacing": {
+        "hook": "reflective",
+        "setup": "measured",
+        "evidence": "reflective",
+        "escalation": "building",
+        "turn": "tacit",
+        "synthesis": "reflective",
+        "outro": "reflective"
+      },
+      "camera_grammar": {
+        "hook": "Slow emergence from deep obsidian black into stark amber title typography.",
+        "setup": "Unrushed monochrome dolly drift through high-contrast archival silhouettes.",
+        "evidence": "Slow push-in on stark photographic detail rim-lit with amber accent grain.",
+        "escalation": "Moody tracking shot letting ambient room tone swell between spoken lines.",
+        "turn": "Sudden still frame bathed in warm amber spotlight over stark serif quote.",
+        "synthesis": "Long slow fade back across monochrome horizon with subtle film-grain wash.",
+        "outro": "Quiet hold on minimal amber source credit before gentle fade to black."
+      },
+      "audio_profile": {
+        "music_mood": "Dark analog drone, sparse felt piano, and bowed low cello sustain",
+        "sfx_motif": "Deep distant air bed, subtle vinyl/tape warmth, and resonant low chime",
+        "mix_note": "Wide dynamic range with generous breathing room between narration beats"
+      },
+      "tension_curve": [0.40, 0.48, 0.60, 0.78, 0.90, 0.62, 0.35]
+    },
+    "data_journalism": {
+      "pack_id": "data_journalism",
+      "name": "Data Journalism",
+      "category": "Quantitative Graphics",
+      "tagline": "KPI counters, chart/table beats, county/regional choropleth callouts, and source-footer citations.",
+      "aspect_ratio": "16:9",
+      "cut_rhythm": "kpi_data_cadence",
+      "pacing": {
+        "target_beat_s": 5.8,
+        "min_beat_s": 4.2,
+        "max_beat_s": 8.5,
+        "words_per_sec": 2.7,
+        "max_words_per_beat": 21
+      },
+      "palette": {
+        "bg": "#0a1118",
+        "surface": "#111c27",
+        "border": "#243b50",
+        "accent": "#38bdf8",
+        "secondary": "#facc15",
+        "text": "#f1f5f9",
+        "muted": "#94a3b8"
+      },
+      "typography": {
+        "display_font": "-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+        "body_font": "-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+        "meta_font": "Menlo, ui-monospace, monospace",
+        "caption_weight": "600",
+        "title_transform": "none",
+        "tabular_nums": true
+      },
+      "lower_third_style": "source_footer_citation_strip",
+      "caption_style": "tabular_kpi_footer",
+      "label_prefix": "DATA-DESK",
+      "safe_zone": {
+        "aspect_ratio": "16:9",
+        "canvas": "1920x1080",
+        "margin_pct": 5,
+        "source_footer_height_px": 56
+      },
+      "narrative_roles": [
+        "Headline KPI Counter",
+        "Regional Choropleth Map",
+        "Primary Metric Chart",
+        "Comparative Table Shift",
+        "Outlier Verification",
+        "Methodology & Source Footer"
+      ],
+      "act_visual_styles": {
+        "hook": "motion_plate",
+        "setup": "3d_map",
+        "evidence": "diagram_plate",
+        "escalation": "diagram_plate",
+        "turn": "satellite",
+        "synthesis": "diagram_plate",
+        "outro": "quote_plate"
+      },
+      "fallback_secondary_style": "3d_map",
+      "act_transitions": {
+        "hook": "fade_in",
+        "setup": "map_dive",
+        "evidence": "push_in",
+        "escalation": "wipe_compare",
+        "turn": "match_cut",
+        "synthesis": "crossfade",
+        "outro": "crossfade"
+      },
+      "act_voice_pacing": {
+        "hook": "hook_crisp",
+        "setup": "measured",
+        "evidence": "measured",
+        "escalation": "building",
+        "turn": "emphatic",
+        "synthesis": "measured",
+        "outro": "measured"
+      },
+      "camera_grammar": {
+        "hook": "Animated tabular-nums KPI counter rolling cleanly to verified headline figure.",
+        "setup": "Regional choropleth map zoom highlighting target county/basin distribution.",
+        "evidence": "Clean bar/line chart build animating verified baseline series with source footer.",
+        "escalation": "Delta comparison table highlighting percentage and unit change across dates.",
+        "turn": "Overhead visual verification paired directly alongside plotted measurement spike.",
+        "synthesis": "Dashboard recap plate pinning methodology notes and clickable source-footer URL.",
+        "outro": "Static source-footer citation card listing dataset dates and license terms."
+      },
+      "audio_profile": {
+        "music_mood": "Crisp minimalist marimba and analytical synth bassline",
+        "sfx_motif": "Subtle counter tally ticks, crisp chart-axis snap, and clean bell chime",
+        "mix_note": "Clean data-broadcast clarity with rhythmic counter cues on numeric reveals"
+      },
+      "tension_curve": [0.65, 0.58, 0.70, 0.82, 0.76, 0.60, 0.48]
+    },
+    "archival_broadsheet": {
+      "pack_id": "archival_broadsheet",
+      "name": "Archival Broadsheet",
+      "category": "Historical Print & Press",
+      "tagline": "Vintage headline pull-quotes, Ken Burns zoom boxes, and crisp archival dateline cards.",
+      "aspect_ratio": "16:9",
+      "cut_rhythm": "ken_burns_print",
+      "pacing": {
+        "target_beat_s": 6.5,
+        "min_beat_s": 4.8,
+        "max_beat_s": 9.0,
+        "words_per_sec": 2.4,
+        "max_words_per_beat": 21
+      },
+      "palette": {
+        "bg": "#14120e",
+        "surface": "#1f1b14",
+        "border": "#403728",
+        "accent": "#e9c46a",
+        "secondary": "#d4a373",
+        "text": "#f6efe0",
+        "muted": "#b5a890"
+      },
+      "typography": {
+        "display_font": "'Times New Roman', Georgia, serif",
+        "body_font": "Georgia, serif",
+        "meta_font": "Menlo, ui-monospace, monospace",
+        "caption_weight": "500",
+        "title_transform": "uppercase"
+      },
+      "lower_third_style": "vintage_dateline_card",
+      "caption_style": "broadsheet_pullquote_rule",
+      "label_prefix": "BROADSHEET",
+      "ken_burns_boxes": [
+        { "x": 0.06, "y": 0.08, "w": 0.88, "h": 0.42 },
+        { "x": 0.12, "y": 0.18, "w": 0.56, "h": 0.54 },
+        { "x": 0.30, "y": 0.22, "w": 0.58, "h": 0.52 },
+        { "x": 0.18, "y": 0.14, "w": 0.64, "h": 0.60 },
+        { "x": 0.08, "y": 0.34, "w": 0.72, "h": 0.48 },
+        { "x": 0.15, "y": 0.15, "w": 0.70, "h": 0.65 },
+        { "x": 0.05, "y": 0.05, "w": 0.90, "h": 0.85 }
+      ],
+      "safe_zone": {
+        "aspect_ratio": "16:9",
+        "canvas": "1920x1080",
+        "margin_pct": 6,
+        "masthead_rule": "double_hairline_top"
+      },
+      "narrative_roles": [
+        "Masthead & Dateline Card",
+        "Vintage Headline Pull-Quote",
+        "Ken Burns Column Zoom",
+        "Archival Evidence Plate",
+        "Direct Press Quotation",
+        "Edition Colophon & Record"
+      ],
+      "act_visual_styles": {
+        "hook": "archival_clip",
+        "setup": "quote_plate",
+        "evidence": "archival_clip",
+        "escalation": "photo",
+        "turn": "quote_plate",
+        "synthesis": "diagram_plate",
+        "outro": "archival_clip"
+      },
+      "fallback_secondary_style": "quote_plate",
+      "act_transitions": {
+        "hook": "fade_in",
+        "setup": "crossfade",
+        "evidence": "push_in",
+        "escalation": "match_cut",
+        "turn": "cut",
+        "synthesis": "crossfade",
+        "outro": "crossfade"
+      },
+      "act_voice_pacing": {
+        "hook": "hook_crisp",
+        "setup": "measured",
+        "evidence": "measured",
+        "escalation": "building",
+        "turn": "emphatic",
+        "synthesis": "reflective",
+        "outro": "reflective"
+      },
+      "camera_grammar": {
+        "hook": "Ken Burns slow push onto masthead banner and stamped archival dateline card.",
+        "setup": "Smooth glide down broadsheet column into boxed vintage headline pull-quote.",
+        "evidence": "Normalized Ken Burns zoom box isolating key printed paragraph and halftone plate.",
+        "escalation": "Gentle diagonal drift across archival photographic clipping with inked margin rule.",
+        "turn": "Clean cutout highlight raising verbatim quotation above warm newsprint texture.",
+        "synthesis": "Pull-back revealing full multi-column page layout and verified edition index.",
+        "outro": "Steady colophon card carrying archive URL, publication date, and credit line."
+      },
+      "audio_profile": {
+        "music_mood": "Warm upright strings and subtle archival piano motif",
+        "sfx_motif": "Crisp newsprint fold, vintage typewriter carriage tick, and soft brass bell",
+        "mix_note": "Warm mid-focused broadcast voiceover framed by light archival room air"
+      },
+      "tension_curve": [0.55, 0.58, 0.64, 0.74, 0.80, 0.60, 0.45]
+    },
+    "educational_visual": {
+      "pack_id": "educational_visual",
+      "name": "Educational Visual",
+      "category": "Concept & Pedagogy",
+      "tagline": "Concept -> Analogy -> Worked Example -> Recap beats with clean diagram overlays.",
+      "aspect_ratio": "16:9",
+      "cut_rhythm": "pedagogical_scaffold",
+      "pacing": {
+        "target_beat_s": 6.2,
+        "min_beat_s": 4.5,
+        "max_beat_s": 8.8,
+        "words_per_sec": 2.5,
+        "max_words_per_beat": 21
+      },
+      "palette": {
+        "bg": "#0c131a",
+        "surface": "#14202b",
+        "border": "#2a3e52",
+        "accent": "#a78bfa",
+        "secondary": "#34d399",
+        "text": "#f8fafc",
+        "muted": "#9fb1c4"
+      },
+      "typography": {
+        "display_font": "'Avenir Next', -apple-system, BlinkMacSystemFont, sans-serif",
+        "body_font": "-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+        "meta_font": "Menlo, ui-monospace, monospace",
+        "caption_weight": "600",
+        "title_transform": "none"
+      },
+      "lower_third_style": "step_badge_overlay",
+      "caption_style": "clean_pedagogical_pill",
+      "label_prefix": "EXPLAINER",
+      "safe_zone": {
+        "aspect_ratio": "16:9",
+        "canvas": "1920x1080",
+        "margin_pct": 6,
+        "diagram_canvas_pct": 72
+      },
+      "narrative_roles": [
+        "1. Core Concept",
+        "2. Intuitive Analogy",
+        "3. Worked Example",
+        "4. Visual Mechanics",
+        "5. Real-World Proof",
+        "6. Key Recap"
+      ],
+      "act_visual_styles": {
+        "hook": "motion_plate",
+        "setup": "diagram_plate",
+        "evidence": "diagram_plate",
+        "escalation": "motion_plate",
+        "turn": "photo",
+        "synthesis": "quote_plate",
+        "outro": "diagram_plate"
+      },
+      "fallback_secondary_style": "diagram_plate",
+      "act_transitions": {
+        "hook": "fade_in",
+        "setup": "push_in",
+        "evidence": "crossfade",
+        "escalation": "match_cut",
+        "turn": "wipe_compare",
+        "synthesis": "crossfade",
+        "outro": "crossfade"
+      },
+      "act_voice_pacing": {
+        "hook": "hook_crisp",
+        "setup": "measured",
+        "evidence": "measured",
+        "escalation": "building",
+        "turn": "emphatic",
+        "synthesis": "reflective",
+        "outro": "measured"
+      },
+      "camera_grammar": {
+        "hook": "Friendly geometric reveal framing the core question inside a clean concept badge.",
+        "setup": "Step-by-step vector analogy diagram morphing an everyday model into the system.",
+        "evidence": "Guided annotation pan walking through a concrete worked example step by step.",
+        "escalation": "Smooth animated diagram overlay highlighting cause-and-effect feedback arrows.",
+        "turn": "Match-cut from clean vector diagram directly into real-world observable proof.",
+        "synthesis": "Three-point visual recap card locking the mental model and primary source.",
+        "outro": "Clean takeaway checklist with verified citation for further study."
+      },
+      "audio_profile": {
+        "music_mood": "Bright inquisitive plucks, warm synth pads, and gentle rhythmic pulse",
+        "sfx_motif": "Soft step-reveal pop, clean chalk/vector sweep, and warm recap chime",
+        "mix_note": "Clear conversational teacher cadence with gentle melodic lifts on each step"
+      },
+      "tension_curve": [0.52, 0.48, 0.62, 0.72, 0.78, 0.58, 0.44]
+    }
+  }
+}
